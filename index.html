@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10"><meta name="description" content="Mannschafts-App des Rotenburger SV II 2017"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>Rotenburger SV II 2017 – Mannschafts-App</title>
+<style>
+:root{--bg:#090b10;--p:#171a22;--p2:#242832;--line:#3a3d48;--t:#f5f5f7;--m:#b7bac4;--g:#ed1b35;--red:#ff9292;--ok:#7fd67f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+a{color:#9cc8ff}
+.app{max-width:1100px;margin:auto;padding:14px 14px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.brand{display:flex;gap:11px;align-items:center;color:inherit;text-decoration:none;min-width:0}
+.logo{width:54px;height:54px;object-fit:cover;border-radius:50%;border:2px solid var(--g);box-shadow:0 0 0 2px #fff;flex:0 0 54px}
+.brand h1{font-size:19px;margin:0}
+.muted,small{color:var(--m)}
+.hero{background:linear-gradient(115deg,#54101b,#171a22 72%);border:1px solid #8e1b2b;border-radius:22px;padding:22px;margin-bottom:14px}
+.eyebrow{color:var(--g);font-size:11px;letter-spacing:1.5px;font-weight:bold}
+.hero h2{font-size:30px;line-height:1.1;margin:7px 0}
+.stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:10px 15px;min-width:100px;color:var(--t);text-align:left}
+.stat:hover,.stat:focus-visible{border-color:var(--g)}
+.stat b{display:block;font-size:23px}
+.nav{display:flex;gap:7px;overflow:auto;position:sticky;top:0;background:var(--bg);padding:9px 0 12px;z-index:30;scrollbar-width:none}
+.nav button{white-space:nowrap;background:var(--p);border:1px solid var(--line);color:var(--m);padding:9px 13px;border-radius:30px}
+.nav button.active{background:var(--g);color:#fff;font-weight:bold;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
+.card{background:var(--p);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}
+.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}.s12{grid-column:span 12}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.head h3,.card>h3{margin:0 0 4px;font-size:17px}.head h3{margin:0}
+.pill{border-radius:30px;padding:4px 9px;background:#293e57;font-size:11px;color:#d4e4f4;display:inline-block}
+.green{background:#2b4526;color:#d7f6a8}.redp{background:#5a1c26;color:#ffd0d6}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:bold;text-decoration:none;display:inline-block}
+.btn.alt{background:#2a3e57;color:var(--t);border:1px solid var(--line)}
+.btn.sm{padding:6px 9px;font-size:12px}
+.btn:focus-visible,button:focus-visible,[role=button]:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);border-radius:8px}
+.row:last-child{border-bottom:0}
+.click{cursor:pointer}.click:hover{background:var(--p2)}
+.click::after{content:"";}
+.avatar{background:#304660;border-radius:12px;padding:10px;min-width:42px;text-align:center;font-weight:bold}
+.person{display:flex;align-items:center;gap:10px}
+.field{display:grid;gap:5px;margin:10px 0}
+.field label{font-size:12px;color:var(--m)}
+input,select,textarea{background:#0d1929;color:var(--t);border:1px solid #354c68;border-radius:10px;padding:10px;width:100%}
+textarea{min-height:85px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.notice{padding:12px;background:#203625;border:1px solid #395c36;border-radius:12px;font-size:13px}
+.notice.click:hover{background:#27452d}
+.notice.warn{background:#3a2a15;border-color:#6b4a1f}
+.event{display:flex;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);align-items:center;border-radius:8px}
+.event:last-child{border-bottom:0}
+.date{background:#2a4057;border-radius:11px;padding:7px 10px;text-align:center;min-width:52px}
+.date b{display:block;font-size:19px}.date small{color:var(--g);font-weight:bold}
+.empty{padding:20px;text-align:center;color:var(--m);border:1px dashed var(--line);border-radius:12px}
+.check{display:flex;gap:9px;align-items:center;padding:7px 4px}
+.check input{width:auto;accent-color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--m)}
+tr.click td{cursor:pointer}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tools input,.tools select{width:auto;flex:1;min-width:140px}
+.tab{display:none;scroll-margin-top:70px}.tab.active{display:block}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:12px;opacity:0;z-index:2147483600;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast.show{opacity:1}
+/* Menü */
+.menu-trigger{display:flex;align-items:center;gap:8px;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+.menu-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100}
+.menu-drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);background:#11151e;border-left:1px solid var(--line);box-shadow:-15px 0 45px #0008;z-index:101;transform:translateX(110%);visibility:hidden;transition:transform .22s,visibility .22s;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:16px 12px 28px}
+body.menu-open{overflow:hidden}
+body.menu-open .menu-backdrop{display:block}
+body.menu-open .menu-drawer{transform:none;visibility:visible}
+.menu-head{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu-head b,.menu-head small{display:block}
+.menu-close{background:transparent;border:0;color:var(--t);font-size:30px;padding:0 8px}
+.menu-link{display:flex;align-items:center;gap:12px;color:var(--t);padding:12px;border-radius:11px;border:1px solid transparent;background:none;text-align:left;min-height:46px;width:100%;text-decoration:none}
+.menu-link:hover,.menu-link:focus-visible{background:var(--p2);border-color:var(--line)}
+.menu-link.active{background:#39131b;border-color:#782334}
+.menu-divider{height:1px;background:var(--line);margin:8px 4px}
+/* Schnellaktion */
+.quick-add-wrap{position:fixed;left:16px;bottom:20px;z-index:50}
+.quick-add-button{width:58px;height:58px;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:34px;line-height:1;box-shadow:0 8px 24px #0007}
+.quick-add-panel{display:none;position:absolute;left:0;bottom:70px;width:min(270px,calc(100vw - 32px));padding:10px;background:#11151e;border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 35px #0009;gap:6px;flex-direction:column}
+.quick-add-wrap.open .quick-add-panel{display:flex}
+.quick-add-panel b{padding:6px 8px}
+.quick-add-panel button{background:var(--p);border:1px solid var(--line);color:var(--t);text-align:left;padding:11px;border-radius:9px}
+.quick-add-panel button:hover{border-color:var(--g)}
+/* Dialog */
+dialog{background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(520px,94vw);max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{margin:0 0 6px}
+.dlg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dlg-actions .sp{flex:1}
+.shortcut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.shortcut-grid .btn{min-height:44px;white-space:normal;text-align:left}
+.hit small{display:block}
+@media(min-width:700px){.shortcut-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:700px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.hero h2{font-size:26px}.brand h1{font-size:16px}.logo{width:46px;height:46px;flex-basis:46px}.formgrid{grid-template-columns:1fr}.formgrid.keep2{grid-template-columns:1fr 1fr}}
+@media print{.nav,.quick-add-wrap,.menu-trigger,.btn,.top,.hero,.category-shortcuts{display:none!important}.tab{display:block!important}body{background:#fff;color:#000}.card{border-color:#999;background:#fff;color:#000}.muted,small{color:#333}}
+[hidden]{display:none!important}
+body.parent .trainer-only{display:none!important}
+.top{flex-wrap:wrap}.role-wrap{display:flex;gap:8px;align-items:center}
+h4{margin:0}.big{font-size:24px;font-weight:700;margin:0}
+.seg{display:inline-flex;gap:4px}.seg button{min-width:40px;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--p2);color:var(--t)}
+.seg button.on.y{background:#2b4526;border-color:#5aa24f}.seg button.on.n{background:#5a1c26;border-color:#c0394d}.seg button.on.m{background:#5a4a1c;border-color:#c9a23a}
+.skill{display:grid;grid-template-columns:90px 1fr 22px 38px;align-items:center;gap:8px;margin:6px 0}
+.bar{height:10px;background:var(--p2);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+
+.cloud-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 0%,#54101b 0,#090b10 60%)}.cloud-login-card{width:min(100%,430px);background:#171a22;border:1px solid #8e1b2b;border-radius:22px;padding:26px;box-shadow:0 20px 70px #0008}.cloud-login-card h1{font-size:23px;margin:12px 0 6px}.cloud-mark{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#ed1b35;color:white;font-weight:900;border:3px solid white}.cloud-login-card form{display:grid;gap:9px;margin:20px 0}.cloud-login-card label{font-size:13px;color:#ddd}.cloud-login-card input{width:100%;padding:13px;border-radius:10px;border:1px solid #555;background:#0d1017;color:white}.cloud-login-card .btn{width:100%;padding:13px}.cloud-msg{min-height:22px;color:#ff9292;font-size:13px}.cloud-login-card small{display:block;line-height:1.5}.auth-required .app,.auth-required .menu-backdrop,.auth-required .menu-drawer,.auth-required .quick-add-wrap{display:none!important}.auth-required #cloudLogin{display:flex!important}.cloud-account{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}.cloud-account button{background:#242832;border:1px solid #3a3d48;color:#eee;border-radius:9px;padding:7px 10px}.cloud-indicator{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:12px;color:#b7bac4;margin:-5px 0 10px}.cloud-dot{width:8px;height:8px;border-radius:50%;background:#32c879;display:inline-block}
+</style></head><body class="auth-required">
+<div id="cloudLogin" class="cloud-login"><div class="cloud-login-card"><div class="cloud-mark">RSV</div><h1>Rotenburger SV II 2017</h1><p class="muted">Melde dich mit deinem Trainerkonto an, um die gemeinsame Mannschafts-App zu öffnen.</p><form id="cloudLoginForm"><label for="cloudEmail">E-Mail-Adresse</label><input id="cloudEmail" type="email" autocomplete="username" required placeholder="Deine Trainer-E-Mail"><label for="cloudPassword">Passwort</label><input id="cloudPassword" type="password" autocomplete="current-password" required placeholder="Dein Passwort"><button class="btn" type="submit">Anmelden</button></form><p id="cloudLoginMsg" class="cloud-msg" role="status">Cloud wird vorbereitet …</p><small>Der Trainerzugang wird vom Administrator angelegt. Eine öffentliche Registrierung ist deaktiviert.</small></div></div>
+<div class="app">
+<div class="cloud-indicator"><span class="cloud-dot"></span><span id="cloudStatusText">Cloud-Verbindung wird aufgebaut …</span><span class="cloud-account"><button type="button" onclick="cloudSignOut()">Abmelden</button></span></div>
+<header class="top">
+ <a class="brand" href="#home" onclick="tab('home');return false"><img class="logo" src="icons/icon-192.png" alt="Rotenburger SV Vereinslogo"><div><h1>Rotenburger SV II 2017</h1><small>Unsere Mannschafts-App · Saison 2026/2027</small></div></a>
+ <div class="role-wrap"><button class="menu-trigger" id="roleBtn" onclick="roleDlg()" aria-label="Ansicht wechseln"><span aria-hidden="true">👤</span> <span id="roleLbl">Trainer</span></button><button class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="appMenu" onclick="toggleMenu()"><span aria-hidden="true">☰</span> Menü</button></div>
+</header>
+
+<section class="hero"><div class="eyebrow">SAISON 2026 / 2027</div><h2>Gemeinsam besser.<br>Rotenburger SV II 2017.</h2><div class="muted">Euer digitaler Mittelpunkt für Spiele, Turniere und Elternkommunikation.</div>
+ <div class="stats">
+  <button class="stat" onclick="tab('team')"><b id="nPlayers">0</b><small>Spieler</small></button>
+  <button class="stat" onclick="tab('calendar')"><b id="nEvents">0</b><small>Termine</small></button>
+  <button class="stat" onclick="tab('ideas')"><b id="nIdeas">0</b><small>Vorschläge</small></button>
+ </div></section>
+
+<nav class="nav" id="nav" aria-label="Bereiche"></nav>
+
+<main>
+<!-- ÜBERSICHT -->
+<section id="home" class="tab"><div class="grid"><div class="card s12"><div class="notice warn"><b>Hinweis zur Erstnutzung:</b> Die vorbereiteten Beispieldaten (Spielernamen, Ergebnisse, Termine und Buchungen) dienen als Muster. Bitte vor der echten Nutzung prüfen und durch eure Mannschaftsdaten ersetzen.</div></div>
+ <div class="card s12" id="homeAlertCard" hidden><div id="homeAlert"></div></div>
+ <div class="card s7"><div class="head"><h3>📌 Das steht an</h3><button class="btn alt sm" onclick="tab('calendar')">Alle Termine</button></div><div id="homeEvents"></div></div>
+ <div class="card s5"><div class="head"><h3>📊 Saisonübersicht</h3><button class="btn alt sm" onclick="tab('league')">Details</button></div><div class="formgrid keep2" id="seasonStats"></div></div>
+ <div class="card s6"><div class="head"><h3>📣 Neuigkeiten</h3><button class="btn alt sm" onclick="tab('news')">Mehr</button></div><div id="homeNews"></div></div>
+ <div class="card s6"><div class="head"><h3>💡 Elternbox</h3><button class="btn alt sm" onclick="tab('ideas')">Zur Box</button></div><div id="homeIdeas"></div></div>
+ <div class="card s12"><div class="head"><h3>🏆 Aktuelle Tabelle</h3><button class="btn alt sm" onclick="tab('league')">Spielbetrieb</button></div><div id="homeTable"></div></div>
+</div></section>
+
+<!-- MANNSCHAFT -->
+<section id="team" class="tab"><div class="grid">
+ <div class="card s8"><div class="head"><h3>👥 Mannschaftskader</h3><span class="pill" id="teamCount"></span></div>
+  <div class="tools"><input id="pSearch" type="search" placeholder="Spieler suchen…" oninput="render()" aria-label="Spieler suchen"><select id="pFilter" onchange="render()" aria-label="Position filtern"><option value="">Alle Positionen</option><option>Feldspieler</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select><button class="btn alt sm" onclick="exportCSV('kader',playersRows())">⬇ CSV</button></div>
+  <div id="players"></div></div>
+ <div class="card trainer-only s4"><h3>Spieler hinzufügen</h3><div class="field"><label for="pName">Name</label><input id="pName" placeholder="Vor- und Nachname"></div><div class="field"><label for="pNo">Nummer</label><input id="pNo" type="number" placeholder="10"></div><div class="field"><label for="pPos">Position</label><select id="pPos"><option>Feldspieler</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select></div><button class="btn" onclick="addPlayer()">Hinzufügen</button></div>
+</div></section>
+
+<!-- KALENDER -->
+<section id="calendar" class="tab"><div class="grid">
+ <div class="card s7"><div class="head"><h3>📅 Mannschaftskalender</h3><button class="btn alt sm" onclick="exportICS()">⬇ Kalender (.ics)</button></div>
+  <div class="tools"><select id="eFilter" onchange="render()" aria-label="Art filtern"><option value="">Alle Arten</option><option>Spiel</option><option>Training</option><option>Turnier</option><option>Vereinsveranstaltung</option></select><select id="eWhen" onchange="render()" aria-label="Zeitraum"><option value="up">Kommende</option><option value="past">Vergangene</option><option value="all">Alle</option></select></div>
+  <div id="events"></div></div>
+ <div class="card trainer-only s5"><h3>Termin erstellen</h3><div class="field"><label for="eTitle">Titel</label><input id="eTitle" placeholder="Auswärtsspiel"></div><div class="formgrid keep2"><div class="field"><label for="eDate">Datum</label><input id="eDate" type="date"></div><div class="field"><label for="eTime">Uhrzeit</label><input id="eTime" type="time" value="10:00"></div></div><div class="field"><label for="eType">Art</label><select id="eType"><option>Spiel</option><option>Training</option><option>Turnier</option><option>Vereinsveranstaltung</option></select></div><div class="field"><label for="ePlace">Ort</label><input id="ePlace" placeholder="Sportplatz / Halle"></div><button class="btn" onclick="addEvent()">Termin speichern</button></div>
+</div></section>
+
+<!-- SPIELBETRIEB -->
+<section id="league" class="tab"><div class="grid">
+ <div class="card s7"><div class="head"><h3>🏆 Ligatabelle</h3><span class="pill">Manuell gepflegt</span></div><p class="muted" style="margin-top:0">Zeile antippen zum Bearbeiten, oder unten von FUSSBALL.DE einfügen.</p><div id="leagueTable"></div></div>
+ <div class="card trainer-only s5"><h3>Mannschaft zur Tabelle hinzufügen</h3><div class="field"><label for="tName">Mannschaft</label><input id="tName" placeholder="Name"></div><div class="formgrid keep2"><div class="field"><label for="tP">Spiele</label><input id="tP" type="number" value="0"></div><div class="field"><label for="tPts">Punkte</label><input id="tPts" type="number" value="0"></div><div class="field"><label for="tGF">Tore</label><input id="tGF" type="number" value="0"></div><div class="field"><label for="tGA">Gegentore</label><input id="tGA" type="number" value="0"></div></div><button class="btn" onclick="addTeam()">Hinzufügen</button></div>
+ <div class="card s7"><div class="head"><h3>Ergebnisse</h3><button class="btn alt sm" onclick="exportCSV('ergebnisse',resultsRows())">⬇ CSV</button></div><div id="results"></div></div>
+ <div class="card trainer-only s5"><h3>Ergebnis eintragen</h3><div class="field"><label for="rDate">Datum</label><input id="rDate" type="date"></div><div class="field"><label for="rHome">Heim</label><input id="rHome" list="teamList" placeholder="Heimmannschaft"></div><div class="field"><label for="rAway">Gast</label><input id="rAway" list="teamList" placeholder="Gastmannschaft"></div><datalist id="teamList"></datalist><div class="formgrid keep2"><div class="field"><label for="rHG">Tore Heim</label><input id="rHG" type="number" min="0"></div><div class="field"><label for="rAG">Tore Gast</label><input id="rAG" type="number" min="0"></div></div><label class="check"><input id="rApply" type="checkbox" checked> Tabelle automatisch aktualisieren</label><button class="btn" onclick="addResult()">Ergebnis speichern</button></div>
+<div class="card s12 trainer-only"><div class="head"><h3>🔗 Von FUSSBALL.DE einfügen</h3><a class="btn alt sm" id="fbLink" href="https://www.fussball.de" target="_blank" rel="noopener">fussball.de öffnen ↗</a></div><p class="muted" style="margin-top:0">FUSSBALL.DE hat keine offene Schnittstelle. So geht es in Sekunden: Tabelle oder Spielplan dort markieren, kopieren und hier einfügen.</p><div class="field"><label for="fbText">Eingefügter Text</label><textarea id="fbText" placeholder="1 JSG Beispiel 8 7 1 0 25:6 19 22&#10;2 Rotenburger SV II 8 6 1 1 21:8 13 19 …"></textarea></div><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="fbImport('table')">Als Tabelle lesen</button><button class="btn alt" onclick="fbImport('results')">Als Ergebnisse lesen</button></div></div>
+</div></section>
+
+<!-- TURNIERE -->
+<section id="tournaments" class="tab"><div class="grid">
+ <div class="card s7"><div class="head"><h3>🥇 Turnierverwaltung</h3><span class="pill green">Trainerbereich</span></div><div id="tours"></div></div>
+ <div class="card trainer-only s5"><h3>Eigenes Turnier anlegen</h3><div class="field"><label for="tourName">Turniername</label><input id="tourName" placeholder="FairPlay-Cup"></div><div class="formgrid keep2"><div class="field"><label for="tourDate">Datum</label><input id="tourDate" type="date"></div><div class="field"><label for="tourFee">Startgeld (€)</label><input id="tourFee" type="number" placeholder="25"></div></div><div class="field"><label for="tourPlace">Spielort</label><input id="tourPlace" placeholder="Sporthalle"></div><div class="field"><label for="tourFormat">Format</label><select id="tourFormat"><option>Hallenfußball</option><option>Feldturnier</option><option>Funino</option><option>Freundschaftsturnier</option></select></div><button class="btn" onclick="addTour()">Turnier erstellen</button></div>
+ <div class="card trainer-only s12"><div class="head"><h3>Turnier-Checkliste</h3><span class="pill" id="taskCount"></span></div><div id="tourTasks"></div><div class="tools" style="margin-top:10px"><input id="taskNew" placeholder="Neuer Punkt…" onkeydown="if(event.key==='Enter')addTask()" aria-label="Neuer Checklistenpunkt"><button class="btn alt sm" onclick="addTask()">+ Punkt</button><button class="btn alt sm" onclick="resetTasks()">Alle zurücksetzen</button></div></div>
+</div></section>
+
+<!-- FAIRPLAY -->
+<section id="fair" class="tab"><div class="grid">
+ <div class="card trainer-only s7"><div class="head"><h3>⚖️ Faire Turnierauswahl</h3><span class="pill green">FairPlay-System</span></div><p class="muted" style="margin-top:0">Verfügbare Spieler markieren. Spieler mit weniger bisherigen Einsätzen werden bevorzugt.</p><div class="formgrid"><div class="field"><label for="fName">Turniername</label><input id="fName" placeholder="Hallenturnier" list="tourList"><datalist id="tourList"></datalist></div><div class="field"><label for="fSlots">Plätze</label><select id="fSlots"><option value="6">6 Spieler</option><option value="7" selected>7 Spieler</option><option value="8">8 Spieler</option><option value="9">9 Spieler</option><option value="10">10 Spieler</option></select></div></div><div class="field"><label for="fEvent">Zusagen von einem Termin übernehmen</label><select id="fEvent" onchange="applyRsvpAvail()"></select></div><div id="avail"></div><div class="dlg-actions"><button class="btn" onclick="calcFair()">Faire Auswahl berechnen</button><button class="btn alt" onclick="allAvail(true)">Alle verfügbar</button><button class="btn alt" onclick="allAvail(false)">Keiner</button></div></div>
+ <div class="card trainer-only s5"><h3>Vorschlag</h3><div id="fairResult"><div class="empty">Wähle die Verfügbarkeit aus und berechne den Vorschlag.</div></div></div>
+ <div class="card s7"><div class="head"><h3>Teilnahmestatistik</h3><button class="btn alt sm" onclick="exportCSV('teilnahme',playersRows())">⬇ CSV</button></div><div id="fairStats"></div></div>
+ <div class="card s5"><h3>Bisherige Nominierungen</h3><div id="noms"></div></div>
+</div></section>
+
+<!-- ELTERNBOX -->
+<section id="ideas" class="tab"><div class="grid">
+ <div class="card s5"><div class="head"><h3>💡 Vorschlag einreichen</h3><span class="pill green">Elternbereich</span></div><div class="field"><label for="iAuthor">Name (optional)</label><input id="iAuthor" placeholder="Familie Müller"></div><div class="field"><label for="iCat">Kategorie</label><select id="iCat"><option>Turnieridee</option><option>Mannschaftsaktion</option><option>Training</option><option>Ausrüstung</option><option>Fahrgemeinschaft</option><option>Sonstiges</option></select></div><div class="field"><label for="iTitle">Titel</label><input id="iTitle" placeholder="Kurzer Titel"></div><div class="field"><label for="iBody">Beschreibung</label><textarea id="iBody" placeholder="Dein Vorschlag..."></textarea></div><label class="check"><input id="iAnon" type="checkbox"> Anonym veröffentlichen</label><button class="btn" onclick="addIdea()">Vorschlag abschicken</button></div>
+ <div class="card s7"><div class="head"><h3>Vorschläge der Eltern</h3><span class="pill" id="ideaCount"></span></div><div class="tools"><select id="iFilter" onchange="render()" aria-label="Status filtern"><option value="">Alle Status</option><option>Neu</option><option>In Prüfung</option><option>Angenommen</option><option>Abgelehnt</option><option>Erledigt</option></select><select id="iSort" onchange="render()" aria-label="Sortierung"><option value="votes">Meiste Stimmen</option><option value="new">Neueste zuerst</option></select></div><div id="ideasList"></div></div>
+</div></section>
+
+<!-- NACHRICHTEN -->
+<section id="news" class="tab"><div class="grid">
+ <div class="card s7"><h3>📣 Mannschaftsnachrichten</h3><div class="tools"><input id="nSearch" type="search" placeholder="Nachrichten durchsuchen…" oninput="render()" aria-label="Nachrichten durchsuchen"></div><div id="newsList"></div></div>
+ <div class="card trainer-only s5"><h3>Nachricht veröffentlichen</h3><div class="field"><label for="nTitle">Überschrift</label><input id="nTitle" placeholder="Treffpunkt Samstag"></div><div class="field"><label for="nBody">Nachricht</label><textarea id="nBody" placeholder="Nachricht an die Mannschaft..."></textarea></div><button class="btn" onclick="addNews()">Veröffentlichen</button></div>
+</div></section>
+
+<!-- KASSE -->
+<section id="money" class="tab"><div class="grid">
+ <div class="card s4"><h3>💶 Kassenstand</h3><h2 id="balance" style="margin:8px 0">0,00 €</h2><small id="balanceSub"></small></div>
+ <div class="card s8"><div class="head"><h3>Ein- und Ausgaben</h3><button class="btn alt sm" onclick="exportCSV('kasse',moneyRows())">⬇ CSV</button></div><div id="finance"></div></div>
+ <div class="card trainer-only s12"><h3>Buchung hinzufügen</h3><div class="formgrid"><div class="field"><label for="mDesc">Beschreibung</label><input id="mDesc" placeholder="Startgeld Turnier"></div><div class="field"><label for="mAmount">Betrag (€)</label><input id="mAmount" type="number" step=".01" min="0"></div></div><div class="field"><label for="mType">Art</label><select id="mType"><option value="in">Einnahme</option><option value="out">Ausgabe</option></select></div><button class="btn" onclick="addMoney()">Buchung speichern</button></div>
+</div></section>
+
+<!-- FAHRTEN & HELFER -->
+<section id="orga" class="tab"><div class="grid">
+ <div class="card s12"><div class="head"><h3>🚗 Fahrgemeinschaften &amp; Helferplan</h3><select id="oEvent" onchange="renderOrga()" aria-label="Termin wählen" style="width:auto;max-width:100%"></select></div><p class="muted" style="margin:0">Termin wählen, Fahrten anbieten, mitfahren und Helferaufgaben übernehmen. Alles antippen zum Öffnen.</p></div>
+ <div class="card s6"><div class="head"><h3>🚗 Fahrten</h3><button class="btn sm" onclick="rideDlg()">+ Fahrt anbieten</button></div><div id="rides"></div></div>
+ <div class="card s6"><div class="head"><h3>🙋 Helferplan</h3><button class="btn sm trainer-only" onclick="helpDlg()">+ Aufgabe</button></div><div id="helpers"></div></div>
+</div></section>
+
+<!-- ENTWICKLUNG -->
+<section id="dev" class="tab"><div class="grid">
+ <div class="card s12"><div class="head"><h3>📈 Spielerentwicklung</h3><span class="pill redp">Nur Trainer</span></div><p class="muted" style="margin-top:0">Fortschritte und Notizen je Spieler. Die Einträge bleiben nur auf diesem Gerät und gehören nicht in die Eltern-Ansicht oder die Cloud. Spieler antippen, um einen Eintrag zu machen.</p><div style="overflow-x:auto" id="devList"></div></div>
+</div></section>
+
+<!-- SAISONBERICHT -->
+<section id="report" class="tab"><div class="grid">
+ <div class="card s12"><div class="head"><h3>📋 Saisonbericht 2026/2027</h3><div class="tools" style="margin:0"><button class="btn alt sm" onclick="copyReport()">📋 Text kopieren</button><button class="btn alt sm" onclick="exportCSV('saisonbericht',reportRows())">⬇ CSV</button><button class="btn alt sm" onclick="window.print()">🖨 Drucken</button></div></div><div id="reportBody"></div></div>
+</div></section>
+
+<!-- ADMIN -->
+<section id="admin" class="tab"><div class="grid">
+ <div class="card s12"><div class="head"><h3>Trainer-Adminbereich</h3><span class="pill green">Trainer</span></div><p class="muted" style="margin-top:0">Alle Kacheln sind anklickbar und führen direkt zur jeweiligen Verwaltung.</p>
+  <div class="formgrid">
+   <div class="notice click" role="button" tabindex="0" onclick="tab('team')">👥 <b>Kaderverwaltung</b><br>Spieler anlegen und Stammdaten pflegen.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('fair')">⚖️ <b>Aufstellungen &amp; FairPlay</b><br>Verfügbarkeit prüfen und Turnierauswahl vorbereiten.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('calendar')">📅 <b>Termine</b><br>Training, Spiele und Veranstaltungen organisieren.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('tournaments')">🥇 <b>Turniere</b><br>Eigene Turniere und Checkliste.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('money')">💶 <b>Mannschaftskasse</b><br>Einnahmen und Ausgaben dokumentieren.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('ideas')">💡 <b>Elternvorschläge</b><br>Moderieren und Status setzen.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('orga')">🚗 <b>Fahrten &amp; Helfer</b><br>Fahrgemeinschaften und Helferplan.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('dev')">📈 <b>Spielerentwicklung</b><br>Fortschritte und Notizen.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('report')">📋 <b>Saisonbericht</b><br>Auswertung der Saison.</div>
+  </div></div>
+  <div class="card s6"><h3>🔐 Rolle &amp; Trainer-PIN</h3><div class="notice warn">Die PIN schaltet nur die Trainer-/Eltern-Ansicht auf diesem Gerät um. Der eigentliche Cloud-Zugriff wird zusätzlich durch das angemeldete Supabase-Trainerkonto und Datenbankrechte geschützt.</div><p class="muted" id="pinState"></p><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="pinSetDlg()">PIN festlegen / ändern</button><button class="btn alt" onclick="roleDlg()">Ansicht wechseln</button></div></div>
+ <div class="card s6"><h3>🔔 Erinnerungen</h3><label class="check"><input id="remOn" type="checkbox" onchange="toggleRemind(this.checked)"> Mitteilungen vor Terminen aktivieren</label><p class="muted" id="remState"></p><p class="muted">Mitteilungen erscheinen, solange die App auf dem Gerät geöffnet oder im Hintergrund aktiv ist. Echte Push-Nachrichten an geschlossene Apps und fremde Geräte braucht einen Server und lassen sich in dieser Version nicht garantieren.</p><button class="btn alt" onclick="testNote()">Testmitteilung senden</button></div>
+ <div class="card s6"><h3>📷 SpielerPlus-Import</h3><p class="muted" style="margin-top:0">Zu-/Absagen aus einer CSV-Datei übernehmen (Spalten: Name, Datum, Status). Spieler werden über den Namen, Termine über das Datum zugeordnet.</p><div class="dlg-actions" style="margin-top:0"><label class="btn" for="rsvpFile" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">CSV auswählen</label><input id="rsvpFile" type="file" accept=".csv,text/csv,.txt" style="display:none" onchange="importRsvpFile(event)"><button class="btn alt" onclick="rsvpTemplate()">Vorlage laden</button></div></div>
+ <div class="card s6"><h3>🔗 FUSSBALL.DE</h3><p class="muted" style="margin-top:0">FUSSBALL.DE hat keine offene Schnittstelle. Hinterlege hier die Adresse eurer Mannschaftsseite. Tabelle und Ergebnisse kopierst du dort und fügst sie unter „Spielbetrieb“ ein.</p><div class="field"><label for="fbUrl">Adresse der Mannschaftsseite</label><input id="fbUrl" type="url" placeholder="https://www.fussball.de/…" onchange="fbUrlChange()"></div></div>
+ <div class="card s12"><h3>☁️ Mannschafts-Cloud</h3>
+ <p class="muted" style="margin-top:0">Diese App ist mit dem vorhandenen Supabase-Projekt „Rotenburger SV 2“ verbunden. Melde dich mit deinem Trainerkonto an. Die Mannschaftsdaten werden anschließend geräteübergreifend synchronisiert.</p>
+ <div class="notice" id="adminCloudStatus">Cloud-Verbindung wird geprüft …</div>
+ <div class="dlg-actions"><button class="btn" onclick="syncPush()">⬆ Jetzt hochladen</button><button class="btn alt" onclick="syncPull(true)">⬇ Cloud laden</button><button class="btn alt" onclick="cloudSignOut()">Abmelden</button></div>
+ <p class="muted" id="syncStatus"></p>
+ <div class="notice warn">Der gemeinsame Mannschaftsstand ist derzeit nur für zugeordnete Trainerkonten freigegeben. Eltern- und Spielerzugänge werden erst nach Einrichtung eigener, enger begrenzter Rollen freigeschaltet.</div>
+ <div hidden><input id="syUrl"><input id="syKey"><input id="syCode"><input id="syAuto" type="checkbox"></div>
+ </div>
+ <div class="card s6"><h3>📤 Daten abrufen</h3><p class="muted" style="margin-top:0">Alle Daten lassen sich exportieren und weiterverwenden.</p><div class="dlg-actions" style="margin-top:0"><button class="btn alt" onclick="exportCSV('kader',playersRows())">Kader (CSV)</button><button class="btn alt" onclick="exportCSV('termine',eventsRows())">Termine (CSV)</button><button class="btn alt" onclick="exportCSV('ergebnisse',resultsRows())">Ergebnisse (CSV)</button><button class="btn alt" onclick="exportCSV('kasse',moneyRows())">Kasse (CSV)</button><button class="btn alt" onclick="exportICS()">Kalender (.ics)</button><button class="btn alt" onclick="window.print()">🖨 Drucken</button></div></div>
+ <div class="card s12"><h3>💾 Datensicherung</h3><p class="muted" style="margin-top:0">Alle Daten als JSON sichern oder eine Sicherung wiederherstellen.</p><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="exportDB()">Sicherung exportieren</button><label class="btn alt" for="importDB" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">Sicherung importieren</label><input id="importDB" type="file" accept=".json,application/json" style="display:none" onchange="importDB(event)"><button class="btn alt" onclick="resetDB()">Demo-Daten zurücksetzen</button></div><p class="muted">Die Mannschaftsdaten werden nach Anmeldung in der Team-Cloud gespeichert. Entwicklungsnotizen bleiben zusätzlich lokal auf diesem Gerät. Regelmäßig eine JSON-Sicherung exportieren!</p></div>
+ </div></section>
+</main>
+</div>
+
+<!-- Menü -->
+<div class="menu-backdrop" id="menuBackdrop" onclick="closeMenu()"></div>
+<aside class="menu-drawer" id="appMenu" aria-hidden="true" aria-label="Menü">
+ <div class="menu-head"><div><b>Rotenburger SV II 2017</b><small>Alle Bereiche</small></div><button class="menu-close" onclick="closeMenu()" aria-label="Menü schließen">×</button></div>
+ <button class="menu-link" onclick="closeMenu();openSearch()">🔎 <span>Suche in allen Daten</span></button>
+ <div class="menu-divider"></div>
+ <div id="menuLinks" style="display:contents"></div>
+ <div class="menu-divider"></div>
+ <button class="menu-link" onclick="closeMenu();exportDB()">💾 <span>Sicherung exportieren</span></button>
+ <button class="menu-link" id="installBtn" style="display:none" onclick="installApp()">📲 <span>App installieren</span></button>
+</aside>
+
+<!-- Schnellzugriff -->
+<div class="quick-add-wrap" id="quickAddWrap">
+ <div class="quick-add-panel" id="quickAddPanel" aria-hidden="true">
+  <b>Schnell hinzufügen</b>
+  <button class="trainer-only" onclick="quickGo('calendar','eTitle')">📅 Termin</button>
+  <button class="trainer-only" onclick="quickGo('team','pName')">👥 Spieler</button>
+  <button class="trainer-only" onclick="quickGo('news','nTitle')">📣 Nachricht</button>
+  <button onclick="quickGo('ideas','iTitle')">💡 Vorschlag</button>
+  <button class="trainer-only" onclick="quickGo('league','rHome')">🏆 Ergebnis</button>
+  <button class="trainer-only" onclick="quickGo('money','mDesc')">💶 Buchung</button>
+  <button onclick="closeQuickAdd();tab('orga');rideDlg()">🚗 Fahrt anbieten</button>
+  <button onclick="closeQuickAdd();openSearch()">🔎 Suche</button>
+ </div>
+ <button class="quick-add-button" aria-label="Schnellaktionen" aria-expanded="false" aria-controls="quickAddPanel" onclick="toggleQuickAdd()">+</button>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><form method="dialog" id="dlgForm" onsubmit="return false"><h3 id="dlgTitle"></h3><div id="dlgBody"></div><div class="dlg-actions" id="dlgActions"></div></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function plus(n){let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+const TASKS=["Halle / Sportplatz reservieren","Einladungen versenden","Schiedsrichter und Spielplan organisieren","Helfer für Verkauf und Aufbau einteilen","Pokale und Preise besorgen","Ergebnisse veröffentlichen"];
+const SECTIONS=[["home","🏠","Übersicht"],["team","👥","Mannschaft"],["calendar","📅","Kalender"],["orga","🚗","Fahrten & Helfer"],["league","🏆","Spielbetrieb"],["tournaments","🥇","Turniere"],["fair","⚖️","FairPlay-Auswahl"],["ideas","💡","Elternbox"],["news","📣","Nachrichten"],["money","💶","Mannschaftskasse"],["report","📋","Saisonbericht"],["dev","📈","Entwicklung"],["admin","⚙️","Trainerbereich"]];
+const POS=["Feldspieler","Torwart","Abwehr","Mittelfeld","Sturm"],ETYPES=["Spiel","Training","Turnier","Vereinsveranstaltung"],STATI=["Neu","In Prüfung","Angenommen","Abgelehnt","Erledigt"];
+function seed(){const d=seed0();
+ d.players[0].dev=[{id:901,date:plus(-60),tech:2,pass:3,duel:3,effort:4,team:4,note:"Starke Reflexe, im Spielaufbau noch unsicher."},{id:902,date:plus(-7),tech:3,pass:4,duel:3,effort:5,team:5,note:"Spielt mutiger mit dem Ball. Nächster Schritt: Abstoß flach zu Mitspielern."}];
+ d.players[4].dev=[{id:903,date:plus(-60),tech:3,pass:3,duel:3,effort:4,team:3,note:"Torgefährlich, Passspiel verbessern."},{id:904,date:plus(-7),tech:4,pass:3,duel:4,effort:4,team:4,note:"Sucht öfter den Mitspieler."}];
+ return d}
+function seed0(){return{
+ players:["Luca Meyer","Ben Fischer","Jonas Weber","Noah Schmidt","Finn Wagner","Leon Becker","Paul Hoffmann","Elias Schulz","Mats Koch","Theo Richter","Emil Wolf","Oskar Neumann"].map((n,i)=>({id:i+1,name:n,no:i+1,pos:["Torwart","Abwehr","Abwehr","Mittelfeld","Sturm","Mittelfeld","Sturm","Mittelfeld","Abwehr","Sturm","Feldspieler","Feldspieler"][i],played:[5,4,4,3,5,3,2,4,3,2,1,2][i],avail:[6,5,5,4,6,4,4,5,4,3,3,3][i],goals:[0,0,1,3,6,2,3,2,0,3,0,1][i],assists:[0,0,1,2,2,1,0,1,0,1,0,0][i],dev:[]})),
+ events:[{id:1,title:"Heimspiel gegen FC Nord",date:plus(3),time:"10:30",type:"Spiel",place:"Sportanlage am Verein"},{id:2,title:"Training",date:plus(5),time:"17:00",type:"Training",place:"Hauptplatz"},{id:3,title:"Hallenturnier Rotenburg",date:plus(9),time:"09:00",type:"Turnier",place:"Sporthalle Rotenburg"}],
+ tours:[{id:1,name:"Hallenturnier Rotenburg",date:plus(9),fee:25,place:"Sporthalle Rotenburg",format:"Hallenfußball"},{id:2,name:"Winter-Cup",date:plus(24),fee:30,place:"Sporthalle",format:"Hallenfußball"}],
+ ideas:[{id:1,title:"Gemeinsamer Saisonabschluss",body:"Zum Saisonende zusammen grillen und eine kleine Ehrung machen.",author:"Familie Meyer",cat:"Mannschaftsaktion",status:"In Prüfung",votes:5},{id:2,title:"Zusätzlicher Hallentermin",body:"Wäre ein zusätzlicher Hallentermin im Winter möglich?",author:"Anonym",cat:"Training",status:"Neu",votes:3},{id:3,title:"Neue Aufwärmshirts",body:"Einheitliche Aufwärmshirts für die Mannschaft.",author:"Familie Fischer",cat:"Ausrüstung",status:"Neu",votes:2},{id:4,title:"Fahrgemeinschaften",body:"Eine Übersicht wäre bei Auswärtsturnieren hilfreich.",author:"Anonym",cat:"Fahrgemeinschaft",status:"Angenommen",votes:6}],
+ news:[{id:1,title:"Treffpunkt am Samstag",body:"Bitte seid um 9:45 Uhr vollständig am Sportplatz. Denkt an Trinkflasche und Schienbeinschoner.",date:"Heute"},{id:2,title:"Neue Hallensaison",body:"Die Hallenzeiten für Januar werden in Kürze bekanntgegeben.",date:"Gestern"}],
+ money:[{id:1,desc:"Startgeld Hallenturnier",amount:25,type:"out"},{id:2,desc:"Spende Mannschaftskasse",amount:100,type:"in"},{id:3,desc:"Kuchenverkauf",amount:110,type:"in"}],
+ league:[{id:1,name:"JSG Beispiel",p:8,pts:22,gf:25,ga:6},{id:2,name:"Unsere Mannschaft",p:8,pts:19,gf:21,ga:8,ours:true},{id:3,name:"FC Nord",p:8,pts:16,gf:18,ga:11},{id:4,name:"TSV West",p:8,pts:12,gf:14,ga:16},{id:5,name:"SV Süd",p:8,pts:8,gf:9,ga:20}],
+ results:[{id:1,date:plus(-7),home:"Unsere Mannschaft",away:"FC Nord",hg:3,ag:1},{id:2,date:plus(-14),home:"SV Süd",away:"Unsere Mannschaft",hg:0,ag:2},{id:3,date:plus(-21),home:"Unsere Mannschaft",away:"TSV West",hg:1,ag:1},{id:4,date:plus(-28),home:"FC Mitte",away:"Unsere Mannschaft",hg:1,ag:4}],
+ tasks:TASKS.map((t,i)=>({id:i+1,text:t,done:false})),noms:[],rides:[{id:1,eventId:1,driver:"Familie Weber",seats:4,from:"Rotenburg Marktplatz",time:"09:50",note:"",pax:["Noah"]}],helpers:[{id:1,eventId:3,task:"Kuchenverkauf",need:3,names:["Familie Meyer"]},{id:2,eventId:3,task:"Aufbau Halle",need:2,names:[]}]}}
+let db;
+function load(){try{db=JSON.parse(localStorage.getItem("fairplay_db"))}catch(e){db=null}if(!db||typeof db!=="object")db=seed();migrate()}
+function migrate(){const s=seed();
+ for(const k of ["players","events","tours","ideas","news","money","results","tasks","noms","rides","helpers"])if(!Array.isArray(db[k]))db[k]=s[k];
+ if(!Array.isArray(db.league)){const t=db.table||s.league[1];db.league=s.league.map(r=>r.ours?{id:2,name:t.name,p:+t.p,pts:+t.pts,gf:+t.gf,ga:+t.ga,ours:true}:r);delete db.table}
+ if(!db.league.some(x=>x.ours)&&db.league[0])db.league[0].ours=true;
+ let n=Date.now();db.players.forEach(p=>{p.goals=+p.goals||0;p.assists=+p.assists||0;if(!Array.isArray(p.dev))p.dev=[]});if(typeof db.pinHash!=="string")db.pinHash="";for(const k of ["players","events","tours","ideas","news","money","league","results","tasks","noms","rides","helpers"])db[k].forEach(x=>{if(x.id==null)x.id=n++});}
+function save(quiet){try{localStorage.setItem("fairplay_db",JSON.stringify(db))}catch(e){say("Speichern im Browser nicht möglich – bitte Sicherung exportieren")}markDirty();render()}
+function nid(){return Date.now()+Math.floor(Math.random()*1000)}
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=s=>new Date(s+"T12:00:00");
+const fmt=s=>s?date(s).toLocaleDateString("de-DE",{day:"2-digit",month:"short",year:"numeric"}):"";
+const eur=n=>(+n).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
+let toastT;function say(s){const x=$("toast");x.textContent=s;x.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>x.classList.remove("show"),2400)}
+const val=id=>$(id).value.trim();
+const ours=()=>db.league.find(x=>x.ours)||{name:"Unsere Mannschaft"};
+const pct=p=>p.avail?Math.round(p.played/p.avail*100):0;
+
+/* ---------- Navigation ---------- */
+function tab(id,noscroll){
+ if(!isTrainer()&&TRAINER_ONLY.includes(id))id="home";
+ const t=$(id);if(!t||!t.classList.contains("tab")){console.warn("Bereich nicht gefunden:",id);return}
+ closeMenu();closeQuickAdd();
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
+ document.querySelectorAll("[data-sec]").forEach(b=>{const on=b.dataset.sec===id;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ if(location.hash!=="#"+id){try{history.pushState(null,"","#"+id)}catch(e){}}
+ const nb=document.querySelector('#nav [data-sec="'+id+'"]');if(nb)nb.scrollIntoView({inline:"center",block:"nearest"});
+ if(!noscroll)window.scrollTo({top:Math.max(0,$("nav").offsetTop-6),behavior:"smooth"});
+ document.title=(SECTIONS.find(s=>s[0]===id)||[0,0,"App"])[2]+" – Rotenburger SV II 2017";
+}
+window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if($(id)&&$(id).classList.contains("tab"))tab(id,true)});
+function visSections(){return SECTIONS.filter(s=>isTrainer()||!TRAINER_ONLY.includes(s[0]))}
+function buildNav(){
+ $("nav").innerHTML=visSections().map(s=>`<button data-sec="${s[0]}" onclick="tab('${s[0]}')">${s[1]} ${s[2]}</button>`).join("");
+ $("menuLinks").innerHTML=visSections().map(s=>`<button class="menu-link" data-sec="${s[0]}" onclick="tab('${s[0]}')">${s[1]} <span>${s[2]}</span></button>`).join("");
+}
+function toggleMenu(force){const open=force??!document.body.classList.contains("menu-open");document.body.classList.toggle("menu-open",open);$("menuTrigger").setAttribute("aria-expanded",String(open));$("appMenu").setAttribute("aria-hidden",String(!open));if(open)closeQuickAdd()}
+function closeMenu(){toggleMenu(false)}
+function toggleQuickAdd(){const w=$("quickAddWrap"),o=!w.classList.contains("open");w.classList.toggle("open",o);w.querySelector(".quick-add-button").setAttribute("aria-expanded",String(o));$("quickAddPanel").setAttribute("aria-hidden",String(!o))}
+function closeQuickAdd(){const w=$("quickAddWrap");w.classList.remove("open");w.querySelector(".quick-add-button").setAttribute("aria-expanded","false");$("quickAddPanel").setAttribute("aria-hidden","true")}
+function quickGo(sec,field){closeQuickAdd();tab(sec);setTimeout(()=>{const el=$(field);if(el){el.focus({preventScroll:false})}},350)}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeMenu();closeQuickAdd()}
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches('[role=button]')&&!e.target.matches("button,input,select,textarea,a")){e.preventDefault();e.target.click()}
+});
+document.addEventListener("click",e=>{if(!e.target.closest("#quickAddWrap"))closeQuickAdd()});
+
+/* ---------- Dialog / Formulare ---------- */
+function openDlg(title,bodyHTML,actions){
+ $("dlgTitle").textContent=title;$("dlgBody").innerHTML=bodyHTML;
+ $("dlgActions").innerHTML="";
+ actions.forEach(a=>{const b=document.createElement(a.href?"a":"button");b.type="button";b.className="btn"+(a.alt?" alt":"")+(a.sp?" sp":"");b.textContent=a.label;if(a.href){b.href=a.href;b.target="_blank";b.rel="noopener"}else b.onclick=()=>{if(a.fn)a.fn()};$("dlgActions").appendChild(b)});
+ const d=$("dlg");if(!d.open)d.showModal();
+}
+function closeDlg(){const d=$("dlg");if(d.open)d.close()}
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))closeDlg()});
+function fieldHTML(f){const v=f.value??"",id="f_"+f.k;let inp;
+ if(f.type==="select")inp=`<select id="${id}">${f.opts.map(o=>{const [ov,ol]=Array.isArray(o)?o:[o,o];return `<option value="${safe(ov)}"${String(ov)===String(v)?" selected":""}>${safe(ol)}</option>`}).join("")}</select>`;
+ else if(f.type==="textarea")inp=`<textarea id="${id}">${safe(v)}</textarea>`;
+ else inp=`<input id="${id}" type="${f.type||"text"}" value="${safe(v)}"${f.step?` step="${f.step}"`:""}${f.list?` list="${f.list}"`:""}>`;
+ return `<div class="field"><label for="${id}">${safe(f.label)}</label>${FORM_RO?inp.replace(/^<(input|select|textarea)/,"<$1 disabled"):inp}</div>`}
+let FORM_RO=false;
+function editDlg(title,fields,onSave,onDelete,extra,bodyExtra,force){
+ const ro=!isTrainer()&&!force;FORM_RO=ro;
+ const body=`<div class="formgrid">${fields.map(fieldHTML).join("")}</div>${bodyExtra||""}`;FORM_RO=false;
+ const ex=(extra||[]).filter(a=>!ro||a.ro);
+ openDlg(title,body,ro?[...ex,{label:"Schließen",alt:true,fn:closeDlg}]:[
+  {label:"Speichern",fn:()=>{const o={};fields.forEach(f=>o[f.k]=$("f_"+f.k).value);if(onSave(o)!==false){closeDlg()}}},
+  ...ex,
+  ...(onDelete?[{label:"Löschen",alt:true,fn:()=>ask("Wirklich löschen?",()=>{onDelete()})}]:[]),
+  {label:"Abbrechen",alt:true,fn:closeDlg}]);
+}
+function mapsLink(p){return p&&p!=="Noch offen"?"https://www.openstreetmap.org/search?query="+encodeURIComponent(p+" Rotenburg"):null}
+
+/* ---------- Rendering ---------- */
+function sortedTable(){return [...db.league].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf)}
+function tableHTML(editable){const rs=sortedTable();return `<table><tr><th>#</th><th>Mannschaft</th><th>Sp.</th><th>Tore</th><th>Diff.</th><th>Pkt.</th></tr>${rs.map((r,i)=>`<tr class="click" tabindex="0" role="button" onclick="${editable?`editTeam(${r.id})`:`tab('league')`}"><td>${i+1}</td><td><b>${safe(r.name)}</b>${r.ours?' <span class="pill green">Wir</span>':''}</td><td>${r.p}</td><td>${r.gf}:${r.ga}</td><td>${r.gf-r.ga}</td><td><b>${r.pts}</b></td></tr>`).join("")}</table>`}
+function eventHTML(e){const d=date(e.date),past=e.date<plus(0);return `<div class="event click" role="button" tabindex="0" onclick="editEvent(${e.id})"><div class="date"><b>${d.getDate()}</b><small>${d.toLocaleDateString("de-DE",{month:"short"}).toUpperCase()}</small></div><div style="flex:1"><b>${safe(e.title)}</b>${past?' <span class="pill">vorbei</span>':''}<div class="muted"><small>${safe(e.type)} · ${safe(e.time)} Uhr · ${safe(e.place)}${rsvpSum(e)}</small></div></div><span aria-hidden="true" class="muted">›</span></div>`}
+function render0(){
+ $("nPlayers").textContent=db.players.length;$("nEvents").textContent=db.events.length;$("nIdeas").textContent=db.ideas.length;
+ const today=plus(0),es=[...db.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const upcoming=es.filter(e=>e.date>=today);
+ $("homeEvents").innerHTML=upcoming.slice(0,3).map(eventHTML).join("")||'<div class="empty">Keine anstehenden Termine</div>';
+ const w=$("eWhen").value,f=$("eFilter").value;
+ $("events").innerHTML=es.filter(e=>(w==="all"||(w==="up"?e.date>=today:e.date<today))&&(!f||e.type===f)).map(eventHTML).join("")||'<div class="empty">Keine Termine vorhanden</div>';
+ // Saison
+ const o=ours(),tot=db.players.reduce((s,p)=>s+p.played,0),av=db.players.reduce((s,p)=>s+p.avail,0),rank=sortedTable().findIndex(x=>x.ours)+1;
+ const st=[["Spiele",o.p||0,"league"],["Tabellenplatz",rank+".","league"],["Tore",o.gf||0,"league"],["FairPlay-Quote",(av?Math.round(tot/av*100):0)+"%","fair"]];
+ $("seasonStats").innerHTML=st.map(x=>`<div class="notice click" role="button" tabindex="0" onclick="tab('${x[2]}')"><h2 style="margin:0">${x[1]}</h2><small>${x[0]}</small></div>`).join("");
+ $("homeTable").innerHTML=tableHTML(false);$("leagueTable").innerHTML=tableHTML(true);
+ $("teamList").innerHTML=db.league.map(x=>`<option value="${safe(x.name)}">`).join("");
+ $("tourList").innerHTML=db.tours.map(x=>`<option value="${safe(x.name)}">`).join("");
+ $("homeNews").innerHTML=db.news.slice(0,2).map(n=>`<div class="row click" role="button" tabindex="0" onclick="editNews(${n.id})"><div><b>${safe(n.title)}</b><br><small>${safe(n.body).slice(0,110)}${n.body.length>110?"…":""}</small></div></div>`).join("")||'<div class="empty">Keine Nachrichten</div>';
+ $("homeIdeas").innerHTML=[...db.ideas].sort((a,b)=>b.votes-a.votes).slice(0,3).map(i=>`<div class="row click" role="button" tabindex="0" onclick="editIdea(${i.id})"><div><b>${safe(i.title)}</b><br><small>${safe(i.cat)} · ${i.votes} Stimmen</small></div><span class="pill">${safe(i.status)}</span></div>`).join("")||'<div class="empty">Keine Vorschläge</div>';
+ // Kader
+ const q=$("pSearch").value.toLowerCase(),pf=$("pFilter").value;
+ const pl=db.players.filter(p=>(!pf||p.pos===pf)&&(!q||(p.name+" "+p.pos+" "+p.no).toLowerCase().includes(q)));
+ $("teamCount").textContent=db.players.length+" Spieler";
+ $("players").innerHTML=pl.map(p=>`<div class="row click" role="button" tabindex="0" onclick="editPlayer(${p.id})"><div class="person"><div class="avatar">${safe(p.name.split(" ").map(x=>x[0]).slice(0,2).join(""))}</div><div><b>${safe(p.name)}</b><br><small>#${safe(p.no)} · ${safe(p.pos)}</small></div></div><div style="text-align:right"><b>${p.played} Einsätze</b><br><small>${p.avail}× verfügbar · ${pct(p)}%</small></div></div>`).join("")||'<div class="empty">Keine Spieler gefunden</div>';
+ // Ergebnisse
+ $("results").innerHTML=[...db.results].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>{const on=ours().name;let ic="➖",cls="";const mine=r.home===on||r.away===on;if(mine){const our=r.home===on?r.hg:r.ag,th=r.home===on?r.ag:r.hg;ic=our>th?"✅":our<th?"❌":"➖"}else ic="⚽";return `<div class="row click" role="button" tabindex="0" onclick="editResult(${r.id})"><span>${ic} ${safe(r.home)} <b>${r.hg} : ${r.ag}</b> ${safe(r.away)}</span><small>${fmt(r.date)}</small></div>`}).join("")||'<div class="empty">Noch keine Ergebnisse</div>';
+ // Turniere
+ $("tours").innerHTML=[...db.tours].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>`<div class="row click" role="button" tabindex="0" onclick="editTour(${t.id})"><div><b>🏆 ${safe(t.name)}</b><br><small>${fmt(t.date)} · ${safe(t.place)} · ${safe(t.format)}</small></div><span class="pill">${(+t.fee).toFixed(2)} €</span></div>`).join("")||'<div class="empty">Keine Turniere</div>';
+ $("taskCount").textContent=db.tasks.filter(t=>t.done).length+" / "+db.tasks.length+" erledigt";
+ $("tourTasks").innerHTML=db.tasks.map(t=>`<div class="row" style="padding:2px 6px"><label class="check" style="flex:1"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id},this.checked)"><span style="${t.done?"text-decoration:line-through;color:var(--m)":""}">${safe(t.text)}</span></label><button class="btn alt sm" onclick="editTask(${t.id})" aria-label="Bearbeiten">✎</button></div>`).join("")||'<div class="empty">Keine Punkte</div>';
+ // Ideen
+ const is=$("iFilter").value;let il=db.ideas.filter(i=>!is||i.status===is);il=$("iSort").value==="new"?[...il].sort((a,b)=>b.id-a.id):[...il].sort((a,b)=>b.votes-a.votes);
+ $("ideaCount").textContent=db.ideas.length+" Vorschläge";
+ $("ideasList").innerHTML=il.map(i=>`<div class="row" style="align-items:flex-start"><div style="flex:1"><div class="click" role="button" tabindex="0" onclick="editIdea(${i.id})" style="padding:2px"><b>${safe(i.title)}</b><br><small>${safe(i.cat)} · ${safe(i.author)} · ${i.votes} Stimmen</small><p style="margin:6px 0">${safe(i.body)}</p></div><span class="pill">${safe(i.status)}</span> <button class="btn alt sm" onclick="vote(${i.id})">👍 Unterstützen</button> <select class="trainer-only" style="width:auto;padding:5px" onchange="setStatus(${i.id},this.value)" aria-label="Status">${STATI.map(s=>`<option ${i.status===s?"selected":""}>${s}</option>`).join("")}</select></div></div>`).join("")||'<div class="empty">Keine Vorschläge</div>';
+ // News
+ const nq=$("nSearch").value.toLowerCase();
+ $("newsList").innerHTML=db.news.filter(n=>!nq||(n.title+n.body).toLowerCase().includes(nq)).map(n=>`<div class="row click" role="button" tabindex="0" onclick="editNews(${n.id})"><div><b>${safe(n.title)}</b><br><small>${safe(n.date)}</small><p style="margin:6px 0">${safe(n.body)}</p></div><span aria-hidden="true" class="muted">›</span></div>`).join("")||'<div class="empty">Keine Nachrichten gefunden</div>';
+ // Kasse
+ const bal=db.money.reduce((s,x)=>s+(x.type==="in"?+x.amount:-x.amount),0),inn=db.money.filter(x=>x.type==="in").reduce((s,x)=>s+ +x.amount,0);
+ $("balance").textContent=eur(bal);$("balanceSub").textContent="Einnahmen "+eur(inn)+" · Ausgaben "+eur(inn-bal);
+ $("finance").innerHTML=db.money.map(x=>`<div class="row click" role="button" tabindex="0" onclick="editMoney(${x.id})"><span>${safe(x.desc)}<br><small>${x.type==="in"?"Einnahme":"Ausgabe"}</small></span><b style="color:${x.type==="in"?"var(--ok)":"var(--red)"}">${x.type==="in"?"+":"−"}${(+x.amount).toFixed(2)} €</b></div>`).join("")||'<div class="empty">Keine Buchungen</div>';
+ renderAvail();
+ $("fairStats").innerHTML=`<table><tr><th>Spieler</th><th>Verf.</th><th>Einsätze</th><th>Quote</th></tr>${db.players.map(p=>`<tr class="click" tabindex="0" role="button" onclick="editPlayer(${p.id})"><td>${safe(p.name)}</td><td>${p.avail}</td><td>${p.played}</td><td>${pct(p)}%</td></tr>`).join("")}</table>`;
+ $("noms").innerHTML=[...db.noms].reverse().map(n=>`<div class="row click" role="button" tabindex="0" onclick="showNom(${n.id})"><div><b>${safe(n.name)}</b><br><small>${safe(n.date)} · ${n.ids.length} Spieler</small></div><span class="pill ${n.done?"green":""}">${n.done?"bestätigt":"offen"}</span></div>`).join("")||'<div class="empty">Noch keine Nominierungen</div>';
+}
+
+/* ---------- Spieler ---------- */
+function addPlayer(){const n=val("pName");if(!n)return say("Bitte Namen eingeben");db.players.push({id:nid(),name:n,no:val("pNo")||"–",pos:$("pPos").value,played:0,avail:0});$("pName").value="";$("pNo").value="";save();say("Spieler hinzugefügt")}
+function editPlayer(id){const p=db.players.find(x=>x.id===id);if(!p)return;
+ editDlg("Spieler bearbeiten",[{k:"name",label:"Name",value:p.name},{k:"no",label:"Nummer",type:"number",value:p.no},{k:"pos",label:"Position",type:"select",opts:POS,value:p.pos},{k:"played",label:"Einsätze",type:"number",value:p.played},{k:"avail",label:"Verfügbar (Anzahl)",type:"number",value:p.avail},{k:"goals",label:"Tore",type:"number",value:p.goals||0},{k:"assists",label:"Vorlagen",type:"number",value:p.assists||0}],
+ o=>{if(!o.name.trim()){say("Name fehlt");return false}Object.assign(p,{name:o.name.trim(),no:o.no||"–",pos:o.pos,played:Math.max(0,+o.played||0),avail:Math.max(0,+o.avail||0),goals:Math.max(0,+o.goals||0),assists:Math.max(0,+o.assists||0)});save();say("Spieler gespeichert")},
+ ()=>{db.players=db.players.filter(x=>x.id!==id);save();say("Spieler gelöscht")},[{label:"📈 Entwicklung",alt:true,fn:()=>{closeDlg();devDlg(id)}}])}
+const playersRows=()=>[["Name","Nummer","Position","Einsätze","Verfügbar","Quote %","Tore","Vorlagen"],...db.players.map(p=>[p.name,p.no,p.pos,p.played,p.avail,pct(p),p.goals||0,p.assists||0])];
+
+/* ---------- Termine ---------- */
+function addEvent(){const t=val("eTitle"),d=$("eDate").value;if(!t||!d)return say("Titel und Datum fehlen");db.events.push({id:nid(),title:t,date:d,time:$("eTime").value||"09:00",type:$("eType").value,place:val("ePlace")||"Noch offen"});$("eTitle").value="";$("ePlace").value="";save();say("Termin gespeichert")}
+function editEvent(id){const e=db.events.find(x=>x.id===id);if(!e)return;const m=mapsLink(e.place);
+ editDlg("Termin bearbeiten",[{k:"title",label:"Titel",value:e.title},{k:"date",label:"Datum",type:"date",value:e.date},{k:"time",label:"Uhrzeit",type:"time",value:e.time},{k:"type",label:"Art",type:"select",opts:ETYPES,value:e.type},{k:"place",label:"Ort",value:e.place}],
+ o=>{if(!o.title.trim()||!o.date){say("Titel und Datum fehlen");return false}Object.assign(e,{title:o.title.trim(),date:o.date,time:o.time||"09:00",type:o.type,place:o.place||"Noch offen"});save();say("Termin gespeichert")},
+ ()=>{db.events=db.events.filter(x=>x.id!==id);save();say("Termin gelöscht")},
+ [{label:"📅 .ics",alt:true,ro:true,fn:()=>exportICS([e])},{label:"🚗 Fahrten & Helfer",alt:true,ro:true,fn:()=>{closeDlg();$("oEvent").value=String(e.id);tab("orga");renderOrga()}},...(m?[{label:"📍 Karte",alt:true,ro:true,href:m}]:[])],rsvpBlock(e))}
+const eventsRows=()=>[["Titel","Datum","Uhrzeit","Art","Ort"],...db.events.map(e=>[e.title,e.date,e.time,e.type,e.place])];
+function exportICS(list){list=list||db.events;const z=n=>String(n).padStart(2,"0"),dt=(d,t,add=0)=>{const x=new Date(d+"T"+(t||"09:00")+":00");x.setMinutes(x.getMinutes()+add);return x.getFullYear()+z(x.getMonth()+1)+z(x.getDate())+"T"+z(x.getHours())+z(x.getMinutes())+"00"};
+ const esc=s=>String(s).replace(/[\\;,]/g,"\\$&").replace(/\n/g,"\\n");
+ const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rotenburger SV II 2017//Mannschafts-App//DE","CALSCALE:GREGORIAN"];
+ list.forEach(e=>L.push("BEGIN:VEVENT","UID:"+e.id+"@rsv-ii-2017","DTSTAMP:"+dt(plus(0),"00:00"),"DTSTART:"+dt(e.date,e.time),"DTEND:"+dt(e.date,e.time,e.type==="Turnier"?360:90),"SUMMARY:"+esc(e.title),"LOCATION:"+esc(e.place),"CATEGORIES:"+esc(e.type),"END:VEVENT"));
+ L.push("END:VCALENDAR");download("rsv-termine.ics",L.join("\r\n"),"text/calendar");say("Kalenderdatei erstellt")}
+
+/* ---------- Tabelle / Ergebnisse ---------- */
+function addTeam(){const n=val("tName");if(!n)return say("Name fehlt");db.league.push({id:nid(),name:n,p:+$("tP").value||0,pts:+$("tPts").value||0,gf:+$("tGF").value||0,ga:+$("tGA").value||0});$("tName").value="";save();say("Mannschaft hinzugefügt")}
+function editTeam(id){const t=db.league.find(x=>x.id===id);if(!t)return;
+ editDlg("Tabellenzeile bearbeiten",[{k:"name",label:"Mannschaft",value:t.name},{k:"p",label:"Spiele",type:"number",value:t.p},{k:"pts",label:"Punkte",type:"number",value:t.pts},{k:"gf",label:"Tore",type:"number",value:t.gf},{k:"ga",label:"Gegentore",type:"number",value:t.ga}],
+ o=>{if(!o.name.trim()){say("Name fehlt");return false}const old=t.name;Object.assign(t,{name:o.name.trim(),p:+o.p||0,pts:+o.pts||0,gf:+o.gf||0,ga:+o.ga||0});if(old!==t.name)db.results.forEach(r=>{if(r.home===old)r.home=t.name;if(r.away===old)r.away=t.name});save();say("Tabelle aktualisiert")},
+ t.ours?null:()=>{db.league=db.league.filter(x=>x.id!==id);save();say("Gelöscht")},
+ t.ours?[]:[{label:"★ Als unsere Mannschaft",alt:true,fn:()=>{db.league.forEach(x=>x.ours=x.id===id);save();closeDlg();say("Als unsere Mannschaft markiert")}}])}
+function applyResult(r,sign){// sign +1 addieren, -1 zurücknehmen
+ const h=db.league.find(x=>x.name===r.home),a=db.league.find(x=>x.name===r.away);
+ const pts=(g,o)=>g>o?3:g===o?1:0;
+ if(h){h.p+=sign;h.gf+=sign*r.hg;h.ga+=sign*r.ag;h.pts+=sign*pts(r.hg,r.ag)}
+ if(a){a.p+=sign;a.gf+=sign*r.ag;a.ga+=sign*r.hg;a.pts+=sign*pts(r.ag,r.hg)}}
+function addResult(){const h=val("rHome"),a=val("rAway"),hg=$("rHG").value,ag=$("rAG").value,d=$("rDate").value||plus(0);if(!h||!a||hg===""||ag==="")return say("Teams und Tore eingeben");if(h===a)return say("Heim und Gast müssen verschieden sein");
+ const r={id:nid(),date:d,home:h,away:a,hg:+hg,ag:+ag,applied:$("rApply").checked};if(r.applied)applyResult(r,1);db.results.push(r);["rHome","rAway","rHG","rAG"].forEach(i=>$(i).value="");save();say("Ergebnis gespeichert")}
+function editResult(id){const r=db.results.find(x=>x.id===id);if(!r)return;
+ editDlg("Ergebnis bearbeiten",[{k:"date",label:"Datum",type:"date",value:r.date},{k:"home",label:"Heim",value:r.home,list:"teamList"},{k:"away",label:"Gast",value:r.away,list:"teamList"},{k:"hg",label:"Tore Heim",type:"number",value:r.hg},{k:"ag",label:"Tore Gast",type:"number",value:r.ag}],
+ o=>{if(!o.home.trim()||!o.away.trim()||o.hg===""||o.ag===""){say("Bitte alles ausfüllen");return false}if(r.applied)applyResult(r,-1);Object.assign(r,{date:o.date||r.date,home:o.home.trim(),away:o.away.trim(),hg:+o.hg,ag:+o.ag});if(r.applied)applyResult(r,1);save();say("Ergebnis gespeichert")},
+ ()=>{if(r.applied)applyResult(r,-1);db.results=db.results.filter(x=>x.id!==id);save();say("Ergebnis gelöscht")})}
+const resultsRows=()=>[["Datum","Heim","Gast","Tore Heim","Tore Gast"],...db.results.map(r=>[r.date,r.home,r.away,r.hg,r.ag])];
+
+/* ---------- Turniere ---------- */
+function addTour(){const n=val("tourName"),d=$("tourDate").value;if(!n||!d)return say("Name und Datum fehlen");const pl=val("tourPlace")||"Noch offen";db.tours.push({id:nid(),name:n,date:d,fee:+$("tourFee").value||0,place:pl,format:$("tourFormat").value});db.events.push({id:nid(),title:n,date:d,time:"09:00",type:"Turnier",place:pl});["tourName","tourFee","tourPlace"].forEach(i=>$(i).value="");save();say("Turnier angelegt und im Kalender eingetragen")}
+function editTour(id){const t=db.tours.find(x=>x.id===id);if(!t)return;const m=mapsLink(t.place);
+ editDlg("Turnier bearbeiten",[{k:"name",label:"Turniername",value:t.name},{k:"date",label:"Datum",type:"date",value:t.date},{k:"fee",label:"Startgeld (€)",type:"number",step:".01",value:t.fee},{k:"place",label:"Spielort",value:t.place},{k:"format",label:"Format",type:"select",opts:["Hallenfußball","Feldturnier","Funino","Freundschaftsturnier"],value:t.format}],
+ o=>{if(!o.name.trim()||!o.date){say("Name und Datum fehlen");return false}Object.assign(t,{name:o.name.trim(),date:o.date,fee:+o.fee||0,place:o.place||"Noch offen",format:o.format});save();say("Turnier gespeichert")},
+ ()=>{db.tours=db.tours.filter(x=>x.id!==id);save();say("Turnier gelöscht")},
+ [{label:"⚖️ Auswahl",alt:true,fn:()=>{closeDlg();tab("fair");$("fName").value=t.name}},{label:"💶 Startgeld buchen",alt:true,fn:()=>{db.money.unshift({id:nid(),desc:"Startgeld "+t.name,amount:+t.fee||0,type:"out"});save();closeDlg();say("Buchung angelegt")}},...(m?[{label:"📍 Karte",alt:true,ro:true,href:m}]:[])])}
+function toggleTask(id,v){const t=db.tasks.find(x=>x.id===id);if(t){t.done=v;save()}}
+function addTask(){const v=val("taskNew");if(!v)return;db.tasks.push({id:nid(),text:v,done:false});$("taskNew").value="";save()}
+function resetTasks(){db.tasks.forEach(t=>t.done=false);save();say("Checkliste zurückgesetzt")}
+function editTask(id){const t=db.tasks.find(x=>x.id===id);if(!t)return;editDlg("Checklistenpunkt",[{k:"text",label:"Text",value:t.text}],o=>{if(!o.text.trim())return false;t.text=o.text.trim();save()},()=>{db.tasks=db.tasks.filter(x=>x.id!==id);save()})}
+
+/* ---------- FairPlay ---------- */
+function renderAvail(){const keep=new Set([...document.querySelectorAll(".available:checked")].map(x=>+x.value)),first=!$("avail").dataset.init;
+ $("avail").innerHTML=db.players.map(p=>`<label class="check"><input type="checkbox" class="available" value="${p.id}" ${first||keep.has(p.id)?"checked":""}><span style="flex:1">${safe(p.name)}</span><small>${p.played}/${p.avail} · ${pct(p)}%</small></label>`).join("");$("avail").dataset.init="1"}
+function allAvail(v){document.querySelectorAll(".available").forEach(x=>x.checked=v)}
+let lastFair=null;
+function calcFair(){const ids=[...document.querySelectorAll(".available:checked")].map(x=>+x.value),num=+$("fSlots").value;if(!ids.length)return say("Bitte mindestens einen Spieler markieren");
+ const cand=db.players.filter(p=>ids.includes(p.id)).sort((a,b)=>pct(a)-pct(b)||a.played-b.played||a.name.localeCompare(b.name)),sel=cand.slice(0,num);
+ lastFair={ids:sel.map(p=>p.id),avail:ids,name:val("fName")||"Nächstes Turnier"};
+ $("fairResult").innerHTML=`<div class="notice">Vorschlag: <b>${safe(lastFair.name)}</b> · ${sel.length}/${num} Plätze</div>${sel.map((p,i)=>`<div class="row click" role="button" tabindex="0" onclick="editPlayer(${p.id})"><b>${i+1}. ${safe(p.name)}</b><span class="pill green">${pct(p)}%</span></div>`).join("")}${cand.length>num?`<small class="muted">Ersatz: ${cand.slice(num).map(p=>safe(p.name)).join(", ")}</small>`:""}<div class="dlg-actions"><button class="btn" onclick="confirmNom()">Nominierung speichern</button></div><small class="muted">Beim Speichern zählt „verfügbar“ für alle markierten Spieler. Die Einsätze der Nominierten zählen erst, wenn du die Teilnahme bestätigst.</small>`}
+function confirmNom(){if(!lastFair)return;lastFair.avail.forEach(id=>{const p=db.players.find(x=>x.id===id);if(p)p.avail++});db.noms.push({id:nid(),ids:lastFair.ids,name:lastFair.name,date:new Date().toLocaleDateString("de-DE"),done:false});lastFair=null;$("fairResult").innerHTML='<div class="empty">Nominierung gespeichert. Siehe „Bisherige Nominierungen“.</div>';save();say("Nominierung gespeichert")}
+function showNom(id){const n=db.noms.find(x=>x.id===id);if(!n)return;const names=n.ids.map(i=>db.players.find(p=>p.id===i)).filter(Boolean);
+ openDlg(n.name,`<p class="muted">${safe(n.date)} · ${names.length} Spieler · ${n.done?"Teilnahme bestätigt":"Teilnahme noch offen"}</p>${names.map((p,i)=>`<div class="row"><b>${i+1}. ${safe(p.name)}</b><small>#${safe(p.no)} · ${safe(p.pos)}</small></div>`).join("")}`,
+ [...(n.done?[]:[{label:"✔ Teilnahme bestätigen",fn:()=>{names.forEach(p=>p.played++);n.done=true;save();closeDlg();say("Einsätze gezählt")}}]),{label:"Löschen",alt:true,fn:()=>ask("Nominierung löschen?",()=>{db.noms=db.noms.filter(x=>x.id!==id);save()})},{label:"Schließen",alt:true,fn:closeDlg}])}
+
+/* ---------- Elternbox ---------- */
+function addIdea(){const t=val("iTitle"),b=val("iBody");if(!t||!b)return say("Titel und Beschreibung ausfüllen");db.ideas.unshift({id:nid(),title:t,body:b,cat:$("iCat").value,author:$("iAnon").checked?"Anonym":val("iAuthor")||"Elternteil",status:"Neu",votes:0});["iTitle","iBody","iAuthor"].forEach(i=>$(i).value="");$("iAnon").checked=false;save();say("Vorschlag eingereicht")}
+function vote(id){const x=db.ideas.find(x=>x.id===id);if(x){x.votes++;save();say("Stimme gezählt")}}
+function setStatus(id,s){const x=db.ideas.find(x=>x.id===id);if(x){x.status=s;save()}}
+function editIdea(id){const i=db.ideas.find(x=>x.id===id);if(!i)return;
+ editDlg("Vorschlag",[{k:"title",label:"Titel",value:i.title},{k:"cat",label:"Kategorie",type:"select",opts:["Turnieridee","Mannschaftsaktion","Training","Ausrüstung","Fahrgemeinschaft","Sonstiges"],value:i.cat},{k:"status",label:"Status",type:"select",opts:STATI,value:i.status},{k:"votes",label:"Stimmen",type:"number",value:i.votes},{k:"body",label:"Beschreibung",type:"textarea",value:i.body}],
+ o=>{if(!o.title.trim()){say("Titel fehlt");return false}Object.assign(i,{title:o.title.trim(),cat:o.cat,status:o.status,votes:Math.max(0,+o.votes||0),body:o.body});save();say("Vorschlag gespeichert")},
+ ()=>{db.ideas=db.ideas.filter(x=>x.id!==id);save();say("Vorschlag gelöscht")})}
+
+/* ---------- News ---------- */
+function addNews(){const t=val("nTitle"),b=val("nBody");if(!t||!b)return say("Bitte beide Felder ausfüllen");db.news.unshift({id:nid(),title:t,body:b,date:new Date().toLocaleDateString("de-DE")+" "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})});$("nTitle").value="";$("nBody").value="";save();say("Nachricht veröffentlicht")}
+function editNews(id){const n=db.news.find(x=>x.id===id);if(!n)return;
+ editDlg("Nachricht",[{k:"title",label:"Überschrift",value:n.title},{k:"body",label:"Nachricht",type:"textarea",value:n.body}],o=>{if(!o.title.trim()||!o.body.trim()){say("Bitte beide Felder ausfüllen");return false}n.title=o.title.trim();n.body=o.body;save();say("Nachricht gespeichert")},()=>{db.news=db.news.filter(x=>x.id!==id);save();say("Nachricht gelöscht")},
+ [{label:"📋 Kopieren",alt:true,ro:true,fn:()=>{navigator.clipboard?.writeText(n.title+"\n\n"+n.body).then(()=>say("Text kopiert"),()=>say("Kopieren nicht möglich"))}}])}
+
+/* ---------- Kasse ---------- */
+function addMoney(){const d=val("mDesc"),a=+$("mAmount").value;if(!d||!a||a<0)return say("Beschreibung und Betrag eingeben");db.money.unshift({id:nid(),desc:d,amount:a,type:$("mType").value});$("mDesc").value="";$("mAmount").value="";save();say("Buchung gespeichert")}
+function editMoney(id){const x=db.money.find(m=>m.id===id);if(!x)return;
+ editDlg("Buchung bearbeiten",[{k:"desc",label:"Beschreibung",value:x.desc},{k:"amount",label:"Betrag (€)",type:"number",step:".01",value:x.amount},{k:"type",label:"Art",type:"select",opts:[["in","Einnahme"],["out","Ausgabe"]],value:x.type}],
+ o=>{if(!o.desc.trim()||!(+o.amount>0)){say("Beschreibung und Betrag prüfen");return false}Object.assign(x,{desc:o.desc.trim(),amount:+o.amount,type:o.type});save();say("Buchung gespeichert")},()=>{db.money=db.money.filter(m=>m.id!==id);save();say("Buchung gelöscht")})}
+const moneyRows=()=>[["Beschreibung","Art","Betrag EUR"],...db.money.map(x=>[x.desc,x.type==="in"?"Einnahme":"Ausgabe",(+x.amount).toFixed(2).replace(".",",")])];
+
+/* ---------- Suche ---------- */
+function searchIndex(){const I=[];
+ db.players.forEach(p=>I.push({t:p.name,s:"Spieler · #"+p.no+" · "+p.pos,k:p.name+p.pos,go:()=>editPlayer(p.id)}));
+ db.events.forEach(e=>I.push({t:e.title,s:"Termin · "+fmt(e.date)+" · "+e.place,k:e.title+e.place+e.type,go:()=>editEvent(e.id)}));
+ db.tours.forEach(t=>I.push({t:t.name,s:"Turnier · "+fmt(t.date)+" · "+t.place,k:t.name+t.place+t.format,go:()=>editTour(t.id)}));
+ db.results.forEach(r=>I.push({t:r.home+" "+r.hg+":"+r.ag+" "+r.away,s:"Ergebnis · "+fmt(r.date),k:r.home+r.away,go:()=>editResult(r.id)}));
+ db.league.forEach(t=>I.push({t:t.name,s:"Tabelle · "+t.pts+" Punkte",k:t.name,go:()=>editTeam(t.id)}));
+ db.ideas.forEach(i=>I.push({t:i.title,s:"Vorschlag · "+i.status,k:i.title+i.body+i.author+i.cat,go:()=>editIdea(i.id)}));
+ db.news.forEach(n=>I.push({t:n.title,s:"Nachricht · "+n.date,k:n.title+n.body,go:()=>editNews(n.id)}));
+ db.money.forEach(m=>I.push({t:m.desc,s:"Kasse · "+(m.type==="in"?"+":"−")+(+m.amount).toFixed(2)+" €",k:m.desc,go:()=>editMoney(m.id)}));
+ return I}
+function openSearch(){openDlg("Suche",`<div class="field"><label for="sq">Spieler, Termine, Turniere, Ergebnisse, Nachrichten, Kasse …</label><input id="sq" type="search" autocomplete="off" placeholder="Suchbegriff"></div><div id="sres"></div>`,[{label:"Schließen",alt:true,fn:closeDlg}]);
+ const I=searchIndex(),run=()=>{const q=$("sq").value.trim().toLowerCase();window._hits=q?I.filter(x=>(x.t+" "+x.k+" "+x.s).toLowerCase().includes(q)).slice(0,30):[];$("sres").innerHTML=q?(window._hits.map((h,i)=>`<div class="row click hit" role="button" tabindex="0" onclick="window._hits[${i}].go()"><div><b>${safe(h.t)}</b><small>${safe(h.s)}</small></div><span aria-hidden="true" class="muted">›</span></div>`).join("")||'<div class="empty">Nichts gefunden</div>'):""};
+ $("sq").addEventListener("input",run);setTimeout(()=>$("sq").focus(),30)}
+
+/* ---------- Export / Import ---------- */
+function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:type+";charset=utf-8"}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exportCSV(name,rows){const c=v=>{v=String(v??"");return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};download("rsv-"+name+".csv","﻿"+rows.map(r=>r.map(c).join(";")).join("\r\n"),"text/csv");say("CSV-Datei erstellt (Excel-kompatibel)")}
+function exportDB(){download("fairplay-sicherung-"+plus(0)+".json",JSON.stringify(db,null,2),"application/json");say("Sicherung exportiert")}
+function importDB(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=="object"||!Array.isArray(x.players))throw 0;ask("Aktuelle Daten durch die Sicherung ersetzen?",()=>{db=x;migrate();save();say("Sicherung importiert")})}catch(err){say("Ungültige Sicherungsdatei")}e.target.value=""};r.readAsText(f)}
+function resetDB(){ask("Alle Änderungen verwerfen und Demo-Daten wiederherstellen?",()=>{db=seed();migrate();save();say("Demo-Daten wiederhergestellt")})}
+
+/* ---------- PWA ---------- */
+let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").style.display="flex"});
+function installApp(){if(!deferred)return;deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;$("installBtn").style.display="none"});closeMenu()}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+
+/* ---------- Start ---------- */
+/* =====================================================================
+   ERWEITERUNGEN: Rollen, Zu-/Absagen, Fahrten, Helfer, Entwicklung,
+   Saisonbericht, Erinnerungen, Import, Team-Cloud
+   ===================================================================== */
+const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SYNC0={url:"",key:"",code:"",auto:false,last:"",dirty:false};
+let S=Object.assign({remind:false,fussballUrl:""},LS("rsv_settings",{}));S.sync=Object.assign({},SYNC0,S.sync||{});
+function saveS(){LSset("rsv_settings",S)}
+let role="trainer",syncT=null;
+const TRAINER_ONLY=["dev","admin"];
+function isTrainer(){return role==="trainer"}
+
+/* ---------- Bestätigungsdialog (confirm() ist in Vorschauen oft gesperrt) ---------- */
+function ask(msg,yes,label){openDlg("Bitte bestätigen",`<p>${safe(msg)}</p>`,[{label:label||"Ja",fn:()=>{closeDlg();yes()}},{label:"Abbrechen",alt:true,fn:closeDlg}])}
+
+/* ---------- Rollen & PIN ---------- */
+async function hashPin(p){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("rsv|"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of "rsv|"+p)h=(h*31+c.charCodeAt(0))|0;return "x"+h}}
+function initRole(){role=LS("rsv_role",null)||(db.pinHash?"parent":"trainer");applyRole()}
+function applyRole(){document.body.classList.toggle("parent",!isTrainer());$("roleLbl").textContent=isTrainer()?"Trainer":"Eltern";buildNav();const cur=document.querySelector(".tab.active");if(cur&&!isTrainer()&&TRAINER_ONLY.includes(cur.id))tab("home",true);else if(cur)tab(cur.id,true);render()}
+function setRole(r){role=r;LSset("rsv_role",r);applyRole()}
+function roleDlg(){
+ if(isTrainer()){openDlg("Ansicht wechseln",`<p>Du bist im <b>Trainer-Modus</b> (Vollzugriff). In der Eltern-Ansicht sind Verwaltung und Entwicklungsnotizen ausgeblendet, Eltern können Zu-/Absagen geben, Fahrten und Helferplätze eintragen und Vorschläge machen.</p>`,[{label:"Zur Eltern-Ansicht",fn:()=>{setRole("parent");closeDlg();say("Eltern-Ansicht aktiv")}},{label:"Schließen",alt:true,fn:closeDlg}]);return}
+ if(!db.pinHash){openDlg("Ansicht wechseln",`<p>Du bist in der <b>Eltern-Ansicht</b>. Es ist keine Trainer-PIN festgelegt, daher kannst du direkt wechseln.</p>`,[{label:"Zum Trainer-Modus",fn:()=>{setRole("trainer");closeDlg();say("Trainer-Modus aktiv")}},{label:"Schließen",alt:true,fn:closeDlg}]);return}
+ openDlg("Trainer-PIN",`<div class="field"><label for="pinIn">PIN eingeben</label><input id="pinIn" type="password" autocomplete="off" onkeydown="if(event.key==='Enter')document.querySelector('#dlgActions button').click()"></div><div id="pinErr" class="muted"></div>`,[{label:"Entsperren",fn:async()=>{if(await hashPin($("pinIn").value)===db.pinHash){setRole("trainer");closeDlg();say("Trainer-Modus aktiv")}else{$("pinErr").textContent="PIN falsch.";$("pinIn").select()}}},{label:"Abbrechen",alt:true,fn:closeDlg}]);setTimeout(()=>$("pinIn")&&$("pinIn").focus(),40)}
+function pinSetDlg(){
+ openDlg(db.pinHash?"PIN ändern":"Trainer-PIN festlegen",`<p class="muted">Mit PIN starten neue Geräte automatisch in der Eltern-Ansicht. Der Schutz gilt nur in dieser App und ersetzt keine echte Anmeldung.</p><div class="field"><label for="pin1">Neue PIN (mind. 4 Zeichen)</label><input id="pin1" type="password" autocomplete="new-password"></div><div class="field"><label for="pin2">Wiederholen</label><input id="pin2" type="password" autocomplete="new-password"></div>`,
+ [{label:"Speichern",fn:async()=>{const a=$("pin1").value;if(a.length<4)return say("Mindestens 4 Zeichen");if(a!==$("pin2").value)return say("PINs stimmen nicht überein");db.pinHash=await hashPin(a);save();closeDlg();say("PIN gespeichert")}},
+  ...(db.pinHash?[{label:"PIN entfernen",alt:true,fn:()=>{db.pinHash="";save();closeDlg();say("PIN entfernt")}}]:[]),{label:"Abbrechen",alt:true,fn:closeDlg}])}
+
+/* ---------- Zu- und Absagen ---------- */
+function rsvpCounts(e){const r=e.rsvp||{};let y=0,n=0,m=0;for(const k in r){if(!db.players.some(p=>String(p.id)===k))continue;if(r[k]==="y")y++;else if(r[k]==="n")n++;else if(r[k]==="m")m++}return{y,n,m}}
+function rsvpSum(e){const c=rsvpCounts(e);return (c.y+c.n+c.m)?` · ✔${c.y} ✖${c.n} ?${c.m}`:""}
+function rsvpInner(e){const r=e.rsvp||{},c=rsvpCounts(e);
+ return `<div class="notice" style="margin-bottom:8px">✔ ${c.y} zugesagt · ✖ ${c.n} abgesagt · ? ${c.m} unsicher · ${db.players.length-c.y-c.n-c.m} offen</div>`+db.players.map(p=>{const v=r[p.id]||"";return `<div class="row" style="padding:4px 2px"><span>${safe(p.name)}</span><span class="seg">${[["y","✔","Zusage"],["m","?","Vielleicht"],["n","✖","Absage"]].map(b=>`<button type="button" class="${v===b[0]?"on "+b[0]:""}" aria-pressed="${v===b[0]}" aria-label="${b[2]} ${safe(p.name)}" onclick="setRsvp(${e.id},${p.id},'${b[0]}')">${b[1]}</button>`).join("")}</span></div>`}).join("")}
+function rsvpBlock(e){return `<h4 style="margin:16px 0 6px">Zu- und Absagen</h4><div id="rsvpBox">${rsvpInner(e)}</div>`}
+function setRsvp(eid,pid,v){const e=db.events.find(x=>x.id===eid);if(!e)return;e.rsvp=e.rsvp||{};if(e.rsvp[pid]===v)delete e.rsvp[pid];else e.rsvp[pid]=v;save();const b=$("rsvpBox");if(b)b.innerHTML=rsvpInner(e)}
+function applyRsvpAvail(){const e=db.events.find(x=>String(x.id)===$("fEvent").value);if(!e)return;const r=e.rsvp||{};document.querySelectorAll(".available").forEach(x=>x.checked=r[x.value]==="y");$("fName").value=e.title;say(rsvpCounts(e).y+" Zusagen übernommen")}
+
+/* ---------- Fahrgemeinschaften & Helferplan ---------- */
+const evLabel=id=>{const e=db.events.find(x=>x.id===id);return e?fmt(e.date)+" · "+e.title:"Termin gelöscht"};
+const evOpts=()=>[...db.events].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.id,evLabel(e.id)]);
+function renderOrga(){
+ const sel=$("oEvent"),cur=sel.value,es=[...db.events].filter(e=>e.date>=plus(-1)).sort((a,b)=>a.date.localeCompare(b.date));
+ sel.innerHTML=`<option value="all">Alle Termine</option>`+es.map(e=>`<option value="${e.id}">${safe(fmt(e.date)+" · "+e.title)}</option>`).join("");
+ sel.value=[...sel.options].some(o=>o.value===cur)?cur:"all";const f=sel.value,ok=x=>f==="all"||String(x.eventId)===f;
+ $("rides").innerHTML=db.rides.filter(ok).map(r=>`<div class="row click" role="button" tabindex="0" onclick="rideDlg(${r.id})"><div><b>🚗 ${safe(r.driver)}</b> <span class="pill ${r.seats-r.pax.length>0?"green":"redp"}">${r.seats-r.pax.length} von ${r.seats} frei</span><br><small>${safe(evLabel(r.eventId))} · ab ${safe(r.from||"?")} ${safe(r.time||"")}</small>${r.pax.length?`<br><small>Mit: ${r.pax.map(safe).join(", ")}</small>`:""}</div><span class="muted" aria-hidden="true">›</span></div>`).join("")||'<div class="empty">Noch keine Fahrten. Tippe auf „+ Fahrt anbieten".</div>';
+ $("helpers").innerHTML=db.helpers.filter(ok).map(h=>`<div class="row click" role="button" tabindex="0" onclick="helpDlg(${h.id})"><div><b>🙋 ${safe(h.task)}</b> <span class="pill ${h.names.length>=h.need?"green":"redp"}">${h.names.length}/${h.need}</span><br><small>${safe(evLabel(h.eventId))} · ${h.names.length?h.names.map(safe).join(", "):"noch niemand eingetragen"}</small></div><span class="muted" aria-hidden="true">›</span></div>`).join("")||'<div class="empty">Noch keine Helferaufgaben.</div>';
+}
+function rideDlg(id,preEvent){
+ const r=id?db.rides.find(x=>x.id===id):null;
+ if(!r){if(!db.events.length)return say("Lege zuerst einen Termin an");
+  const sel=$("oEvent")&&$("oEvent").value!=="all"?+$("oEvent").value:(preEvent||db.events[0].id);
+  editDlg("Fahrt anbieten",[{k:"eventId",label:"Termin",type:"select",opts:evOpts(),value:sel},{k:"driver",label:"Fahrer / Familie",value:""},{k:"seats",label:"Freie Plätze",type:"number",value:3},{k:"from",label:"Abfahrt ab",value:""},{k:"time",label:"Uhrzeit",type:"time",value:""},{k:"note",label:"Hinweis",value:""}],
+  o=>{if(!o.driver.trim()||!(+o.seats>0)){say("Name und Plätze angeben");return false}db.rides.push({id:nid(),eventId:+o.eventId,driver:o.driver.trim(),seats:+o.seats,from:o.from,time:o.time,note:o.note,pax:[]});save();say("Fahrt eingetragen")},null,null,null,true);return}
+ const free=r.seats-r.pax.length;
+ openDlg("Fahrt von "+r.driver,`<p class="muted">${safe(evLabel(r.eventId))}<br>Abfahrt ab ${safe(r.from||"?")} ${safe(r.time||"")}${r.note?"<br>"+safe(r.note):""}</p><h4>Mitfahrer (${r.pax.length}/${r.seats})</h4>${r.pax.map((n,i)=>`<div class="row" style="padding:6px 2px"><span>${safe(n)}</span><button class="btn alt sm" onclick="rideLeave(${r.id},${i})" aria-label="${safe(n)} austragen">✕</button></div>`).join("")||'<div class="muted">Noch niemand.</div>'}${free>0?`<div class="field"><label for="rideName">Name des Kindes</label><input id="rideName" list="playerNames" onkeydown="if(event.key==='Enter')rideJoin(${r.id})"></div><datalist id="playerNames">${db.players.map(p=>`<option value="${safe(p.name.split(" ")[0])}">`).join("")}</datalist>`:'<p class="muted">Die Fahrt ist voll.</p>'}`,
+ [...(free>0?[{label:"Mitfahren",fn:()=>rideJoin(r.id)}]:[]),{label:"Fahrt löschen",alt:true,fn:()=>ask("Diese Fahrt wirklich löschen?",()=>{db.rides=db.rides.filter(x=>x.id!==id);save()})},{label:"Schließen",alt:true,fn:closeDlg}])}
+function rideJoin(id){const r=db.rides.find(x=>x.id===id),n=($("rideName")||{}).value;if(!r||!n||!n.trim())return say("Bitte Namen eingeben");if(r.pax.length>=r.seats)return say("Fahrt ist voll");r.pax.push(n.trim());save();rideDlg(id);say("Eingetragen")}
+function rideLeave(id,i){const r=db.rides.find(x=>x.id===id);if(!r)return;r.pax.splice(i,1);save();rideDlg(id)}
+function helpDlg(id){
+ const h=id?db.helpers.find(x=>x.id===id):null;
+ if(!h){if(!isTrainer())return;if(!db.events.length)return say("Lege zuerst einen Termin an");const sel=$("oEvent").value!=="all"?+$("oEvent").value:db.events[0].id;
+  editDlg("Helferaufgabe anlegen",[{k:"eventId",label:"Termin",type:"select",opts:evOpts(),value:sel},{k:"task",label:"Aufgabe",value:""},{k:"need",label:"Benötigte Helfer",type:"number",value:2}],
+  o=>{if(!o.task.trim()||!(+o.need>0)){say("Aufgabe und Anzahl angeben");return false}db.helpers.push({id:nid(),eventId:+o.eventId,task:o.task.trim(),need:+o.need,names:[]});save();say("Aufgabe angelegt")});return}
+ openDlg(h.task,`<p class="muted">${safe(evLabel(h.eventId))}<br>Benötigt: ${h.need} · Eingetragen: ${h.names.length}</p>${h.names.map((n,i)=>`<div class="row" style="padding:6px 2px"><span>${safe(n)}</span><button class="btn alt sm" onclick="helpLeave(${h.id},${i})" aria-label="${safe(n)} austragen">✕</button></div>`).join("")||'<div class="muted">Noch niemand.</div>'}<div class="field"><label for="helpName">Dein Name</label><input id="helpName" onkeydown="if(event.key==='Enter')helpJoin(${h.id})"></div>`,
+ [{label:"Eintragen",fn:()=>helpJoin(h.id)},...(isTrainer()?[{label:"Aufgabe löschen",alt:true,fn:()=>ask("Aufgabe wirklich löschen?",()=>{db.helpers=db.helpers.filter(x=>x.id!==id);save()})}]:[]),{label:"Schließen",alt:true,fn:closeDlg}])}
+function helpJoin(id){const h=db.helpers.find(x=>x.id===id),n=($("helpName")||{}).value;if(!h||!n||!n.trim())return say("Bitte Namen eingeben");h.names.push(n.trim());save();helpDlg(id);say("Eingetragen")}
+function helpLeave(id,i){const h=db.helpers.find(x=>x.id===id);if(!h)return;h.names.splice(i,1);save();helpDlg(id)}
+
+/* ---------- Spielerentwicklung ---------- */
+const SKILLS=[["tech","Technik"],["pass","Passspiel"],["duel","Zweikampf"],["effort","Einsatz"],["team","Teamgeist"]];
+const avgE=d=>SKILLS.reduce((s,k)=>s+(+d[k[0]]||0),0)/SKILLS.length;
+const devSorted=p=>[...(p.dev||[])].sort((a,b)=>a.date.localeCompare(b.date));
+function renderDev(){
+ $("devList").innerHTML=`<table><tr><th>Spieler</th><th>Einträge</th><th>Ø aktuell</th><th>Trend</th><th>Letzte Notiz</th></tr>${db.players.map(p=>{const d=devSorted(p),l=d[d.length-1],pv=d[d.length-2];const tr=l&&pv?(avgE(l)-avgE(pv)):null;return `<tr class="click" tabindex="0" role="button" onclick="devDlg(${p.id})"><td><b>${safe(p.name)}</b><br><small>${p.goals||0} Tore · ${p.assists||0} Vorlagen</small></td><td>${d.length}</td><td>${l?avgE(l).toFixed(1):"–"}</td><td>${tr==null?"–":tr>0.04?'<span style="color:var(--ok)">▲ +'+tr.toFixed(1)+'</span>':tr<-0.04?'<span style="color:var(--red)">▼ '+tr.toFixed(1)+'</span>':"="}</td><td><small>${l&&l.note?safe(l.note.slice(0,50)):""}</small></td></tr>`}).join("")}</table>`}
+function devDlg(pid){
+ if(!isTrainer())return;const p=db.players.find(x=>x.id===pid);if(!p)return;const d=devSorted(p),first=d[0],last=d[d.length-1];
+ const bars=SKILLS.map(k=>{const v=last?+last[k[0]]:0,f=first?+first[k[0]]:0,dl=d.length>1?(v-f>0?"+"+(v-f):v-f<0?String(v-f):"±0"):"";return `<div class="skill"><span>${k[1]}</span><div class="bar"><i style="width:${v*20}%"></i></div><b>${v||"–"}</b><small>${dl}</small></div>`}).join("");
+ const sel=k=>`<div class="field"><label for="d_${k[0]}">${k[1]}</label><select id="d_${k[0]}">${[1,2,3,4,5].map(n=>`<option ${n===(last?+last[k[0]]:3)?"selected":""}>${n}</option>`).join("")}</select></div>`;
+ openDlg("Entwicklung: "+p.name,`<p class="muted">${p.goals||0} Tore · ${p.assists||0} Vorlagen · ${p.played} Einsätze · Skala 1 (Anfänger) bis 5 (sehr stark). Nur auf diesem Gerät sichtbar, nicht in der Eltern-Ansicht und nicht in der Cloud.</p>${last?bars:'<div class="empty">Noch keine Einträge.</div>'}<h4 style="margin:14px 0 4px">Neuer Eintrag</h4><div class="field"><label for="d_date">Datum</label><input id="d_date" type="date" value="${plus(0)}"></div><div class="formgrid">${SKILLS.map(sel).join("")}</div><div class="field"><label for="d_note">Notiz (Stärken, nächste Schritte)</label><textarea id="d_note"></textarea></div>${d.length?`<h4 style="margin:14px 0 4px">Verlauf</h4>${[...d].reverse().map(e=>`<div class="row" style="padding:6px 2px;align-items:flex-start"><div><b>${fmt(e.date)}</b> · Ø ${avgE(e).toFixed(1)}<br><small>${safe(e.note||"")}</small></div><button class="btn alt sm" onclick="devDel(${p.id},${e.id})" aria-label="Eintrag löschen">✕</button></div>`).join("")}`:""}`,
+ [{label:"Eintrag speichern",fn:()=>{const e={id:nid(),date:$("d_date").value||plus(0),note:$("d_note").value.trim()};SKILLS.forEach(k=>e[k[0]]=+$("d_"+k[0]).value);p.dev=p.dev||[];p.dev.push(e);save();devDlg(pid);say("Eintrag gespeichert")}},{label:"Schließen",alt:true,fn:closeDlg}])}
+function devDel(pid,eid){const p=db.players.find(x=>x.id===pid);if(!p)return;ask("Eintrag löschen?",()=>{p.dev=p.dev.filter(e=>e.id!==eid);save();devDlg(pid)})}
+
+/* ---------- Saisonbericht ---------- */
+function reportData(){
+ const o=ours(),on=o.name,rs=db.results.filter(r=>r.home===on||r.away===on);let w=0,u=0,l=0,gf=0,ga=0;
+ rs.forEach(r=>{const a=r.home===on?r.hg:r.ag,b=r.home===on?r.ag:r.hg;gf+=a;ga+=b;if(a>b)w++;else if(a<b)l++;else u++});
+ const today=plus(0),ev={};ETYPES.forEach(t=>ev[t]={total:0,done:0});db.events.forEach(e=>{const x=ev[e.type]||(ev[e.type]={total:0,done:0});x.total++;if(e.date<today)x.done++});
+ const yes=p=>db.events.filter(e=>(e.rsvp||{})[p.id]==="y").length;
+ const players=db.players.map(p=>({name:p.name,pos:p.pos,played:p.played,avail:p.avail,q:pct(p),goals:p.goals||0,assists:p.assists||0,yes:yes(p)}));
+ const inn=db.money.filter(x=>x.type==="in").reduce((s,x)=>s+ +x.amount,0),out=db.money.filter(x=>x.type==="out").reduce((s,x)=>s+ +x.amount,0);
+ const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+ const dev=SKILLS.map(k=>{const f=[],l2=[];db.players.forEach(p=>{const d=devSorted(p);if(d.length){f.push(+d[0][k[0]]||0);l2.push(+d[d.length-1][k[0]]||0)}});return{name:k[1],first:avg(f),last:avg(l2),n:f.length}});
+ return{team:on,games:rs.length,w,u,l,gf,ga,pts:o.pts||0,rank:sortedTable().findIndex(x=>x.ours)+1,teams:db.league.length,ev,players,inn,out,bal:inn-out,dev}}
+function reportText(){const d=reportData(),L=[];
+ L.push("Saisonbericht 2026/2027 – "+d.team,"");
+ L.push(`Tabelle: Platz ${d.rank} von ${d.teams}, ${d.pts} Punkte`,`Bilanz: ${d.games} Spiele, ${d.w} Siege, ${d.u} Unentschieden, ${d.l} Niederlagen, Tore ${d.gf}:${d.ga}`,"");
+ const sc=[...d.players].filter(p=>p.goals>0).sort((a,b)=>b.goals-a.goals).slice(0,3);if(sc.length)L.push("Torschützen: "+sc.map(p=>p.name+" ("+p.goals+")").join(", "));
+ L.push("Termine: "+Object.entries(d.ev).filter(([,v])=>v.total).map(([k,v])=>k+" "+v.done+"/"+v.total).join(", "));
+ const tp=d.players.reduce((s,p)=>s+p.played,0),ta=d.players.reduce((s,p)=>s+p.avail,0);L.push("FairPlay-Quote: "+(ta?Math.round(tp/ta*100):0)+" % (jeder Spieler mit Einsatz im Verhältnis zur Verfügbarkeit)");
+ L.push("Kasse: Einnahmen "+eur(d.inn)+", Ausgaben "+eur(d.out)+", Stand "+eur(d.bal));return L.join("\n")}
+function reportRows(){const d=reportData();return [["Spieler","Position","Einsätze","Verfügbar","Quote %","Tore","Vorlagen","Zusagen"],...d.players.map(p=>[p.name,p.pos,p.played,p.avail,p.q,p.goals,p.assists,p.yes])]}
+function copyReport(){const t=reportText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>say("Bericht kopiert"),()=>{openDlg("Bericht",`<textarea id="repTxt" style="min-height:260px" readonly>${safe(t)}</textarea>`,[{label:"Schließen",alt:true,fn:closeDlg}]);setTimeout(()=>$("repTxt")&&$("repTxt").select(),30)})}
+function renderReport(){const d=reportData(),tp=d.players.reduce((s,p)=>s+p.played,0),ta=d.players.reduce((s,p)=>s+p.avail,0);
+ const big=(v,l,go)=>`<div class="notice click" role="button" tabindex="0" onclick="tab('${go}')"><p class="big">${v}</p><small>${l}</small></div>`;
+ const sc=[...d.players].sort((a,b)=>b.goals-a.goals||b.assists-a.assists);
+ $("reportBody").innerHTML=`<div class="formgrid keep2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${big(d.rank+". / "+d.teams,"Tabellenplatz","league")}${big(d.w+"-"+d.u+"-"+d.l,"Siege-Remis-Niederlagen","league")}${big(d.gf+":"+d.ga,"Torverhältnis","league")}${big((ta?Math.round(tp/ta*100):0)+"%","FairPlay-Quote","fair")}${big(eur(d.bal),"Kassenstand","money")}</div>
+ <h4 style="margin:18px 0 6px">Spieler</h4><div style="overflow-x:auto"><table><tr><th>Spieler</th><th>Einsätze</th><th>Quote</th><th>Tore</th><th>Vorlagen</th><th>Zusagen</th></tr>${sc.map(p=>`<tr><td>${safe(p.name)}</td><td>${p.played}</td><td>${p.q}%</td><td>${p.goals}</td><td>${p.assists}</td><td>${p.yes}</td></tr>`).join("")}</table></div>
+ <h4 style="margin:18px 0 6px">Termine</h4><div class="formgrid keep2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${Object.entries(d.ev).filter(([,v])=>v.total).map(([k,v])=>`<div class="notice click" role="button" tabindex="0" onclick="tab('calendar')"><p class="big">${v.done}/${v.total}</p><small>${safe(k)} (absolviert / geplant)</small></div>`).join("")}</div>
+ <h4 style="margin:18px 0 6px">Mannschaftskasse</h4><div class="row"><span>Einnahmen</span><b style="color:var(--ok)">${eur(d.inn)}</b></div><div class="row"><span>Ausgaben</span><b style="color:var(--red)">${eur(d.out)}</b></div>
+ ${isTrainer()&&d.dev.some(x=>x.n)?`<h4 style="margin:18px 0 6px">Entwicklung der Mannschaft (Ø, Skala 1–5)</h4>${d.dev.map(x=>`<div class="skill"><span>${x.name}</span><div class="bar"><i style="width:${x.last*20}%"></i></div><b>${x.last.toFixed(1)}</b><small>${x.last-x.first>=0?"+":""}${(x.last-x.first).toFixed(1)}</small></div>`).join("")}`:""}
+ <h4 style="margin:18px 0 6px">Text zum Weitergeben</h4><pre style="white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;font:inherit">${safe(reportText())}</pre>`}
+
+/* ---------- Erinnerungen ---------- */
+const evTime=e=>new Date(e.date+"T"+(e.time||"09:00")+":00").getTime();
+const whenTxt=e=>(e.date===plus(0)?"Heute":e.date===plus(1)?"Morgen":fmt(e.date))+", "+e.time+" Uhr";
+function renderAlerts(){const now=Date.now(),l=db.events.filter(e=>evTime(e)>now-1800000&&evTime(e)-now<48*3600000).sort((a,b)=>evTime(a)-evTime(b));$("homeAlertCard").hidden=!l.length;if(!l.length)return;
+ $("homeAlert").innerHTML=`<div class="head"><h3>⏰ Bald dran</h3></div>`+l.map(e=>`<div class="row click" role="button" tabindex="0" onclick="editEvent(${e.id})"><div><b>${safe(e.title)}</b><br><small>${whenTxt(e)} · ${safe(e.place)}${rsvpSum(e)}</small></div><span class="pill">Zu-/Absage ›</span></div>`).join("")}
+async function toggleRemind(on){
+ if(on){if(!("Notification" in window)){say("Dieser Browser unterstützt keine Mitteilungen");S.remind=false}else{let p=Notification.permission;if(p!=="granted")p=await Notification.requestPermission();S.remind=p==="granted";if(!S.remind)say("Mitteilungen wurden nicht erlaubt")}}else S.remind=false;
+ saveS();renderAdminExtra();if(S.remind)remindCheck()}
+function showNote(title,body,tag){const opt={body,tag,icon:"icons/icon-192.png",badge:"icons/icon-192.png"};try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,opt)).catch(()=>new Notification(title,opt));else new Notification(title,opt)}catch(e){say("Mitteilung nicht möglich")}}
+function testNote(){if(!("Notification" in window)||Notification.permission!=="granted")return say("Erst Erinnerungen aktivieren");showNote("Rotenburger SV II 2017","Test: Erinnerungen funktionieren.","test")}
+function remindCheck(){if(!S.remind||!("Notification" in window)||Notification.permission!=="granted")return;const done=LS("rsv_notified",{}),now=Date.now();let ch=false;
+ db.events.forEach(e=>{const dt=evTime(e)-now;if(dt<=0)return;
+  if(dt<=2*3600000&&!done[e.id+"b"]){showNote("In Kürze: "+e.title,whenTxt(e)+" · "+e.place,"e"+e.id+"b");done[e.id+"a"]=done[e.id+"b"]=1;ch=true}
+  else if(dt<=24*3600000&&!done[e.id+"a"]){showNote((e.date===plus(0)?"Heute: ":"Morgen: ")+e.title,whenTxt(e)+" · "+e.place+" – bitte Zu-/Absage prüfen","e"+e.id+"a");done[e.id+"a"]=1;ch=true}});
+ if(ch)LSset("rsv_notified",done)}
+
+/* ---------- Import: SpielerPlus (CSV) ---------- */
+function parseCSV(t){t=t.replace(/^﻿/,"");const first=t.split(/\r?\n/)[0]||"",del=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?";":",",rows=[];let row=[],cur="",q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===del){row.push(cur);cur=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(cur);rows.push(row);row=[];cur=""}else cur+=c}
+ if(cur!==""||row.length){row.push(cur);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function normDate(s){s=String(s||"").trim();let m=s.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return m[0];m=s.match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);if(m)return(m[3].length===2?"20"+m[3]:m[3])+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");return""}
+function normStatus(s){s=String(s||"").toLowerCase();if(/(absage|abgesagt|^nein|^no\b|✖|nicht|fehlt)/.test(s))return"n";if(/(vielleicht|unsicher|maybe|\?)/.test(s))return"m";if(/(zusage|zugesagt|^ja|yes|✔|dabei|kommt|teilnahme)/.test(s))return"y";return""}
+function importRsvp(text){
+ const rows=parseCSV(text);if(rows.length<2)return say("Datei enthält keine Daten");
+ const h=rows[0].map(x=>x.toLowerCase().trim()),ix=re=>h.findIndex(x=>re.test(x));
+ let iFirst=ix(/^vorname/),iLast=ix(/^nachname/),iName=ix(/name|spieler|person|teilnehmer/);if(iFirst>=0&&iLast>=0)iName=-1;
+ let iDate=ix(/datum|date|^tag/),iStat=ix(/status|antwort|zu-?\/?absage|rückmeldung|response|teilnahme/),iTitle=ix(/titel|event|veranstaltung|termin/);if(iTitle===iDate)iTitle=-1;
+ if(iName<0&&iFirst<0){iName=0}if(iDate<0)iDate=1;if(iStat<0)iStat=2;
+ let ok=0;const miss=[];
+ rows.slice(1).forEach(r=>{let nm=iFirst>=0&&iLast>=0?(r[iFirst]+" "+r[iLast]):r[iName];nm=String(nm||"").trim();if(nm.includes(",")){const [a,b]=nm.split(",");nm=(b||"").trim()+" "+a.trim()}
+  const date=normDate(r[iDate]),st=normStatus(r[iStat]),tt=iTitle>=0?String(r[iTitle]||"").toLowerCase():"";
+  const p=db.players.find(x=>x.name.toLowerCase()===nm.toLowerCase())||db.players.find(x=>x.name.toLowerCase().startsWith(nm.toLowerCase()));
+  let evs=db.events.filter(e=>e.date===date);if(evs.length>1&&tt){const m=evs.filter(e=>e.title.toLowerCase().includes(tt)||tt.includes(e.title.toLowerCase()));if(m.length)evs=m}
+  if(!p||!evs[0]||!st){miss.push(nm+" ("+(date||"?")+")");return}
+  evs[0].rsvp=evs[0].rsvp||{};evs[0].rsvp[p.id]=st;ok++});
+ save();openDlg("Import abgeschlossen",`<p><b>${ok}</b> Rückmeldungen übernommen.</p>${miss.length?`<p class="muted">Nicht zugeordnet (${miss.length}): kein passender Spieler, Termin oder Status.</p><div class="notice warn" style="max-height:160px;overflow:auto">${miss.slice(0,40).map(safe).join("<br>")}</div>`:""}`,[{label:"OK",fn:closeDlg}])}
+function importRsvpFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{importRsvp(String(r.result));e.target.value=""};r.readAsText(f)}
+function rsvpTemplate(){download("rsv-zusagen-vorlage.csv","﻿Name;Datum;Status\r\n"+(db.players[0]?db.players[0].name:"Luca Meyer")+";"+plus(5)+";Zusage\r\n","text/csv")}
+
+/* ---------- Import: FUSSBALL.DE (Text einfügen) ---------- */
+function parseTable(txt){const t=txt.replace(/\s+/g," ").trim(),out=[];
+ const re1=/(?:^|\s)(\d{1,2})\.?\s+(.+?)\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,3})\s*:\s*(\d{1,3})\s+(-?\d{1,3})\s+(\d{1,3})(?=\s|$)/g;let m;
+ while((m=re1.exec(t))){if(+m[4]+ +m[5]+ +m[6]===+m[3]&&m[2].length<60)out.push({name:m[2].trim(),p:+m[3],gf:+m[7],ga:+m[8],pts:+m[10]})}
+ if(!out.length){const re2=/(?:^|\s)(\d{1,2})\.?\s+(.+?)\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,3})\s*:\s*(\d{1,3})\s+(\d{1,3})(?=\s|$)/g;while((m=re2.exec(t))){if(+m[4]+ +m[5]+ +m[6]===+m[3]&&m[2].length<60)out.push({name:m[2].trim(),p:+m[3],gf:+m[7],ga:+m[8],pts:+m[9]})}}
+ return out}
+function parseResults(txt){const out=[];let date="";
+ txt.split(/\r?\n/).forEach(line=>{let l=line.trim();if(!l)return;const d=normDate(l);if(d)date=d;
+  l=l.replace(/^(?:(?:Mo|Di|Mi|Do|Fr|Sa|So)\.?,?\s+(?=\d))?(?:\d{1,2}\.\d{1,2}\.(?:\d{2,4})?)?\s*[·|,-]?\s*(?:\d{1,2}:\d{2}\s*(?:Uhr)?)?\s*[·|,-]?\s*/,"");
+  const m=l.match(/^(.+?)\s+[-–:]\s+(.+?)\s+(\d{1,2})\s*:\s*(\d{1,2})\s*$/);
+  if(m)out.push({date:date||plus(0),home:m[1].trim(),away:m[2].trim(),hg:+m[3],ag:+m[4]})});
+ return out}
+function fbImport(kind){const txt=$("fbText").value;if(!txt.trim())return say("Bitte zuerst Text einfügen");
+ if(kind==="table"){const t=parseTable(txt);if(!t.length)return say("Keine Tabelle erkannt. Bitte die Zeilen mit Platz, Mannschaft, Spielen, Toren und Punkten kopieren.");
+  const cur=ours().name,guess=t.findIndex(x=>x.name.toLowerCase().includes("rotenburg")||x.name.toLowerCase()===cur.toLowerCase());
+  openDlg("Tabelle übernehmen",`<p>${t.length} Mannschaften erkannt:</p><div style="overflow-x:auto"><table>${t.map((x,i)=>`<tr><td>${i+1}</td><td>${safe(x.name)}</td><td>${x.p}</td><td>${x.gf}:${x.ga}</td><td>${x.pts}</td></tr>`).join("")}</table></div><div class="field"><label for="fbOurs">Welche ist unsere Mannschaft?</label><select id="fbOurs">${t.map((x,i)=>`<option value="${i}" ${i===guess?"selected":""}>${safe(x.name)}</option>`).join("")}</select></div><p class="muted">Die bisherige Tabelle wird ersetzt. Ergebnisse bleiben erhalten.</p>`,
+  [{label:"Übernehmen",fn:()=>{const oi=+$("fbOurs").value;db.league=t.map((x,i)=>({id:nid()+i,name:x.name,p:x.p,pts:x.pts,gf:x.gf,ga:x.ga,ours:i===oi}));db.results.forEach(r=>r.applied=false);save();closeDlg();$("fbText").value="";say("Tabelle übernommen")}},{label:"Abbrechen",alt:true,fn:closeDlg}])}
+ else{const r=parseResults(txt);if(!r.length)return say("Keine Ergebnisse erkannt. Format: „Heim - Gast 3:1“, ein Spiel pro Zeile");
+  openDlg("Ergebnisse übernehmen",`<p>${r.length} Ergebnisse erkannt:</p>${r.map(x=>`<div class="row"><span>${safe(x.home)} <b>${x.hg}:${x.ag}</b> ${safe(x.away)}</span><small>${fmt(x.date)}</small></div>`).join("")}<p class="muted">Bereits vorhandene Ergebnisse werden übersprungen. Die Tabelle wird dabei nicht verändert, nutze dafür „Als Tabelle lesen“.</p>`,
+  [{label:"Übernehmen",fn:()=>{let n=0;r.forEach(x=>{if(!db.results.some(y=>y.date===x.date&&y.home===x.home&&y.away===x.away)){db.results.push({id:nid()+n,date:x.date,home:x.home,away:x.away,hg:x.hg,ag:x.ag,applied:false});n++}});save();closeDlg();$("fbText").value="";say(n+" Ergebnisse übernommen")}},{label:"Abbrechen",alt:true,fn:closeDlg}])}}
+
+/* ---------- Team-Cloud (optional, Supabase) ---------- */
+const SQL_SETUP=`create table if not exists team_data (
+  code text primary key,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table team_data enable row level security;
+create policy "team_code_access" on team_data
+  for all
+  using (code = (current_setting('request.headers', true)::json ->> 'x-team-code'))
+  with check (code = (current_setting('request.headers', true)::json ->> 'x-team-code'));`;
+function syncCfgOK(){return S.sync.url&&S.sync.key&&S.sync.code}
+function syncHeaders(){return{apikey:S.sync.key,Authorization:"Bearer "+S.sync.key,"x-team-code":S.sync.code,"Content-Type":"application/json"}}
+function syncBase(){return S.sync.url.replace(/\/+$/,"")+"/rest/v1/team_data"}
+function syncStatus(t){const el=$("syncStatus");if(el)el.textContent=t}
+function syncPayload(){const d=JSON.parse(JSON.stringify(db));d.players.forEach(p=>delete p.dev);return d}
+function markDirty(){if(S.sync.auto&&syncCfgOK()){S.sync.dirty=true;saveS();clearTimeout(syncT);syncT=setTimeout(()=>syncPush(true),1500)}}
+async function syncPush(silent){if(!syncCfgOK())return say("Bitte URL, Schlüssel und Team-Code eintragen");
+ try{const ts=new Date().toISOString(),res=await fetch(syncBase()+"?on_conflict=code",{method:"POST",headers:{...syncHeaders(),Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{code:S.sync.code,data:syncPayload(),updated_at:ts}])});
+  if(!res.ok)throw new Error("HTTP "+res.status);S.sync.last=ts;S.sync.dirty=false;saveS();syncStatus("Zuletzt hochgeladen: "+new Date().toLocaleTimeString("de-DE"));if(!silent)say("Hochgeladen")}
+ catch(e){syncStatus("Fehler beim Hochladen: "+e.message);if(!silent)say("Hochladen fehlgeschlagen")}}
+async function syncFetch(){const res=await fetch(syncBase()+"?code=eq."+encodeURIComponent(S.sync.code)+"&select=data,updated_at",{headers:syncHeaders()});if(!res.ok)throw new Error("HTTP "+res.status);const rows=await res.json();return rows[0]||null}
+function applyRemote(row){const loc=new Map(db.players.map(p=>[p.id,p.dev]));const d=row.data;if(!d||!Array.isArray(d.players))throw new Error("Ungültige Daten");d.players=d.players.map(p=>loc.get(p.id)?{...p,dev:loc.get(p.id)}:p);db=d;migrate();try{localStorage.setItem("fairplay_db",JSON.stringify(db))}catch(e){}S.sync.last=row.updated_at;S.sync.dirty=false;saveS();applyRole()}
+async function syncPull(manual){if(!syncCfgOK())return manual&&say("Bitte URL, Schlüssel und Team-Code eintragen");
+ try{const row=await syncFetch();
+  if(!row){syncStatus("Noch keine Cloud-Daten. Lade deine Daten hoch.");if(manual)say("Cloud ist noch leer");return}
+  const newer=!S.sync.last||Date.parse(row.updated_at)>Date.parse(S.sync.last);
+  if(!newer&&!manual){syncStatus("Cloud ist aktuell");return}
+  if(S.sync.dirty&&newer)return openDlg("Konflikt",`<p>Auf diesem Gerät gibt es ungesicherte Änderungen, und die Cloud wurde zwischenzeitlich geändert.</p>`,[{label:"Cloud übernehmen",fn:()=>{applyRemote(row);closeDlg()}},{label:"Meine Daten hochladen",alt:true,fn:()=>{closeDlg();syncPush()}},{label:"Später",alt:true,fn:closeDlg}]);
+  const go=()=>{applyRemote(row);syncStatus("Von Cloud geladen: "+new Date().toLocaleTimeString("de-DE"));say("Aus der Cloud geladen")};
+  if(manual)ask("Lokale Daten durch den Stand aus der Cloud ersetzen?",go);else go()}
+ catch(e){syncStatus("Fehler beim Laden: "+e.message);if(manual)say("Laden fehlgeschlagen")}}
+function sqlDlg(){openDlg("Einrichtung (einmalig)",`<ol style="padding-left:18px"><li>Kostenloses Konto auf supabase.com anlegen und ein Projekt erstellen.</li><li>Im SQL Editor den folgenden Code ausführen.</li><li>Unter Project Settings → API die <b>Project URL</b> und den <b>anon public key</b> kopieren und hier eintragen.</li><li>Einen langen, zufälligen <b>Team-Code</b> wählen und auf allen Geräten gleich eintragen.</li></ol><textarea id="sqlTxt" readonly style="min-height:200px;font-family:monospace;font-size:12px">${safe(SQL_SETUP)}</textarea>`,[{label:"SQL kopieren",fn:()=>{const t=$("sqlTxt");t.select();(navigator.clipboard?navigator.clipboard.writeText(SQL_SETUP):Promise.reject()).then(()=>say("Kopiert"),()=>say("Bitte markierten Text kopieren"))}},{label:"Schließen",alt:true,fn:closeDlg}])}
+function syncCfgChange(){S.sync.url=$("syUrl").value.trim();S.sync.key=$("syKey").value.trim();S.sync.code=$("syCode").value.trim();S.sync.auto=$("syAuto").checked;saveS();syncStatus(syncCfgOK()?(S.sync.auto?"Automatische Synchronisierung aktiv":"Bereit"):"Noch nicht eingerichtet");if(S.sync.auto&&syncCfgOK())syncPull(false)}
+
+/* ---------- Admin-Anzeige ---------- */
+function renderAdminExtra(){
+ const set=(id,v)=>{const el=$(id);if(el&&document.activeElement!==el)el.value=v};
+ $("pinState").textContent=db.pinHash?"PIN ist gesetzt. Neue Geräte starten in der Eltern-Ansicht.":"Keine PIN gesetzt. Alle Geräte starten als Trainer.";
+ $("remState").textContent=!("Notification" in window)?"Dieser Browser unterstützt keine Mitteilungen.":Notification.permission==="denied"?"Mitteilungen sind im Browser blockiert. Bitte in den Seiteneinstellungen erlauben.":S.remind?"Aktiv: Mitteilungen 24 Stunden und 2 Stunden vor einem Termin.":"Aus.";
+ $("remOn").checked=!!S.remind;
+ set("fbUrl",S.fussballUrl);set("syUrl",S.sync.url);set("syKey",S.sync.key);set("syCode",S.sync.code);$("syAuto").checked=!!S.sync.auto;
+ if(!$("syncStatus").textContent)syncStatus(syncCfgOK()?(S.sync.auto?"Automatische Synchronisierung aktiv":"Bereit"):"Noch nicht eingerichtet")}
+function fbUrlChange(){let u=$("fbUrl").value.trim();if(u&&!/^https?:\/\//.test(u))u="https://"+u;S.fussballUrl=/^https?:\/\/([a-z0-9-]+\.)*fussball\.de(\/|$)/i.test(u)?u:"";if(u&&!S.fussballUrl)say("Bitte eine Adresse von fussball.de eintragen");saveS();renderAdminExtra()}
+
+/* ---------- Gesamt-Rendering ---------- */
+function render(){render0();renderExtra()}
+function renderExtra(){
+ renderAlerts();renderOrga();renderDev();renderReport();renderAdminExtra();
+ const fe=$("fEvent"),cur=fe.value,up=[...db.events].filter(e=>e.date>=plus(-1)).sort((a,b)=>a.date.localeCompare(b.date));
+ fe.innerHTML=`<option value="">– Termin wählen –</option>`+up.map(e=>`<option value="${e.id}">${safe(fmt(e.date)+" · "+e.title+rsvpSum(e))}</option>`).join("");fe.value=[...fe.options].some(o=>o.value===cur)?cur:"";
+ $("fbLink").href=S.fussballUrl||"https://www.fussball.de";
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderAlerts();remindCheck()}});
+setInterval(()=>{renderAlerts();remindCheck()},60000);
+
+
+load();initRole();remindCheck();if(S.sync.auto&&syncCfgOK())syncPull(false);
+{const id=location.hash.slice(1);tab(id&&$(id)&&$(id).classList.contains("tab")?id:"home",true)}
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.1"></script>
+<script>
+(function(){
+ const URL='https://vyogtavshxmkucosebzi.supabase.co';
+ const KEY='sb_publishable_R5UeC3IGwQ1YplhrIDEa6Q_LWHL3NF4';
+ const TEAM='dafe3576-e215-41a0-93fd-b955ac21825b';
+ const msg=()=>document.getElementById('cloudLoginMsg');
+ const status=()=>document.getElementById('cloudStatusText');
+ const adminStatus=()=>document.getElementById('adminCloudStatus');
+ let supa=null,activeUser=null,cloudRole=null,ready=false,remoteWrite=false,saveTimer=null,saveQueue=Promise.resolve(),lastUpdated='';
+ function note(t,ok=false){if(msg()){msg().textContent=t;msg().style.color=ok?'#9bd8b1':'#ff9292';}}
+ function setStatus(t){if(status())status().textContent=t;if(adminStatus())adminStatus().textContent=t;const ss=document.getElementById('syncStatus');if(ss)ss.textContent=t;}
+ function showApp(){document.body.classList.remove('auth-required');document.getElementById('cloudLogin').style.display='none';}
+ function showLogin(){document.body.classList.add('auth-required');document.getElementById('cloudLogin').style.display='flex';}
+ function cloudData(){const d=JSON.parse(JSON.stringify(db));(d.players||[]).forEach(p=>delete p.dev);return d;}
+ function mergeRemote(d){if(!d||!Array.isArray(d.players))throw new Error('Der Cloud-Datensatz ist unvollständig.');const localDev=new Map((db.players||[]).map(p=>[String(p.id),p.dev]));d.players=d.players.map(p=>localDev.has(String(p.id))?{...p,dev:localDev.get(String(p.id))||[]}: {...p,dev:[]});remoteWrite=true;try{db=d;migrate();localStorage.setItem('fairplay_db',JSON.stringify(db));S.sync.last=lastUpdated;S.sync.dirty=false;saveS();applyRole();render();}finally{remoteWrite=false;}}
+ async function getMembership(user){const {data,error}=await supa.from('team_memberships').select('role,team_id').eq('team_id',TEAM).eq('user_id',user.id).maybeSingle();if(error)throw error;if(!data)throw new Error('Dieses Konto ist noch keinem Team zugeordnet. Bitte den Trainer kontaktieren.');if(data.role!=='trainer')throw new Error('Dieser Zugang ist noch nicht als Trainer freigeschaltet. Eltern- und Spielerzugänge werden separat eingerichtet.');return data;}
+ async function readState(){const {data,error}=await supa.from('team_app_state').select('state,updated_at,updated_by').eq('team_id',TEAM).maybeSingle();if(error)throw error;return data;}
+ async function uploadState(silent){if(!ready||!activeUser)return note('Bitte zuerst mit dem Trainerkonto anmelden.');const snapshot=cloudData();saveQueue=saveQueue.then(async()=>{const {error}=await supa.from('team_app_state').upsert({team_id:TEAM,state:snapshot,updated_by:activeUser.id,updated_at:new Date().toISOString()},{onConflict:'team_id'});if(error)throw error;});try{await saveQueue;S.sync.dirty=false;S.sync.last=new Date().toISOString();saveS();setStatus('Cloud gespeichert · '+new Date().toLocaleTimeString('de-DE'));if(!silent)say('Mannschaftsdaten hochgeladen');}catch(e){setStatus('Cloud-Fehler: '+e.message);if(!silent)say('Cloud-Speicherung fehlgeschlagen: '+e.message);}}
+ async function downloadState(manual){if(!ready)return note('Bitte zuerst anmelden.');try{const row=await readState();if(!row||!row.state||!Array.isArray(row.state.players)){if(manual)say('Die Cloud enthält noch keine Mannschaftsdaten.');return;}lastUpdated=row.updated_at||'';mergeRemote(row.state);setStatus('Cloud geladen · '+new Date().toLocaleTimeString('de-DE'));if(manual)say('Mannschaftsdaten aus der Cloud geladen');}catch(e){setStatus('Cloud-Fehler: '+e.message);if(manual)say('Laden fehlgeschlagen: '+e.message);}}
+ async function activate(user){activeUser=user;await getMembership(user);cloudRole='trainer';ready=true;role='trainer';LSset('rsv_role','trainer');showApp();setStatus('Verbunden · Trainerkonto angemeldet');
+   const row=await readState();
+   if(row&&row.state&&Array.isArray(row.state.players)){lastUpdated=row.updated_at||'';mergeRemote(row.state);}
+   else { // Erste Inbetriebnahme: die vorbereiteten Inhalte dieser App werden in die leere Team-Cloud übernommen.
+     await uploadState(true);setStatus('Erste Mannschaftsdaten in der Cloud angelegt');
+   }
+   if(window.__rsvPoll)clearInterval(window.__rsvPoll);
+   window.__rsvPoll=setInterval(async()=>{if(!ready||document.hidden)return;try{const latest=await readState();if(latest&&latest.updated_at&&(!lastUpdated||Date.parse(latest.updated_at)>Date.parse(lastUpdated))){lastUpdated=latest.updated_at;mergeRemote(latest.state);setStatus('Neue Änderungen synchronisiert');}}catch(e){console.warn('Cloud-Abgleich:',e.message)}},20000);
+ }
+ window.cloudSignOut=async function(){ready=false;activeUser=null;cloudRole=null;if(window.__rsvPoll)clearInterval(window.__rsvPoll);if(supa)await supa.auth.signOut();showLogin();note('Du wurdest abgemeldet.',true);setStatus('Nicht angemeldet');};
+ window.syncPush=()=>uploadState(false);
+ window.syncPull=(manual)=>downloadState(!!manual);
+ window.syncCfgOK=()=>ready;
+ window.syncCfgChange=()=>{};
+ window.markDirty=function(){if(!ready||remoteWrite)return;S.sync.dirty=true;saveS();clearTimeout(saveTimer);saveTimer=setTimeout(()=>uploadState(true),1100);};
+ // The old setup wizard is intentionally retired; this app uses the already-connected team project.
+ window.sqlDlg=function(){openDlg('Team-Cloud',`<p>Die Team-Cloud ist bereits mit dem bestehenden Supabase-Projekt verbunden. Eine zusätzliche SQL-Einrichtung oder ein Team-Code ist nicht erforderlich.</p>`,[{label:'Schließen',alt:true,fn:closeDlg}]);};
+ document.getElementById('cloudLoginForm').addEventListener('submit',async e=>{e.preventDefault();if(!supa)return note('Supabase konnte nicht geladen werden. Internetverbindung prüfen.');const email=document.getElementById('cloudEmail').value.trim(),password=document.getElementById('cloudPassword').value,button=e.currentTarget.querySelector('button');button.disabled=true;button.textContent='Anmeldung läuft …';note('Anmeldung wird geprüft.',true);try{const {data,error}=await supa.auth.signInWithPassword({email,password});if(error)throw error;await activate(data.user);note('Erfolgreich angemeldet.',true);}catch(err){ready=false;showLogin();note(err.message||'Anmeldung fehlgeschlagen.');}finally{button.disabled=false;button.textContent='Anmelden';}});
+ async function boot(){if(!window.supabase||!window.supabase.createClient){note('Supabase-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen.');setStatus('Cloud-Bibliothek nicht geladen');return;}supa=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});note('Bereit. Bitte mit deinem Trainerkonto anmelden.',true);setStatus('Warte auf Anmeldung');const {data,error}=await supa.auth.getSession();if(error){note(error.message);return;}if(data.session){try{await activate(data.session.user);}catch(e){ready=false;await supa.auth.signOut();showLogin();note(e.message||'Zugriff nicht möglich.');}}}
+ boot();
+})();
+</script>
+</body></html>
