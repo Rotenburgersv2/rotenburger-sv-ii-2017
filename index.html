@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10"><meta name="description" content="Mannschafts-App des Rotenburger SV II 2017"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>Rotenburger SV II 2017 – Mannschafts-App</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10"><meta name="description" content="Mannschafts-App des Rotenburger SV II 2017"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Rotenburger SV II 2017 – Mannschafts-App</title>
 <style>
 :root{--bg:#090b10;--p:#171a22;--p2:#242832;--line:#3a3d48;--t:#f5f5f7;--m:#b7bac4;--g:#ed1b35;--red:#ff9292;--ok:#7fd67f}
 *{box-sizing:border-box}
@@ -111,7 +111,7 @@ h4{margin:0}.big{font-size:24px;font-weight:700;margin:0}
 <div class="app">
 <div class="cloud-indicator"><span class="cloud-dot"></span><span id="cloudStatusText">Cloud-Verbindung wird aufgebaut …</span><span class="cloud-account"><button type="button" onclick="cloudSignOut()">Abmelden</button></span></div>
 <header class="top">
- <a class="brand" href="#home" onclick="tab('home');return false"><img class="logo" src="icons/icon-192.png" alt="Rotenburger SV Vereinslogo"><div><h1>Rotenburger SV II 2017</h1><small>Unsere Mannschafts-App · Saison 2026/2027</small></div></a>
+ <a class="brand" href="#home" onclick="tab('home');return false"><img class="logo" src="icon-192.png" alt="Rotenburger SV Vereinslogo"><div><h1>Rotenburger SV II 2017</h1><small>Unsere Mannschafts-App · Saison 2026/2027</small></div></a>
  <div class="role-wrap"><button class="menu-trigger" id="roleBtn" onclick="roleDlg()" aria-label="Ansicht wechseln"><span aria-hidden="true">👤</span> <span id="roleLbl">Trainer</span></button><button class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="appMenu" onclick="toggleMenu()"><span aria-hidden="true">☰</span> Menü</button></div>
 </header>
 
@@ -656,7 +656,7 @@ function renderAlerts(){const now=Date.now(),l=db.events.filter(e=>evTime(e)>now
 async function toggleRemind(on){
  if(on){if(!("Notification" in window)){say("Dieser Browser unterstützt keine Mitteilungen");S.remind=false}else{let p=Notification.permission;if(p!=="granted")p=await Notification.requestPermission();S.remind=p==="granted";if(!S.remind)say("Mitteilungen wurden nicht erlaubt")}}else S.remind=false;
  saveS();renderAdminExtra();if(S.remind)remindCheck()}
-function showNote(title,body,tag){const opt={body,tag,icon:"icons/icon-192.png",badge:"icons/icon-192.png"};try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,opt)).catch(()=>new Notification(title,opt));else new Notification(title,opt)}catch(e){say("Mitteilung nicht möglich")}}
+function showNote(title,body,tag){const opt={body,tag,icon:"icon-192.png",badge:"icon-192.png"};try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,opt)).catch(()=>new Notification(title,opt));else new Notification(title,opt)}catch(e){say("Mitteilung nicht möglich")}}
 function testNote(){if(!("Notification" in window)||Notification.permission!=="granted")return say("Erst Erinnerungen aktivieren");showNote("Rotenburger SV II 2017","Test: Erinnerungen funktionieren.","test")}
 function remindCheck(){if(!S.remind||!("Notification" in window)||Notification.permission!=="granted")return;const done=LS("rsv_notified",{}),now=Date.now();let ch=false;
  db.events.forEach(e=>{const dt=evTime(e)-now;if(dt<=0)return;
