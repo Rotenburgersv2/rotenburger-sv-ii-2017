@@ -110,6 +110,46 @@ h4{margin:0}.big{font-size:24px;font-weight:700;margin:0}
 .parent-portal{display:none;min-height:100vh;padding:18px 14px 60px;background:var(--bg);color:var(--t)}
 body.parent-portal-only .app{display:none!important}body.parent-portal-only #cloudLogin{display:none!important}body.parent-portal-only #parentPortal{display:block!important}
 .parent-wrap{max-width:760px;margin:0 auto}.parent-card{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}.parent-card h2,.parent-card h3{margin:0 0 10px}.parent-entry{padding:12px 0;border-bottom:1px solid var(--line)}.parent-entry:last-child{border-bottom:0}.parent-portal input,.parent-portal textarea,.parent-portal select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0d1017;color:var(--t);margin:5px 0 10px}.parent-login-toggle{background:none;border:0;color:#9fc6ff;text-decoration:underline;padding:8px 0}
+
+/* Mobile-first polish: compact header, no sideways navigation strip */
+#nav{display:none!important}
+.top{position:sticky;top:0;z-index:40;background:rgba(9,11,16,.96);backdrop-filter:blur(14px);padding:10px 0;margin:0 -2px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.app{padding-top:8px}
+.brand{flex:1}
+.role-wrap{flex-shrink:0}
+.menu-trigger{min-height:42px;padding:9px 12px}
+.menu-trigger#menuTrigger{background:var(--g);border-color:var(--g);color:#fff}
+.card{box-shadow:0 5px 18px rgba(0,0,0,.14)}
+.hero{box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.menu-drawer{width:min(360px,92vw);padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.menu-link{font-size:15px}
+.menu-link.active{box-shadow:inset 3px 0 0 var(--g)}
+@media(max-width:700px){
+ .app{padding:6px 10px calc(100px + env(safe-area-inset-bottom))}
+ .top{gap:8px;padding:9px 0}
+ .brand{gap:8px}
+ .brand h1{font-size:14px;line-height:1.2}
+ .brand small{font-size:10px}
+ .logo{width:40px;height:40px;flex-basis:40px}
+ .role-wrap{gap:6px}
+ .role-wrap #roleBtn{font-size:12px;padding:8px}
+ .role-wrap #menuTrigger{font-size:13px;padding:9px 10px}
+ .hero{padding:17px;border-radius:17px}
+ .hero h2{font-size:24px}
+ .stats{gap:7px}
+ .stat{min-width:calc(33.333% - 6px);padding:9px 10px}
+ .stat b{font-size:20px}
+ .grid{gap:9px}
+ .card{padding:13px;border-radius:14px}
+ .head h3,.card>h3{font-size:16px}
+ .tools{gap:6px}
+ .tools input,.tools select{min-width:100%;width:100%}
+ table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+ .quick-add-wrap{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+ .quick-add-button{width:52px;height:52px;font-size:30px}
+}
+@media(min-width:701px){.top{border-radius:0 0 14px 14px}}
+
 </style></head><body class="auth-required">
 <div id="cloudLogin" class="cloud-login"><div class="cloud-login-card"><div class="cloud-mark">RSV</div><h1>Rotenburger SV II 2017</h1><p class="muted">Melde dich mit deinem persönlichen App-Konto an.</p><form id="cloudLoginForm"><label for="cloudEmail">E-Mail-Adresse</label><input id="cloudEmail" type="email" autocomplete="username" required placeholder="Deine E-Mail-Adresse"><label for="cloudPassword">Passwort</label><input id="cloudPassword" type="password" autocomplete="current-password" required placeholder="Dein Passwort"><button class="btn" type="submit">Anmelden</button></form><div class="parent-login-toggle" style="text-align:center">Noch kein Elternkonto?</div><button class="btn alt" type="button" id="showParentSignup">Als Elternteil registrieren</button><form id="parentSignup" hidden><h3>Elternkonto erstellen</h3><p class="muted">Du kannst dich selbst registrieren. Dafür brauchst du einen persönlichen Einladungscode vom Trainer, damit nur berechtigte Familien Zugriff erhalten.</p><label for="parentEmail">Deine E-Mail-Adresse</label><input id="parentEmail" type="email" required autocomplete="email" placeholder="name@beispiel.de"><label for="parentPassword">Eigenes Passwort (mindestens 8 Zeichen)</label><input id="parentPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Passwort festlegen"><label for="parentInviteCode">Einladungscode vom Trainer</label><input id="parentInviteCode" required autocomplete="off" placeholder="Persönlichen Code eingeben"><button class="btn" type="submit">Elternkonto registrieren</button><button class="parent-login-toggle" type="button" id="backToLogin">Zurück zur Anmeldung</button></form><p id="cloudLoginMsg" class="cloud-msg" role="status">Cloud wird vorbereitet …</p><small>Elternzugänge können vom Trainer für eine E-Mail-Adresse und ein Kind vorbereitet werden. Alternativ registrierst du dich hier mit dem Einladungscode. Ohne Einladung ist kein Elternzugriff möglich.</small></div></div>
 <div id="parentPortal" class="parent-portal"><div class="parent-wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="cloud-mark">RSV</div><h1>Elternbereich</h1><p class="muted" id="parentLinkedChildren">Mannschafts-App · Rotenburger SV II 2017</p></div><button class="btn alt" onclick="cloudSignOut()">Abmelden</button></div><div class="parent-card"><h2>Willkommen!</h2><p class="muted">Hier kannst du Mannschaftsinformationen einsehen. Änderungen an Mannschaftsdaten sind nur dem Trainerteam möglich.</p></div><div class="parent-card"><h2>👥 Mannschaft</h2><div id="parentPlayers"></div></div><div class="parent-card"><h2>📅 Termine</h2><div id="parentEvents"></div></div><div class="parent-card"><h2>📣 Nachrichten</h2><div id="parentNews"></div></div><div class="parent-card"><h2>🏆 Spielbetrieb</h2><div id="parentLeague"></div><div id="parentResults"></div></div><div class="parent-card"><h2>🥇 Turniere</h2><div id="parentTours"></div></div><div class="parent-card"><h2>🚗 Fahrten &amp; Helfer</h2><div id="parentOrga"></div></div><div class="parent-card"><h2>💡 Elternbox</h2><p class="muted">Nur hier kannst du Inhalte einreichen und Vorschläge unterstützen.</p><form id="parentBoxForm"><label for="parentBoxTitle">Titel</label><input id="parentBoxTitle" required maxlength="100"><label for="parentBoxBody">Dein Vorschlag</label><textarea id="parentBoxBody" required maxlength="2000" rows="4"></textarea><label><input id="parentBoxAnonymous" type="checkbox" style="width:auto"> Anonym veröffentlichen</label><button class="btn" type="submit">Vorschlag einreichen</button></form><div id="parentBoxEntries"></div></div><div class="parent-card"><h3>Weitere Kinder verknüpfen</h3><p class="muted">Wenn du mehrere Kinder in der Mannschaft hast, kannst du weitere persönliche Einladungscodes hier einlösen.</p><form id="parentLinkForm"><input id="parentLinkCode" placeholder="Weiteren Einladungscode eingeben" required><button class="btn alt" type="submit">Kind verknüpfen</button></form></div></div></div>
