@@ -24,8 +24,12 @@ Diese Version basiert auf der vom Nutzer bereitgestellten App. Navigation, Gesta
 - Verwendetes Projekt: `Rotenburger SV 2` (EU West)
 - Team: `Rotenburger SV II 2017`
 - Trainerkonto ist dem Team bereits als `trainer` zugeordnet.
-- Anmeldung erfolgt über Supabase Auth (E-Mail/Passwort); öffentliche Registrierung ist deaktiviert.
-- Gemeinsame Mannschaftsdaten werden in `public.team_app_state` gespeichert. Der Datensatz ist per Row Level Security nur für zugeordnete Trainerkonten lesbar und schreibbar.
+- Trainer melden sich mit ihrem Supabase-Auth-Konto an.
+- Eltern registrieren sich mit E-Mail, Passwort und einem persönlichen Einladungscode, den der Trainer im Adminbereich für ein Kind und eine E-Mail-Adresse erstellt. Der Code ist einmalig und 14 Tage gültig.
+- Ein Elternkonto kann mehrere Kinder verknüpfen, indem weitere Einladungscodes eingelöst werden.
+- Gemeinsame vollständige Mannschaftsdaten werden in `public.team_app_state` gespeichert. Der Datensatz ist per Row Level Security nur für Trainerkonten lesbar und schreibbar.
+- Für Eltern wird daraus ein eigener, ausdrücklich begrenzter Snapshot in `public.team_parent_state` veröffentlicht: Kader-Grunddaten, Termine, Nachrichten, Ergebnisse und Tabelle. Finanzen, interne Organisation und Entwicklungsnotizen werden nicht veröffentlicht.
+- Eltern können in der Elternansicht ausschließlich Vorschläge in der Elternbox einreichen und abstimmen. Trainer moderieren diese Einträge im Trainer-Adminbereich.
 - Entwicklungsnotizen bleiben lokal, entsprechend der vorbereiteten App.
 - Bei der ersten Anmeldung wird der vorbereitete lokale App-Datenstand in die leere Cloud übernommen. Danach wird automatisch gespeichert und regelmäßig nach Änderungen anderer Trainergeräte geprüft.
 - Nur der öffentliche Publishable Key ist in der HTML-Datei eingebunden. Kein service_role-Schlüssel wird verwendet.
@@ -39,14 +43,21 @@ Die App benötigt Internet und HTTPS, damit Supabase Auth, CDN und Cloud-Synchro
 
 Das Passwort wird nicht in die App-Datei geschrieben oder hier abgefragt. Falls es nicht mehr bekannt ist, im Supabase-Dashboard einen Passwort-Reset für das Konto auslösen.
 
+## Elternzugänge
+1. Trainer öffnet **Trainerbereich → Elternzugänge verwalten**.
+2. Kind auswählen und die E-Mail-Adresse eines Elternteils eintragen.
+3. Einladungscode erstellen und ausschließlich an diese E-Mail-Adresse weitergeben.
+4. Eltern wählen am Login „Elternkonto mit Einladungscode erstellen“, registrieren sich und bestätigen ggf. die E-Mail-Adresse.
+5. Für weitere Kinder kann ein Elternteil nach dem Login zusätzliche Einladungscodes einlösen.
+
 ## Grenzen / wichtige Hinweise
-- Eltern- und Spieler-Cloudkonten sind noch nicht freigeschaltet. Die App besitzt derzeit nur den Trainer-Cloudzugang. Die Elternansicht ist eine lokale Ansichtsumschaltung, keine eigene Anmeldung.
+- Die Elternansicht ist ein eigener, read-only Bereich. Die bisherige lokale Rollenumschaltung ist kein Ersatz für die echte Anmeldung.
 - Die Trainer-/Eltern-PIN ist kein Ersatz für Supabase Auth.
 - FUSSBALL.DE wird nicht live synchronisiert; Daten werden manuell kopiert/importiert.
 - Push-Nachrichten an geschlossene Apps sind nicht enthalten.
 - Spielerentwicklungsnotizen werden lokal gehalten und nicht mit der Cloud geteilt.
 - Bei der ersten Inbetriebnahme vorhandene Beispieldaten prüfen und durch echte Mannschaftsdaten ersetzen.
-- Ein vollständiger Browser-Login konnte in dieser Arbeitsumgebung nicht automatisiert getestet werden. HTML-/JavaScript-Syntax und Paketstruktur werden geprüft.
+- Der neue Eltern-Registrierungs- und Elternbereich wurde syntaktisch geprüft, aber noch nicht mit einem echten Elternkonto im Browser end-to-end getestet. Bitte zuerst mit einem Test-Elternkonto prüfen, bevor Einladungen an alle Familien verschickt werden.
 
 ## Dateien
 - `index.html` – App
