@@ -1,188 +1,202 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10"><meta name="description" content="Mannschafts-App des Rotenburger SV II 2017"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Rotenburger SV II 2017 – Mannschafts-App</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3a1e"><meta name="color-scheme" content="light dark"><meta name="description" content="Mannschafts-App des Rotenburger SV II 2017"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>Rotenburger SV II 2017 – Mannschafts-App</title>
 <style>
-:root{--bg:#090b10;--p:#171a22;--p2:#242832;--line:#3a3d48;--t:#f5f5f7;--m:#b7bac4;--g:#ed1b35;--red:#ff9292;--ok:#7fd67f}
+/* Design: Rasen, Kreide und Vereinsrot. Anzeigetafel-Zahlen in Schmalschrift, ruhige helle Karten. */
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+:root{
+ --font-d:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--font-b:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --bg:#f2f6ef;--p:#ffffff;--p2:#e8efe4;--line:#d6e0d1;--t:#0f2216;--m:#526257;
+ --g:#d4202f;--on-g:#ffffff;--red:#b81f2b;--ok:#17743a;
+ --pitch:#1a6b36;--pitch-deep:#0b3a1e;--focus:#17743a;
+ --okbg:#dcf1e1;--oktxt:#0f5a2c;--badbg:#fbdfe2;--badtxt:#8f1a24;--warnbg:#fff3d1;--warnline:#e6cf86;--warntxt:#5e4a0a;
+ --nav-on:#0b3a1e;--shadow:0 1px 2px rgba(15,34,22,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#08110b;--p:#111d15;--p2:#1a2b20;--line:#26392c;--t:#edf4ea;--m:#9db0a1;
+ --g:#ee3b4c;--red:#ff9199;--ok:#72d68c;
+ --pitch:#1f7d3d;--pitch-deep:#0a2815;--focus:#8fe3a6;
+ --okbg:#1a3b26;--oktxt:#b4efc4;--badbg:#4a1b22;--badtxt:#ffc9ce;--warnbg:#3a3012;--warnline:#6b5a22;--warntxt:#f3dd9a;
+ --nav-on:#1f7d3d;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#08110b;--p:#111d15;--p2:#1a2b20;--line:#26392c;--t:#edf4ea;--m:#9db0a1;
+ --g:#ee3b4c;--red:#ff9199;--ok:#72d68c;
+ --pitch:#1f7d3d;--pitch-deep:#0a2815;--focus:#8fe3a6;
+ --okbg:#1a3b26;--oktxt:#b4efc4;--badbg:#4a1b22;--badtxt:#ffc9ce;--warnbg:#3a3012;--warnline:#6b5a22;--warntxt:#f3dd9a;
+ --nav-on:#1f7d3d;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-a{color:#9cc8ff}
-.app{max-width:1100px;margin:auto;padding:14px 14px 110px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.brand{display:flex;gap:11px;align-items:center;color:inherit;text-decoration:none;min-width:0}
-.logo{width:54px;height:54px;object-fit:cover;border-radius:50%;border:2px solid var(--g);box-shadow:0 0 0 2px #fff;flex:0 0 54px}
-.brand h1{font-size:19px;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:400 15px/1.45 var(--font-b)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--ok)}
+h1,h2,h3,h4{font-family:var(--font-d);text-wrap:balance}
 .muted,small{color:var(--m)}
-.hero{background:linear-gradient(115deg,#54101b,#171a22 72%);border:1px solid #8e1b2b;border-radius:22px;padding:22px;margin-bottom:14px}
-.eyebrow{color:var(--g);font-size:11px;letter-spacing:1.5px;font-weight:bold}
-.hero h2{font-size:30px;line-height:1.1;margin:7px 0}
-.stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:10px 15px;min-width:100px;color:var(--t);text-align:left}
-.stat:hover,.stat:focus-visible{border-color:var(--g)}
-.stat b{display:block;font-size:23px}
-.nav{display:flex;gap:7px;overflow:auto;position:sticky;top:0;background:var(--bg);padding:9px 0 12px;z-index:30;scrollbar-width:none}
-.nav button{white-space:nowrap;background:var(--p);border:1px solid var(--line);color:var(--m);padding:9px 13px;border-radius:30px}
-.nav button.active{background:var(--g);color:#fff;font-weight:bold;border-color:var(--g)}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
-.card{background:var(--p);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}
+.app{max-width:1100px;margin:auto;padding-block:14px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* Kopf */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;min-width:0}
+.logo{width:48px;height:48px;object-fit:cover;border-radius:50%;flex:0 0 48px;border:2px solid var(--p);box-shadow:0 0 0 1px var(--line)}
+.brand h1{font-size:22px;line-height:1;margin:0 0 3px;text-transform:uppercase;letter-spacing:.02em;font-weight:700}
+.role-wrap{display:flex;gap:8px;align-items:center}
+.menu-trigger{display:flex;align-items:center;gap:8px;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600}
+.menu-trigger:hover{border-color:var(--pitch)}
+/* Spielfeld-Kopf */
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:22px 20px 18px;margin-bottom:14px;background:
+ repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 52px,rgba(255,255,255,0) 52px 104px),
+ linear-gradient(160deg,var(--pitch),var(--pitch-deep))}
+.pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.17;pointer-events:none}
+.hero-in{position:relative;display:grid;gap:14px}
+.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:#a9ecbd}
+.hero h2{font-size:clamp(38px,9vw,60px);line-height:.92;margin:4px 0 6px;text-transform:uppercase;font-weight:700;letter-spacing:.01em}
+.hero p{margin:0;color:#d3f0dc;max-width:46ch}
+.next-btn{display:grid;gap:2px;width:100%;max-width:440px;text-align:left;background:#fff;color:#0b3a1e;border:0;border-radius:12px;padding:11px 14px}
+.next-btn .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#c0222f}
+.next-btn b{font-family:var(--font-d);font-size:24px;line-height:1.05;font-weight:700}
+.next-btn span:last-child{font-size:13px;color:#3d5545}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 16px;min-width:96px;text-align:left;color:#fff}
+.stat:hover,.stat:focus-visible{border-color:#fff}
+.stat b{display:block;font:700 34px/1 var(--font-d);font-variant-numeric:tabular-nums}
+.stat small{color:#bfe6cb;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+/* Navigation */
+.nav{display:flex;gap:6px;overflow:auto;position:sticky;top:0;background:var(--bg);padding:8px 0 12px;z-index:30;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{white-space:nowrap;background:var(--p);border:1px solid var(--line);color:var(--m);padding:8px 14px;border-radius:999px;font-weight:600}
+.nav button:hover{color:var(--t);border-color:var(--pitch)}
+.nav button.active{background:var(--nav-on);color:#fff;border-color:var(--nav-on)}
+/* Raster & Karten */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.card{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;box-shadow:var(--shadow)}
 .s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}.s12{grid-column:span 12}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.head h3,.card>h3{margin:0 0 4px;font-size:17px}.head h3{margin:0}
-.pill{border-radius:30px;padding:4px 9px;background:#293e57;font-size:11px;color:#d4e4f4;display:inline-block}
-.green{background:#2b4526;color:#d7f6a8}.redp{background:#5a1c26;color:#ffd0d6}
-.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:bold;text-decoration:none;display:inline-block}
-.btn.alt{background:#2a3e57;color:var(--t);border:1px solid var(--line)}
-.btn.sm{padding:6px 9px;font-size:12px}
-.btn:focus-visible,button:focus-visible,[role=button]:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);border-radius:8px}
+.head h3,.card>h3{margin:0 0 4px;font-size:22px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;font-weight:700}.head h3{margin:0}
+h4{font-size:17px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.big{font:700 30px/1 var(--font-d);margin:0;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;background:var(--p2);color:var(--m);font-size:12px;font-weight:600}
+.green{background:var(--okbg);color:var(--oktxt)}.redp{background:var(--badbg);color:var(--badtxt)}
+/* Buttons */
+.btn{display:inline-block;background:var(--g);color:var(--on-g);border:0;border-radius:10px;padding:10px 15px;font-weight:600;text-decoration:none;line-height:1.2}
+.btn:hover{filter:brightness(1.06)}
+.btn.alt{background:transparent;color:var(--t);border:1px solid var(--line)}
+.btn.alt:hover{border-color:var(--pitch);background:var(--p2)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.btn:focus-visible,button:focus-visible,[role=button]:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* Listen */
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 .click{cursor:pointer}.click:hover{background:var(--p2)}
-.click::after{content:"";}
-.avatar{background:#304660;border-radius:12px;padding:10px;min-width:42px;text-align:center;font-weight:bold}
-.person{display:flex;align-items:center;gap:10px}
+.avatar{background:var(--okbg);color:var(--oktxt);border-radius:10px;min-width:42px;padding:9px 8px;text-align:center;font:700 17px/1 var(--font-d);letter-spacing:.04em}
+.person{display:flex;align-items:center;gap:12px}
+.event{display:flex;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);align-items:center}
+.event:last-child{border-bottom:0}
+.date{background:var(--pitch-deep);color:#fff;border-radius:10px;padding:6px 8px;text-align:center;min-width:54px}
+.date b{display:block;font:700 26px/1 var(--font-d);font-variant-numeric:tabular-nums}
+.date small{color:#a9ecbd;font-weight:600;letter-spacing:.08em;font-size:11px}
+.score{font:700 20px/1 var(--font-d);padding:2px 8px;background:var(--p2);border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Formulare */
 .field{display:grid;gap:5px;margin:10px 0}
-.field label{font-size:12px;color:var(--m)}
-input,select,textarea{background:#0d1929;color:var(--t);border:1px solid #354c68;border-radius:10px;padding:10px;width:100%}
+.field label{font-size:12px;font-weight:600;color:var(--m);letter-spacing:.02em}
+input,select,textarea{background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:10px;padding:10px 11px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:var(--pitch)}
 textarea{min-height:85px}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.notice{padding:12px;background:#203625;border:1px solid #395c36;border-radius:12px;font-size:13px}
-.notice.click:hover{background:#27452d}
-.notice.warn{background:#3a2a15;border-color:#6b4a1f}
-.event{display:flex;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);align-items:center;border-radius:8px}
-.event:last-child{border-bottom:0}
-.date{background:#2a4057;border-radius:11px;padding:7px 10px;text-align:center;min-width:52px}
-.date b{display:block;font-size:19px}.date small{color:var(--g);font-weight:bold}
-.empty{padding:20px;text-align:center;color:var(--m);border:1px dashed var(--line);border-radius:12px}
 .check{display:flex;gap:9px;align-items:center;padding:7px 4px}
-.check input{width:auto;accent-color:var(--g)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--m)}
-tr.click td{cursor:pointer}
+.check input{width:auto;accent-color:var(--pitch)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .tools input,.tools select{width:auto;flex:1;min-width:140px}
+.notice{padding:12px;background:var(--p2);border:1px solid var(--line);border-radius:12px;font-size:14px}
+.notice.click:hover{border-color:var(--pitch)}
+.notice.warn{background:var(--warnbg);border-color:var(--warnline);color:var(--warntxt)}
+.empty{padding:20px;text-align:center;color:var(--m);border:1px dashed var(--line);border-radius:12px}
+/* Tabellen */
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+tr.click td{cursor:pointer}
+tr.click:hover td{background:var(--p2)}
+tr.ours td{background:var(--okbg);color:var(--oktxt);font-weight:600}
+tr.ours:hover td{background:var(--okbg)}
+/* Bereiche */
 .tab{display:none;scroll-margin-top:70px}.tab.active{display:block}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:12px;opacity:0;z-index:2147483600;pointer-events:none;transition:opacity .2s;max-width:90vw}
+[hidden]{display:none!important}
+body.parent .trainer-only{display:none!important}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--t);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;z-index:2147483600;pointer-events:none;transition:opacity .2s;max-width:90vw;font-weight:500}
 .toast.show{opacity:1}
 /* Menü */
-.menu-trigger{display:flex;align-items:center;gap:8px;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
-.menu-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100}
-.menu-drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);background:#11151e;border-left:1px solid var(--line);box-shadow:-15px 0 45px #0008;z-index:101;transform:translateX(110%);visibility:hidden;transition:transform .22s,visibility .22s;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:16px 12px 28px}
+.menu-backdrop{display:none;position:fixed;inset:0;background:rgba(5,15,9,.6);z-index:100}
+.menu-drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);background:var(--p);border-left:1px solid var(--line);box-shadow:-15px 0 45px rgba(0,0,0,.25);z-index:101;transform:translateX(110%);visibility:hidden;transition:transform .22s,visibility .22s;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:16px 12px 28px}
 body.menu-open{overflow:hidden}
 body.menu-open .menu-backdrop{display:block}
 body.menu-open .menu-drawer{transform:none;visibility:visible}
 .menu-head{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
-.menu-head b,.menu-head small{display:block}
+.menu-head b{display:block;font:700 20px/1 var(--font-d);text-transform:uppercase;letter-spacing:.02em}.menu-head small{display:block;margin-top:3px}
 .menu-close{background:transparent;border:0;color:var(--t);font-size:30px;padding:0 8px}
-.menu-link{display:flex;align-items:center;gap:12px;color:var(--t);padding:12px;border-radius:11px;border:1px solid transparent;background:none;text-align:left;min-height:46px;width:100%;text-decoration:none}
+.menu-link{display:flex;align-items:center;gap:12px;color:var(--t);padding:12px;border-radius:11px;border:1px solid transparent;background:none;text-align:left;min-height:46px;width:100%;text-decoration:none;font-weight:500}
 .menu-link:hover,.menu-link:focus-visible{background:var(--p2);border-color:var(--line)}
-.menu-link.active{background:#39131b;border-color:#782334}
+.menu-link.active{background:var(--okbg);color:var(--oktxt);font-weight:600}
 .menu-divider{height:1px;background:var(--line);margin:8px 4px}
-/* Schnellaktion */
-.quick-add-wrap{position:fixed;left:16px;bottom:20px;z-index:50}
-.quick-add-button{width:58px;height:58px;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:34px;line-height:1;box-shadow:0 8px 24px #0007}
-.quick-add-panel{display:none;position:absolute;left:0;bottom:70px;width:min(270px,calc(100vw - 32px));padding:10px;background:#11151e;border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 35px #0009;gap:6px;flex-direction:column}
+/* Schnellzugriff */
+.quick-add-wrap{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50}
+.quick-add-button{width:56px;height:56px;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:32px;line-height:1;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.quick-add-panel{display:none;position:absolute;left:0;bottom:68px;width:min(270px,calc(100vw - 32px));padding:10px;background:var(--p);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 35px rgba(0,0,0,.25);gap:6px;flex-direction:column}
 .quick-add-wrap.open .quick-add-panel{display:flex}
-.quick-add-panel b{padding:6px 8px}
-.quick-add-panel button{background:var(--p);border:1px solid var(--line);color:var(--t);text-align:left;padding:11px;border-radius:9px}
-.quick-add-panel button:hover{border-color:var(--g)}
+.quick-add-panel b{padding:6px 8px;font:700 16px/1 var(--font-d);text-transform:uppercase;letter-spacing:.04em}
+.quick-add-panel button{background:var(--p);border:1px solid var(--line);text-align:left;padding:11px;border-radius:9px;font-weight:500}
+.quick-add-panel button:hover{border-color:var(--pitch);background:var(--p2)}
 /* Dialog */
 dialog{background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(520px,94vw);max-height:90vh;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-dialog h3{margin:0 0 6px}
+dialog::backdrop{background:rgba(5,15,9,.65)}
+dialog h3{margin:0 0 6px;font-size:26px;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
 .dlg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .dlg-actions .sp{flex:1}
-.shortcut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.shortcut-grid .btn{min-height:44px;white-space:normal;text-align:left}
 .hit small{display:block}
-@media(min-width:700px){.shortcut-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:700px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.hero h2{font-size:26px}.brand h1{font-size:16px}.logo{width:46px;height:46px;flex-basis:46px}.formgrid{grid-template-columns:1fr}.formgrid.keep2{grid-template-columns:1fr 1fr}}
-@media print{.nav,.quick-add-wrap,.menu-trigger,.btn,.top,.hero,.category-shortcuts{display:none!important}.tab{display:block!important}body{background:#fff;color:#000}.card{border-color:#999;background:#fff;color:#000}.muted,small{color:#333}}
-[hidden]{display:none!important}
-body.parent .trainer-only{display:none!important}
-.top{flex-wrap:wrap}.role-wrap{display:flex;gap:8px;align-items:center}
-h4{margin:0}.big{font-size:24px;font-weight:700;margin:0}
-.seg{display:inline-flex;gap:4px}.seg button{min-width:40px;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--p2);color:var(--t)}
-.seg button.on.y{background:#2b4526;border-color:#5aa24f}.seg button.on.n{background:#5a1c26;border-color:#c0394d}.seg button.on.m{background:#5a4a1c;border-color:#c9a23a}
+/* Zu-/Absagen, Entwicklung */
+.seg{display:inline-flex;gap:4px}
+.seg button{min-width:40px;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--p);color:var(--t)}
+.seg button.on.y{background:var(--okbg);border-color:var(--ok);color:var(--oktxt)}
+.seg button.on.n{background:var(--badbg);border-color:var(--red);color:var(--badtxt)}
+.seg button.on.m{background:var(--warnbg);border-color:var(--warnline);color:var(--warntxt)}
 .skill{display:grid;grid-template-columns:90px 1fr 22px 38px;align-items:center;gap:8px;margin:6px 0}
-.bar{height:10px;background:var(--p2);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
-
-.cloud-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 0%,#54101b 0,#090b10 60%)}.cloud-login-card{width:min(100%,430px);background:#171a22;border:1px solid #8e1b2b;border-radius:22px;padding:26px;box-shadow:0 20px 70px #0008}.cloud-login-card h1{font-size:23px;margin:12px 0 6px}.cloud-mark{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#ed1b35;color:white;font-weight:900;border:3px solid white}.cloud-login-card form{display:grid;gap:9px;margin:20px 0}.cloud-login-card label{font-size:13px;color:#ddd}.cloud-login-card input{width:100%;padding:13px;border-radius:10px;border:1px solid #555;background:#0d1017;color:white}.cloud-login-card .btn{width:100%;padding:13px}.cloud-msg{min-height:22px;color:#ff9292;font-size:13px}.cloud-login-card small{display:block;line-height:1.5}.auth-required .app,.auth-required .menu-backdrop,.auth-required .menu-drawer,.auth-required .quick-add-wrap{display:none!important}.auth-required #cloudLogin{display:flex!important}.cloud-account{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}.cloud-account button{background:#242832;border:1px solid #3a3d48;color:#eee;border-radius:9px;padding:7px 10px}.cloud-indicator{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:12px;color:#b7bac4;margin:-5px 0 10px}.cloud-dot{width:8px;height:8px;border-radius:50%;background:#32c879;display:inline-block}
-
-.parent-portal{display:none;min-height:100vh;padding:18px 14px 60px;background:var(--bg);color:var(--t)}
-body.parent-portal-only .app{display:none!important}body.parent-portal-only #cloudLogin{display:none!important}body.parent-portal-only #parentPortal{display:block!important}
-.parent-wrap{max-width:760px;margin:0 auto}.parent-card{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}.parent-card h2,.parent-card h3{margin:0 0 10px}.parent-entry{padding:12px 0;border-bottom:1px solid var(--line)}.parent-entry:last-child{border-bottom:0}.parent-portal input,.parent-portal textarea,.parent-portal select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0d1017;color:var(--t);margin:5px 0 10px}.parent-login-toggle{background:none;border:0;color:#9fc6ff;text-decoration:underline;padding:8px 0}
-
-/* Mobile-first polish: compact header, no sideways navigation strip */
-#nav{display:none!important}
-.top{position:sticky;top:0;z-index:40;background:rgba(9,11,16,.96);backdrop-filter:blur(14px);padding:10px 0;margin:0 -2px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
-.app{padding-top:8px}
-.brand{flex:1}
-.role-wrap{flex-shrink:0}
-.menu-trigger{min-height:42px;padding:9px 12px}
-.menu-trigger#menuTrigger{background:var(--g);border-color:var(--g);color:#fff}
-.card{box-shadow:0 5px 18px rgba(0,0,0,.14)}
-.hero{box-shadow:0 12px 30px rgba(0,0,0,.2)}
-.menu-drawer{width:min(360px,92vw);padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom))}
-.menu-link{font-size:15px}
-.menu-link.active{box-shadow:inset 3px 0 0 var(--g)}
-@media(max-width:700px){
- .app{padding:6px 10px calc(100px + env(safe-area-inset-bottom))}
- .top{gap:8px;padding:9px 0}
- .brand{gap:8px}
- .brand h1{font-size:14px;line-height:1.2}
- .brand small{font-size:10px}
- .logo{width:40px;height:40px;flex-basis:40px}
- .role-wrap{gap:6px}
- .role-wrap #roleBtn{font-size:12px;padding:8px}
- .role-wrap #menuTrigger{font-size:13px;padding:9px 10px}
- .hero{padding:17px;border-radius:17px}
- .hero h2{font-size:24px}
- .stats{gap:7px}
- .stat{min-width:calc(33.333% - 6px);padding:9px 10px}
- .stat b{font-size:20px}
- .grid{gap:9px}
- .card{padding:13px;border-radius:14px}
- .head h3,.card>h3{font-size:16px}
- .tools{gap:6px}
- .tools input,.tools select{min-width:100%;width:100%}
- table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
- .quick-add-wrap{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
- .quick-add-button{width:52px;height:52px;font-size:30px}
-}
-@media(min-width:701px){.top{border-radius:0 0 14px 14px}}
-
-</style></head><body class="auth-required">
-<div id="cloudLogin" class="cloud-login"><div class="cloud-login-card"><div class="cloud-mark">RSV</div><h1>Rotenburger SV II 2017</h1><p class="muted">Melde dich mit deinem persönlichen App-Konto an.</p><form id="cloudLoginForm"><label for="cloudEmail">E-Mail-Adresse</label><input id="cloudEmail" type="email" autocomplete="username" required placeholder="Deine E-Mail-Adresse"><label for="cloudPassword">Passwort</label><input id="cloudPassword" type="password" autocomplete="current-password" required placeholder="Dein Passwort"><button class="btn" type="submit">Anmelden</button></form><div class="parent-login-toggle" style="text-align:center">Noch kein Elternkonto?</div><button class="btn alt" type="button" id="showParentSignup">Als Elternteil registrieren</button><form id="parentSignup" hidden><h3>Elternkonto erstellen</h3><p class="muted">Du kannst dich selbst registrieren. Dafür brauchst du einen persönlichen Einladungscode vom Trainer, damit nur berechtigte Familien Zugriff erhalten.</p><label for="parentEmail">Deine E-Mail-Adresse</label><input id="parentEmail" type="email" required autocomplete="email" placeholder="name@beispiel.de"><label for="parentPassword">Eigenes Passwort (mindestens 8 Zeichen)</label><input id="parentPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Passwort festlegen"><label for="parentInviteCode">Einladungscode vom Trainer</label><input id="parentInviteCode" required autocomplete="off" placeholder="Persönlichen Code eingeben"><button class="btn" type="submit">Elternkonto registrieren</button><button class="parent-login-toggle" type="button" id="backToLogin">Zurück zur Anmeldung</button></form><p id="cloudLoginMsg" class="cloud-msg" role="status">Cloud wird vorbereitet …</p><small>Elternzugänge können vom Trainer für eine E-Mail-Adresse und ein Kind vorbereitet werden. Alternativ registrierst du dich hier mit dem Einladungscode. Ohne Einladung ist kein Elternzugriff möglich.</small></div></div>
-<div id="parentPortal" class="parent-portal"><div class="parent-wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="cloud-mark">RSV</div><h1>Elternbereich</h1><p class="muted" id="parentLinkedChildren">Mannschafts-App · Rotenburger SV II 2017</p></div><button class="btn alt" onclick="cloudSignOut()">Abmelden</button></div><div class="parent-card"><h2>Willkommen!</h2><p class="muted">Hier kannst du Mannschaftsinformationen einsehen. Änderungen an Mannschaftsdaten sind nur dem Trainerteam möglich.</p></div><div class="parent-card"><h2>👥 Mannschaft</h2><div id="parentPlayers"></div></div><div class="parent-card"><h2>📅 Termine</h2><div id="parentEvents"></div></div><div class="parent-card"><h2>📣 Nachrichten</h2><div id="parentNews"></div></div><div class="parent-card"><h2>🏆 Spielbetrieb</h2><div id="parentLeague"></div><div id="parentResults"></div></div><div class="parent-card"><h2>🥇 Turniere</h2><div id="parentTours"></div></div><div class="parent-card"><h2>🚗 Fahrten &amp; Helfer</h2><div id="parentOrga"></div></div><div class="parent-card"><h2>💡 Elternbox</h2><p class="muted">Nur hier kannst du Inhalte einreichen und Vorschläge unterstützen.</p><form id="parentBoxForm"><label for="parentBoxTitle">Titel</label><input id="parentBoxTitle" required maxlength="100"><label for="parentBoxBody">Dein Vorschlag</label><textarea id="parentBoxBody" required maxlength="2000" rows="4"></textarea><label><input id="parentBoxAnonymous" type="checkbox" style="width:auto"> Anonym veröffentlichen</label><button class="btn" type="submit">Vorschlag einreichen</button></form><div id="parentBoxEntries"></div></div><div class="parent-card"><h3>Weitere Kinder verknüpfen</h3><p class="muted">Wenn du mehrere Kinder in der Mannschaft hast, kannst du weitere persönliche Einladungscodes hier einlösen.</p><form id="parentLinkForm"><input id="parentLinkCode" placeholder="Weiteren Einladungscode eingeben" required><button class="btn alt" type="submit">Kind verknüpfen</button></form></div></div></div>
+.bar{height:10px;background:var(--p2);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pitch)}
+@media(max-width:700px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.formgrid{grid-template-columns:1fr}.formgrid.keep2{grid-template-columns:1fr 1fr}.hero{padding:18px 16px 16px}.brand h1{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.nav,.quick-add-wrap,.menu-trigger,.btn,.top,.hero,.category-shortcuts{display:none!important}.tab{display:block!important}body{background:#fff;color:#000}.card{border-color:#999;background:#fff;color:#000;box-shadow:none}.muted,small{color:#333}}
+</style></head><body>
 <div class="app">
-<div class="cloud-indicator"><span class="cloud-dot"></span><span id="cloudStatusText">Cloud-Verbindung wird aufgebaut …</span><span class="cloud-account"><button type="button" onclick="cloudSignOut()">Abmelden</button></span></div>
 <header class="top">
- <a class="brand" href="#home" onclick="tab('home');return false"><img class="logo" src="icon-192.png" alt="Rotenburger SV Vereinslogo"><div><h1>Rotenburger SV II 2017</h1><small>Unsere Mannschafts-App · Saison 2026/2027</small></div></a>
- <div class="role-wrap"><button class="menu-trigger" id="roleBtn" onclick="roleDlg()" aria-label="Ansicht wechseln"><span aria-hidden="true">👤</span> <span id="roleLbl">Trainer</span></button><button class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="appMenu" onclick="toggleMenu()"><span aria-hidden="true">☰</span> Menü</button></div>
+ <a class="brand" href="#home" onclick="tab('home');return false"><img class="logo" src="icons/icon-192.png" alt="Rotenburger SV Vereinslogo"><div><h1>Rotenburger SV II 2017</h1><small>Unsere Mannschafts-App · Saison 2026/2027</small></div></a>
+ <div class="role-wrap"><button class="menu-trigger" id="roleBtn" onclick="roleDlg()" aria-label="Ansicht wechseln"><span id="roleLbl">Trainer</span> <span aria-hidden="true">▾</span></button><button class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="appMenu" onclick="toggleMenu()"><span aria-hidden="true">☰</span> Menü</button></div>
 </header>
 
-<section class="hero"><div class="eyebrow">SAISON 2026 / 2027</div><h2>Gemeinsam besser.<br>Rotenburger SV II 2017.</h2><div class="muted">Euer digitaler Mittelpunkt für Spiele, Turniere und Elternkommunikation.</div>
+<section class="hero"><svg class="pitch" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="14" y="14" width="572" height="192" rx="4"/><line x1="300" y1="14" x2="300" y2="206"/><circle cx="300" cy="110" r="34"/><circle cx="300" cy="110" r="2.5" fill="#fff"/><rect x="14" y="62" width="64" height="96"/><rect x="14" y="86" width="26" height="48"/><rect x="522" y="62" width="64" height="96"/><rect x="560" y="86" width="26" height="48"/></svg>
+ <div class="hero-in"><div><div class="eyebrow">Saison 2026 / 2027</div><h2>Gemeinsam besser.</h2><p>Rotenburger SV II 2017. Euer digitaler Mittelpunkt für Spiele, Turniere und Elternkommunikation.</p></div>
+ <div id="heroNext"></div>
  <div class="stats">
   <button class="stat" onclick="tab('team')"><b id="nPlayers">0</b><small>Spieler</small></button>
   <button class="stat" onclick="tab('calendar')"><b id="nEvents">0</b><small>Termine</small></button>
   <button class="stat" onclick="tab('ideas')"><b id="nIdeas">0</b><small>Vorschläge</small></button>
- </div></section>
+ </div></div></section>
 
 <nav class="nav" id="nav" aria-label="Bereiche"></nav>
 
 <main>
 <!-- ÜBERSICHT -->
-<section id="home" class="tab"><div class="grid"><div class="card s12"><div class="notice warn"><b>Hinweis zur Erstnutzung:</b> Die vorbereiteten Beispieldaten (Spielernamen, Ergebnisse, Termine und Buchungen) dienen als Muster. Bitte vor der echten Nutzung prüfen und durch eure Mannschaftsdaten ersetzen.</div></div>
+<section id="home" class="tab"><div class="grid">
+ <div class="card s12" id="homeStart" hidden><div id="homeStartBody"></div></div>
  <div class="card s12" id="homeAlertCard" hidden><div id="homeAlert"></div></div>
- <div class="card s7"><div class="head"><h3>📌 Das steht an</h3><button class="btn alt sm" onclick="tab('calendar')">Alle Termine</button></div><div id="homeEvents"></div></div>
- <div class="card s5"><div class="head"><h3>📊 Saisonübersicht</h3><button class="btn alt sm" onclick="tab('league')">Details</button></div><div class="formgrid keep2" id="seasonStats"></div></div>
- <div class="card s6"><div class="head"><h3>📣 Neuigkeiten</h3><button class="btn alt sm" onclick="tab('news')">Mehr</button></div><div id="homeNews"></div></div>
- <div class="card s6"><div class="head"><h3>💡 Elternbox</h3><button class="btn alt sm" onclick="tab('ideas')">Zur Box</button></div><div id="homeIdeas"></div></div>
- <div class="card s12"><div class="head"><h3>🏆 Aktuelle Tabelle</h3><button class="btn alt sm" onclick="tab('league')">Spielbetrieb</button></div><div id="homeTable"></div></div>
+ <div class="card s7"><div class="head"><h3>Das steht an</h3><button class="btn alt sm" onclick="tab('calendar')">Alle Termine</button></div><div id="homeEvents"></div></div>
+ <div class="card s5"><div class="head"><h3>Saisonübersicht</h3><button class="btn alt sm" onclick="tab('league')">Details</button></div><div class="formgrid keep2" id="seasonStats"></div></div>
+ <div class="card s6"><div class="head"><h3>Neuigkeiten</h3><button class="btn alt sm" onclick="tab('news')">Mehr</button></div><div id="homeNews"></div></div>
+ <div class="card s6"><div class="head"><h3>Elternbox</h3><button class="btn alt sm" onclick="tab('ideas')">Zur Box</button></div><div id="homeIdeas"></div></div>
+ <div class="card s12"><div class="head"><h3>Aktuelle Tabelle</h3><button class="btn alt sm" onclick="tab('league')">Spielbetrieb</button></div><div id="homeTable"></div></div>
 </div></section>
 
 <!-- MANNSCHAFT -->
 <section id="team" class="tab"><div class="grid">
- <div class="card s8"><div class="head"><h3>👥 Mannschaftskader</h3><span class="pill" id="teamCount"></span></div>
+ <div class="card s8"><div class="head"><h3>Mannschaftskader</h3><span class="pill" id="teamCount"></span></div>
   <div class="tools"><input id="pSearch" type="search" placeholder="Spieler suchen…" oninput="render()" aria-label="Spieler suchen"><select id="pFilter" onchange="render()" aria-label="Position filtern"><option value="">Alle Positionen</option><option>Feldspieler</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select><button class="btn alt sm" onclick="exportCSV('kader',playersRows())">⬇ CSV</button></div>
   <div id="players"></div></div>
  <div class="card trainer-only s4"><h3>Spieler hinzufügen</h3><div class="field"><label for="pName">Name</label><input id="pName" placeholder="Vor- und Nachname"></div><div class="field"><label for="pNo">Nummer</label><input id="pNo" type="number" placeholder="10"></div><div class="field"><label for="pPos">Position</label><select id="pPos"><option>Feldspieler</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select></div><button class="btn" onclick="addPlayer()">Hinzufügen</button></div>
@@ -190,7 +204,7 @@ body.parent-portal-only .app{display:none!important}body.parent-portal-only #clo
 
 <!-- KALENDER -->
 <section id="calendar" class="tab"><div class="grid">
- <div class="card s7"><div class="head"><h3>📅 Mannschaftskalender</h3><button class="btn alt sm" onclick="exportICS()">⬇ Kalender (.ics)</button></div>
+ <div class="card s7"><div class="head"><h3>Mannschaftskalender</h3><button class="btn alt sm" onclick="exportICS()">⬇ Kalender (.ics)</button></div>
   <div class="tools"><select id="eFilter" onchange="render()" aria-label="Art filtern"><option value="">Alle Arten</option><option>Spiel</option><option>Training</option><option>Turnier</option><option>Vereinsveranstaltung</option></select><select id="eWhen" onchange="render()" aria-label="Zeitraum"><option value="up">Kommende</option><option value="past">Vergangene</option><option value="all">Alle</option></select></div>
   <div id="events"></div></div>
  <div class="card trainer-only s5"><h3>Termin erstellen</h3><div class="field"><label for="eTitle">Titel</label><input id="eTitle" placeholder="Auswärtsspiel"></div><div class="formgrid keep2"><div class="field"><label for="eDate">Datum</label><input id="eDate" type="date"></div><div class="field"><label for="eTime">Uhrzeit</label><input id="eTime" type="time" value="10:00"></div></div><div class="field"><label for="eType">Art</label><select id="eType"><option>Spiel</option><option>Training</option><option>Turnier</option><option>Vereinsveranstaltung</option></select></div><div class="field"><label for="ePlace">Ort</label><input id="ePlace" placeholder="Sportplatz / Halle"></div><button class="btn" onclick="addEvent()">Termin speichern</button></div>
@@ -198,23 +212,23 @@ body.parent-portal-only .app{display:none!important}body.parent-portal-only #clo
 
 <!-- SPIELBETRIEB -->
 <section id="league" class="tab"><div class="grid">
- <div class="card s7"><div class="head"><h3>🏆 Ligatabelle</h3><span class="pill">Manuell gepflegt</span></div><p class="muted" style="margin-top:0">Zeile antippen zum Bearbeiten, oder unten von FUSSBALL.DE einfügen.</p><div id="leagueTable"></div></div>
+ <div class="card s7"><div class="head"><h3>Ligatabelle</h3><span class="pill">Manuell gepflegt</span></div><p class="muted" style="margin-top:0">Zeile antippen zum Bearbeiten, oder unten von FUSSBALL.DE einfügen.</p><div id="leagueTable"></div></div>
  <div class="card trainer-only s5"><h3>Mannschaft zur Tabelle hinzufügen</h3><div class="field"><label for="tName">Mannschaft</label><input id="tName" placeholder="Name"></div><div class="formgrid keep2"><div class="field"><label for="tP">Spiele</label><input id="tP" type="number" value="0"></div><div class="field"><label for="tPts">Punkte</label><input id="tPts" type="number" value="0"></div><div class="field"><label for="tGF">Tore</label><input id="tGF" type="number" value="0"></div><div class="field"><label for="tGA">Gegentore</label><input id="tGA" type="number" value="0"></div></div><button class="btn" onclick="addTeam()">Hinzufügen</button></div>
  <div class="card s7"><div class="head"><h3>Ergebnisse</h3><button class="btn alt sm" onclick="exportCSV('ergebnisse',resultsRows())">⬇ CSV</button></div><div id="results"></div></div>
  <div class="card trainer-only s5"><h3>Ergebnis eintragen</h3><div class="field"><label for="rDate">Datum</label><input id="rDate" type="date"></div><div class="field"><label for="rHome">Heim</label><input id="rHome" list="teamList" placeholder="Heimmannschaft"></div><div class="field"><label for="rAway">Gast</label><input id="rAway" list="teamList" placeholder="Gastmannschaft"></div><datalist id="teamList"></datalist><div class="formgrid keep2"><div class="field"><label for="rHG">Tore Heim</label><input id="rHG" type="number" min="0"></div><div class="field"><label for="rAG">Tore Gast</label><input id="rAG" type="number" min="0"></div></div><label class="check"><input id="rApply" type="checkbox" checked> Tabelle automatisch aktualisieren</label><button class="btn" onclick="addResult()">Ergebnis speichern</button></div>
-<div class="card s12 trainer-only"><div class="head"><h3>🔗 Von FUSSBALL.DE einfügen</h3><a class="btn alt sm" id="fbLink" href="https://www.fussball.de" target="_blank" rel="noopener">fussball.de öffnen ↗</a></div><p class="muted" style="margin-top:0">FUSSBALL.DE hat keine offene Schnittstelle. So geht es in Sekunden: Tabelle oder Spielplan dort markieren, kopieren und hier einfügen.</p><div class="field"><label for="fbText">Eingefügter Text</label><textarea id="fbText" placeholder="1 JSG Beispiel 8 7 1 0 25:6 19 22&#10;2 Rotenburger SV II 8 6 1 1 21:8 13 19 …"></textarea></div><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="fbImport('table')">Als Tabelle lesen</button><button class="btn alt" onclick="fbImport('results')">Als Ergebnisse lesen</button></div></div>
+<div class="card s12 trainer-only"><div class="head"><h3>Von FUSSBALL.DE einfügen</h3><a class="btn alt sm" id="fbLink" href="https://www.fussball.de" target="_blank" rel="noopener">fussball.de öffnen ↗</a></div><p class="muted" style="margin-top:0">FUSSBALL.DE hat keine offene Schnittstelle. So geht es in Sekunden: Tabelle oder Spielplan dort markieren, kopieren und hier einfügen.</p><div class="field"><label for="fbText">Eingefügter Text</label><textarea id="fbText" placeholder="1 JSG Beispiel 8 7 1 0 25:6 19 22&#10;2 Rotenburger SV II 8 6 1 1 21:8 13 19 …"></textarea></div><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="fbImport('table')">Als Tabelle lesen</button><button class="btn alt" onclick="fbImport('results')">Als Ergebnisse lesen</button></div></div>
 </div></section>
 
 <!-- TURNIERE -->
 <section id="tournaments" class="tab"><div class="grid">
- <div class="card s7"><div class="head"><h3>🥇 Turnierverwaltung</h3><span class="pill green">Trainerbereich</span></div><div id="tours"></div></div>
+ <div class="card s7"><div class="head"><h3>Turnierverwaltung</h3><span class="pill green">Trainerbereich</span></div><div id="tours"></div></div>
  <div class="card trainer-only s5"><h3>Eigenes Turnier anlegen</h3><div class="field"><label for="tourName">Turniername</label><input id="tourName" placeholder="FairPlay-Cup"></div><div class="formgrid keep2"><div class="field"><label for="tourDate">Datum</label><input id="tourDate" type="date"></div><div class="field"><label for="tourFee">Startgeld (€)</label><input id="tourFee" type="number" placeholder="25"></div></div><div class="field"><label for="tourPlace">Spielort</label><input id="tourPlace" placeholder="Sporthalle"></div><div class="field"><label for="tourFormat">Format</label><select id="tourFormat"><option>Hallenfußball</option><option>Feldturnier</option><option>Funino</option><option>Freundschaftsturnier</option></select></div><button class="btn" onclick="addTour()">Turnier erstellen</button></div>
  <div class="card trainer-only s12"><div class="head"><h3>Turnier-Checkliste</h3><span class="pill" id="taskCount"></span></div><div id="tourTasks"></div><div class="tools" style="margin-top:10px"><input id="taskNew" placeholder="Neuer Punkt…" onkeydown="if(event.key==='Enter')addTask()" aria-label="Neuer Checklistenpunkt"><button class="btn alt sm" onclick="addTask()">+ Punkt</button><button class="btn alt sm" onclick="resetTasks()">Alle zurücksetzen</button></div></div>
 </div></section>
 
 <!-- FAIRPLAY -->
 <section id="fair" class="tab"><div class="grid">
- <div class="card trainer-only s7"><div class="head"><h3>⚖️ Faire Turnierauswahl</h3><span class="pill green">FairPlay-System</span></div><p class="muted" style="margin-top:0">Verfügbare Spieler markieren. Spieler mit weniger bisherigen Einsätzen werden bevorzugt.</p><div class="formgrid"><div class="field"><label for="fName">Turniername</label><input id="fName" placeholder="Hallenturnier" list="tourList"><datalist id="tourList"></datalist></div><div class="field"><label for="fSlots">Plätze</label><select id="fSlots"><option value="6">6 Spieler</option><option value="7" selected>7 Spieler</option><option value="8">8 Spieler</option><option value="9">9 Spieler</option><option value="10">10 Spieler</option></select></div></div><div class="field"><label for="fEvent">Zusagen von einem Termin übernehmen</label><select id="fEvent" onchange="applyRsvpAvail()"></select></div><div id="avail"></div><div class="dlg-actions"><button class="btn" onclick="calcFair()">Faire Auswahl berechnen</button><button class="btn alt" onclick="allAvail(true)">Alle verfügbar</button><button class="btn alt" onclick="allAvail(false)">Keiner</button></div></div>
+ <div class="card trainer-only s7"><div class="head"><h3>Faire Turnierauswahl</h3><span class="pill green">FairPlay-System</span></div><p class="muted" style="margin-top:0">Verfügbare Spieler markieren. Spieler mit weniger bisherigen Einsätzen werden bevorzugt.</p><div class="formgrid"><div class="field"><label for="fName">Turniername</label><input id="fName" placeholder="Hallenturnier" list="tourList"><datalist id="tourList"></datalist></div><div class="field"><label for="fSlots">Plätze</label><select id="fSlots"><option value="6">6 Spieler</option><option value="7" selected>7 Spieler</option><option value="8">8 Spieler</option><option value="9">9 Spieler</option><option value="10">10 Spieler</option></select></div></div><div class="field"><label for="fEvent">Zusagen von einem Termin übernehmen</label><select id="fEvent" onchange="applyRsvpAvail()"></select></div><div id="avail"></div><div class="dlg-actions"><button class="btn" onclick="calcFair()">Faire Auswahl berechnen</button><button class="btn alt" onclick="allAvail(true)">Alle verfügbar</button><button class="btn alt" onclick="allAvail(false)">Keiner</button></div></div>
  <div class="card trainer-only s5"><h3>Vorschlag</h3><div id="fairResult"><div class="empty">Wähle die Verfügbarkeit aus und berechne den Vorschlag.</div></div></div>
  <div class="card s7"><div class="head"><h3>Teilnahmestatistik</h3><button class="btn alt sm" onclick="exportCSV('teilnahme',playersRows())">⬇ CSV</button></div><div id="fairStats"></div></div>
  <div class="card s5"><h3>Bisherige Nominierungen</h3><div id="noms"></div></div>
@@ -222,69 +236,61 @@ body.parent-portal-only .app{display:none!important}body.parent-portal-only #clo
 
 <!-- ELTERNBOX -->
 <section id="ideas" class="tab"><div class="grid">
- <div class="card s5"><div class="head"><h3>💡 Vorschlag einreichen</h3><span class="pill green">Elternbereich</span></div><div class="field"><label for="iAuthor">Name (optional)</label><input id="iAuthor" placeholder="Familie Müller"></div><div class="field"><label for="iCat">Kategorie</label><select id="iCat"><option>Turnieridee</option><option>Mannschaftsaktion</option><option>Training</option><option>Ausrüstung</option><option>Fahrgemeinschaft</option><option>Sonstiges</option></select></div><div class="field"><label for="iTitle">Titel</label><input id="iTitle" placeholder="Kurzer Titel"></div><div class="field"><label for="iBody">Beschreibung</label><textarea id="iBody" placeholder="Dein Vorschlag..."></textarea></div><label class="check"><input id="iAnon" type="checkbox"> Anonym veröffentlichen</label><button class="btn" onclick="addIdea()">Vorschlag abschicken</button></div>
+ <div class="card s5"><div class="head"><h3>Vorschlag einreichen</h3><span class="pill green">Elternbereich</span></div><div class="field"><label for="iAuthor">Name (optional)</label><input id="iAuthor" placeholder="Familie Müller"></div><div class="field"><label for="iCat">Kategorie</label><select id="iCat"><option>Turnieridee</option><option>Mannschaftsaktion</option><option>Training</option><option>Ausrüstung</option><option>Fahrgemeinschaft</option><option>Sonstiges</option></select></div><div class="field"><label for="iTitle">Titel</label><input id="iTitle" placeholder="Kurzer Titel"></div><div class="field"><label for="iBody">Beschreibung</label><textarea id="iBody" placeholder="Dein Vorschlag..."></textarea></div><label class="check"><input id="iAnon" type="checkbox"> Anonym veröffentlichen</label><button class="btn" onclick="addIdea()">Vorschlag abschicken</button></div>
  <div class="card s7"><div class="head"><h3>Vorschläge der Eltern</h3><span class="pill" id="ideaCount"></span></div><div class="tools"><select id="iFilter" onchange="render()" aria-label="Status filtern"><option value="">Alle Status</option><option>Neu</option><option>In Prüfung</option><option>Angenommen</option><option>Abgelehnt</option><option>Erledigt</option></select><select id="iSort" onchange="render()" aria-label="Sortierung"><option value="votes">Meiste Stimmen</option><option value="new">Neueste zuerst</option></select></div><div id="ideasList"></div></div>
 </div></section>
 
 <!-- NACHRICHTEN -->
 <section id="news" class="tab"><div class="grid">
- <div class="card s7"><h3>📣 Mannschaftsnachrichten</h3><div class="tools"><input id="nSearch" type="search" placeholder="Nachrichten durchsuchen…" oninput="render()" aria-label="Nachrichten durchsuchen"></div><div id="newsList"></div></div>
+ <div class="card s7"><h3>Mannschaftsnachrichten</h3><div class="tools"><input id="nSearch" type="search" placeholder="Nachrichten durchsuchen…" oninput="render()" aria-label="Nachrichten durchsuchen"></div><div id="newsList"></div></div>
  <div class="card trainer-only s5"><h3>Nachricht veröffentlichen</h3><div class="field"><label for="nTitle">Überschrift</label><input id="nTitle" placeholder="Treffpunkt Samstag"></div><div class="field"><label for="nBody">Nachricht</label><textarea id="nBody" placeholder="Nachricht an die Mannschaft..."></textarea></div><button class="btn" onclick="addNews()">Veröffentlichen</button></div>
 </div></section>
 
 <!-- KASSE -->
 <section id="money" class="tab"><div class="grid">
- <div class="card s4"><h3>💶 Kassenstand</h3><h2 id="balance" style="margin:8px 0">0,00 €</h2><small id="balanceSub"></small></div>
+ <div class="card s4"><h3>Kassenstand</h3><h2 id="balance" style="margin:8px 0">0,00 €</h2><small id="balanceSub"></small></div>
  <div class="card s8"><div class="head"><h3>Ein- und Ausgaben</h3><button class="btn alt sm" onclick="exportCSV('kasse',moneyRows())">⬇ CSV</button></div><div id="finance"></div></div>
  <div class="card trainer-only s12"><h3>Buchung hinzufügen</h3><div class="formgrid"><div class="field"><label for="mDesc">Beschreibung</label><input id="mDesc" placeholder="Startgeld Turnier"></div><div class="field"><label for="mAmount">Betrag (€)</label><input id="mAmount" type="number" step=".01" min="0"></div></div><div class="field"><label for="mType">Art</label><select id="mType"><option value="in">Einnahme</option><option value="out">Ausgabe</option></select></div><button class="btn" onclick="addMoney()">Buchung speichern</button></div>
 </div></section>
 
 <!-- FAHRTEN & HELFER -->
 <section id="orga" class="tab"><div class="grid">
- <div class="card s12"><div class="head"><h3>🚗 Fahrgemeinschaften &amp; Helferplan</h3><select id="oEvent" onchange="renderOrga()" aria-label="Termin wählen" style="width:auto;max-width:100%"></select></div><p class="muted" style="margin:0">Termin wählen, Fahrten anbieten, mitfahren und Helferaufgaben übernehmen. Alles antippen zum Öffnen.</p></div>
- <div class="card s6"><div class="head"><h3>🚗 Fahrten</h3><button class="btn sm" onclick="rideDlg()">+ Fahrt anbieten</button></div><div id="rides"></div></div>
- <div class="card s6"><div class="head"><h3>🙋 Helferplan</h3><button class="btn sm trainer-only" onclick="helpDlg()">+ Aufgabe</button></div><div id="helpers"></div></div>
+ <div class="card s12"><div class="head"><h3>Fahrgemeinschaften &amp; Helferplan</h3><select id="oEvent" onchange="renderOrga()" aria-label="Termin wählen" style="width:auto;max-width:100%"></select></div><p class="muted" style="margin:0">Termin wählen, Fahrten anbieten, mitfahren und Helferaufgaben übernehmen. Alles antippen zum Öffnen.</p></div>
+ <div class="card s6"><div class="head"><h3>Fahrten</h3><button class="btn sm" onclick="rideDlg()">+ Fahrt anbieten</button></div><div id="rides"></div></div>
+ <div class="card s6"><div class="head"><h3>Helferplan</h3><button class="btn sm trainer-only" onclick="helpDlg()">+ Aufgabe</button></div><div id="helpers"></div></div>
 </div></section>
 
 <!-- ENTWICKLUNG -->
 <section id="dev" class="tab"><div class="grid">
- <div class="card s12"><div class="head"><h3>📈 Spielerentwicklung</h3><span class="pill redp">Nur Trainer</span></div><p class="muted" style="margin-top:0">Fortschritte und Notizen je Spieler. Die Einträge bleiben nur auf diesem Gerät und gehören nicht in die Eltern-Ansicht oder die Cloud. Spieler antippen, um einen Eintrag zu machen.</p><div style="overflow-x:auto" id="devList"></div></div>
+ <div class="card s12"><div class="head"><h3>Spielerentwicklung</h3><span class="pill redp">Nur Trainer</span></div><p class="muted" style="margin-top:0">Fortschritte und Notizen je Spieler. Die Einträge bleiben nur auf diesem Gerät und gehören nicht in die Eltern-Ansicht oder die Cloud. Spieler antippen, um einen Eintrag zu machen.</p><div style="overflow-x:auto" id="devList"></div></div>
 </div></section>
 
 <!-- SAISONBERICHT -->
 <section id="report" class="tab"><div class="grid">
- <div class="card s12"><div class="head"><h3>📋 Saisonbericht 2026/2027</h3><div class="tools" style="margin:0"><button class="btn alt sm" onclick="copyReport()">📋 Text kopieren</button><button class="btn alt sm" onclick="exportCSV('saisonbericht',reportRows())">⬇ CSV</button><button class="btn alt sm" onclick="window.print()">🖨 Drucken</button></div></div><div id="reportBody"></div></div>
+ <div class="card s12"><div class="head"><h3>Saisonbericht 2026/2027</h3><div class="tools" style="margin:0"><button class="btn alt sm" onclick="copyReport()">📋 Text kopieren</button><button class="btn alt sm" onclick="exportCSV('saisonbericht',reportRows())">⬇ CSV</button><button class="btn alt sm" onclick="window.print()">🖨 Drucken</button></div></div><div id="reportBody"></div></div>
 </div></section>
 
 <!-- ADMIN -->
 <section id="admin" class="tab"><div class="grid">
  <div class="card s12"><div class="head"><h3>Trainer-Adminbereich</h3><span class="pill green">Trainer</span></div><p class="muted" style="margin-top:0">Alle Kacheln sind anklickbar und führen direkt zur jeweiligen Verwaltung.</p>
   <div class="formgrid">
-   <div class="notice click" role="button" tabindex="0" onclick="tab('team')">👥 <b>Kaderverwaltung</b><br>Spieler anlegen und Stammdaten pflegen.</div>
-   <div class="notice click" role="button" tabindex="0" onclick="tab('fair')">⚖️ <b>Aufstellungen &amp; FairPlay</b><br>Verfügbarkeit prüfen und Turnierauswahl vorbereiten.</div>
-   <div class="notice click" role="button" tabindex="0" onclick="tab('calendar')">📅 <b>Termine</b><br>Training, Spiele und Veranstaltungen organisieren.</div>
-   <div class="notice click" role="button" tabindex="0" onclick="tab('tournaments')">🥇 <b>Turniere</b><br>Eigene Turniere und Checkliste.</div>
-   <div class="notice click" role="button" tabindex="0" onclick="tab('money')">💶 <b>Mannschaftskasse</b><br>Einnahmen und Ausgaben dokumentieren.</div>
-   <div class="notice click" role="button" tabindex="0" onclick="tab('ideas')">💡 <b>Elternvorschläge</b><br>Moderieren und Status setzen.</div>
-   <div class="notice click" role="button" tabindex="0" onclick="tab('orga')">🚗 <b>Fahrten &amp; Helfer</b><br>Fahrgemeinschaften und Helferplan.</div>
-   <div class="notice click" role="button" tabindex="0" onclick="tab('dev')">📈 <b>Spielerentwicklung</b><br>Fortschritte und Notizen.</div>
-   <div class="notice click" role="button" tabindex="0" onclick="tab('report')">📋 <b>Saisonbericht</b><br>Auswertung der Saison.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('team')"><b>Kaderverwaltung</b><br>Spieler anlegen und Stammdaten pflegen.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('fair')"><b>Aufstellungen &amp; FairPlay</b><br>Verfügbarkeit prüfen und Turnierauswahl vorbereiten.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('calendar')"><b>Termine</b><br>Training, Spiele und Veranstaltungen organisieren.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('tournaments')"><b>Turniere</b><br>Eigene Turniere und Checkliste.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('money')"><b>Mannschaftskasse</b><br>Einnahmen und Ausgaben dokumentieren.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('ideas')"><b>Elternvorschläge</b><br>Moderieren und Status setzen.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('orga')"><b>Fahrten &amp; Helfer</b><br>Fahrgemeinschaften und Helferplan.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('dev')"><b>Spielerentwicklung</b><br>Fortschritte und Notizen.</div>
+   <div class="notice click" role="button" tabindex="0" onclick="tab('report')"><b>Saisonbericht</b><br>Auswertung der Saison.</div>
   </div></div>
-  <div class="card s6"><h3>🔐 Rolle &amp; Trainer-PIN</h3><div class="notice warn">Die PIN schaltet nur die Trainer-/Eltern-Ansicht auf diesem Gerät um. Der eigentliche Cloud-Zugriff wird zusätzlich durch das angemeldete Supabase-Trainerkonto und Datenbankrechte geschützt.</div><p class="muted" id="pinState"></p><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="pinSetDlg()">PIN festlegen / ändern</button><button class="btn alt" onclick="roleDlg()">Ansicht wechseln</button></div></div>
- <div class="card s6"><h3>🔔 Erinnerungen</h3><label class="check"><input id="remOn" type="checkbox" onchange="toggleRemind(this.checked)"> Mitteilungen vor Terminen aktivieren</label><p class="muted" id="remState"></p><p class="muted">Mitteilungen erscheinen, solange die App auf dem Gerät geöffnet oder im Hintergrund aktiv ist. Echte Push-Nachrichten an geschlossene Apps und fremde Geräte braucht einen Server und lassen sich in dieser Version nicht garantieren.</p><button class="btn alt" onclick="testNote()">Testmitteilung senden</button></div>
- <div class="card s6"><h3>📷 SpielerPlus-Import</h3><p class="muted" style="margin-top:0">Zu-/Absagen aus einer CSV-Datei übernehmen (Spalten: Name, Datum, Status). Spieler werden über den Namen, Termine über das Datum zugeordnet.</p><div class="dlg-actions" style="margin-top:0"><label class="btn" for="rsvpFile" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">CSV auswählen</label><input id="rsvpFile" type="file" accept=".csv,text/csv,.txt" style="display:none" onchange="importRsvpFile(event)"><button class="btn alt" onclick="rsvpTemplate()">Vorlage laden</button></div></div>
- <div class="card s6"><h3>🔗 FUSSBALL.DE</h3><p class="muted" style="margin-top:0">FUSSBALL.DE hat keine offene Schnittstelle. Hinterlege hier die Adresse eurer Mannschaftsseite. Tabelle und Ergebnisse kopierst du dort und fügst sie unter „Spielbetrieb“ ein.</p><div class="field"><label for="fbUrl">Adresse der Mannschaftsseite</label><input id="fbUrl" type="url" placeholder="https://www.fussball.de/…" onchange="fbUrlChange()"></div></div>
- <div class="card s12"><h3>👨‍👩‍👧‍👦 Elternzugänge verwalten</h3><p class="muted">Erstelle für jede Familie einen persönlichen, einmaligen Einladungscode. Der Code ist an die E-Mail-Adresse und das ausgewählte Kind gebunden.</p><div class="formgrid"><div class="field"><label for="parentInvitePlayer">Kind</label><select id="parentInvitePlayer"></select></div><div class="field"><label for="parentInviteEmail">E-Mail-Adresse eines Elternteils</label><input id="parentInviteEmail" type="email" placeholder="eltern@example.de"></div></div><button class="btn" onclick="createParentInvite()">Einladungscode erstellen</button><div id="parentInviteResult" class="notice" style="margin-top:10px" hidden></div><div class="head" style="margin-top:16px"><b>Elternbox – eingereichte Vorschläge</b><button class="btn alt sm" onclick="loadParentBoxAdmin()">Aktualisieren</button></div><div id="parentBoxAdminList"></div></div>
- <div class="card s12"><h3>☁️ Mannschafts-Cloud</h3>
- <p class="muted" style="margin-top:0">Diese App ist mit dem vorhandenen Supabase-Projekt „Rotenburger SV 2“ verbunden. Melde dich mit deinem Trainerkonto an. Die Mannschaftsdaten werden anschließend geräteübergreifend synchronisiert.</p>
- <div class="notice" id="adminCloudStatus">Cloud-Verbindung wird geprüft …</div>
- <div class="dlg-actions"><button class="btn" onclick="syncPush()">⬆ Jetzt hochladen</button><button class="btn alt" onclick="syncPull(true)">⬇ Cloud laden</button><button class="btn alt" onclick="cloudSignOut()">Abmelden</button></div>
- <p class="muted" id="syncStatus"></p>
- <div class="notice warn">Eltern erhalten einen getrennten, schreibgeschützten Mannschaftsüberblick. Nur die Elternbox erlaubt Einreichungen und Abstimmungen. Interne Trainerdaten bleiben gesperrt.</div>
- <div hidden><input id="syUrl"><input id="syKey"><input id="syCode"><input id="syAuto" type="checkbox"></div>
- </div>
- <div class="card s6"><h3>📤 Daten abrufen</h3><p class="muted" style="margin-top:0">Alle Daten lassen sich exportieren und weiterverwenden.</p><div class="dlg-actions" style="margin-top:0"><button class="btn alt" onclick="exportCSV('kader',playersRows())">Kader (CSV)</button><button class="btn alt" onclick="exportCSV('termine',eventsRows())">Termine (CSV)</button><button class="btn alt" onclick="exportCSV('ergebnisse',resultsRows())">Ergebnisse (CSV)</button><button class="btn alt" onclick="exportCSV('kasse',moneyRows())">Kasse (CSV)</button><button class="btn alt" onclick="exportICS()">Kalender (.ics)</button><button class="btn alt" onclick="window.print()">🖨 Drucken</button></div></div>
- <div class="card s12"><h3>💾 Datensicherung</h3><p class="muted" style="margin-top:0">Alle Daten als JSON sichern oder eine Sicherung wiederherstellen.</p><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="exportDB()">Sicherung exportieren</button><label class="btn alt" for="importDB" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">Sicherung importieren</label><input id="importDB" type="file" accept=".json,application/json" style="display:none" onchange="importDB(event)"><button class="btn alt" onclick="resetDB()">Demo-Daten zurücksetzen</button></div><p class="muted">Die Mannschaftsdaten werden nach Anmeldung in der Team-Cloud gespeichert. Entwicklungsnotizen bleiben zusätzlich lokal auf diesem Gerät. Regelmäßig eine JSON-Sicherung exportieren!</p></div>
+  <div class="card s6"><h3>Rolle &amp; Trainer-PIN</h3><div class="notice warn">Die PIN trennt Trainer- und Eltern-Ansicht in der App. Sie ersetzt keine echte Anmeldung: Wer technisch versiert ist, kann sie auf seinem eigenen Gerät umgehen. Die App ist für Mannschaftsorganisation gedacht, nicht für vertrauliche Daten.</div><label class="check"><input id="parentCash" type="checkbox" onchange="db.parentCash=this.checked;save()"> Mannschaftskasse für Eltern sichtbar</label><p class="muted" id="pinState"></p><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="pinSetDlg()">PIN festlegen / ändern</button><button class="btn alt" onclick="roleDlg()">Ansicht wechseln</button></div></div>
+ <div class="card s6"><h3>Erinnerungen</h3><label class="check"><input id="remOn" type="checkbox" onchange="toggleRemind(this.checked)"> Mitteilungen vor Terminen aktivieren</label><p class="muted" id="remState"></p><p class="muted">Mitteilungen erscheinen, solange die App auf dem Gerät geöffnet oder im Hintergrund aktiv ist. Echte Push-Nachrichten an geschlossene Apps und fremde Geräte braucht einen Server und lassen sich in dieser Version nicht garantieren.</p><button class="btn alt" onclick="testNote()">Testmitteilung senden</button></div>
+ <div class="card s6"><h3>SpielerPlus-Import</h3><p class="muted" style="margin-top:0">Zu-/Absagen aus einer CSV-Datei übernehmen (Spalten: Name, Datum, Status). Spieler werden über den Namen, Termine über das Datum zugeordnet.</p><div class="dlg-actions" style="margin-top:0"><label class="btn" for="rsvpFile" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">CSV auswählen</label><input id="rsvpFile" type="file" accept=".csv,text/csv,.txt" style="display:none" onchange="importRsvpFile(event)"><button class="btn alt" onclick="rsvpTemplate()">Vorlage laden</button></div></div>
+ <div class="card s6"><h3>FUSSBALL.DE</h3><p class="muted" style="margin-top:0">FUSSBALL.DE hat keine offene Schnittstelle. Hinterlege hier die Adresse eurer Mannschaftsseite. Tabelle und Ergebnisse kopierst du dort und fügst sie unter „Spielbetrieb“ ein.</p><div class="field"><label for="fbUrl">Adresse der Mannschaftsseite</label><input id="fbUrl" type="url" placeholder="https://www.fussball.de/…" onchange="fbUrlChange()"></div></div>
+ <div class="card s12"><h3>Team-Cloud &amp; Eltern-Link</h3><p class="muted" style="margin-top:0">Damit Eltern die Daten auf ihren Handys sehen und sich eintragen können, nutzt die App einen kostenlosen Supabase-Account, den du einmal einrichtest (Button „Einrichtung“). Nur Geräte mit deinem Trainer-Code können Daten ändern. Eltern können lesen sowie Vorschläge, Helfer, Fahrten und Zu-/Absagen eintragen.</p><div class="formgrid"><div class="field"><label for="syUrl">Project URL</label><input id="syUrl" type="url" placeholder="https://xxxx.supabase.co" onchange="syncCfgChange()"></div><div class="field"><label for="syKey">anon public key</label><input id="syKey" type="password" autocomplete="off" onchange="syncCfgChange()"></div><div class="field"><label for="syCode">Team-Code (Eltern)</label><input id="syCode" type="password" autocomplete="off" onchange="syncCfgChange()"></div><div class="field"><label for="syAdmin">Trainer-Code (nur du)</label><input id="syAdmin" type="password" autocomplete="off" onchange="syncCfgChange()"></div></div><label class="check"><input id="syAuto" type="checkbox" onchange="syncCfgChange()"> Automatisch synchronisieren (empfohlen)</label><div class="dlg-actions"><button class="btn" onclick="copyJoin()">🔗 Eltern-Link kopieren</button><button class="btn alt" onclick="syncPush()">⬆ Hochladen</button><button class="btn alt" onclick="syncPull(true)">⬇ Aus Cloud laden</button><button class="btn alt" onclick="sqlDlg()">Einrichtung (SQL)</button></div><p class="muted" id="syncStatus"></p><div class="notice warn">Wer den Eltern-Link hat, kann alle Mannschaftsdaten lesen und Eingaben machen, aber nichts ändern oder löschen. Gib den Link nur an Eltern der Mannschaft weiter und trage bei Kindern nur das Nötigste ein. Den Trainer-Code nicht weitergeben.</div></div>
+ <div class="card s6"><h3>Daten abrufen</h3><p class="muted" style="margin-top:0">Alle Daten lassen sich exportieren und weiterverwenden.</p><div class="dlg-actions" style="margin-top:0"><button class="btn alt" onclick="exportCSV('kader',playersRows())">Kader (CSV)</button><button class="btn alt" onclick="exportCSV('termine',eventsRows())">Termine (CSV)</button><button class="btn alt" onclick="exportCSV('ergebnisse',resultsRows())">Ergebnisse (CSV)</button><button class="btn alt" onclick="exportCSV('kasse',moneyRows())">Kasse (CSV)</button><button class="btn alt" onclick="exportICS()">Kalender (.ics)</button><button class="btn alt" onclick="window.print()">🖨 Drucken</button></div></div>
+ <div class="card s12"><h3>Datensicherung</h3><p class="muted" style="margin-top:0">Alle Daten als JSON sichern oder eine Sicherung wiederherstellen.</p><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="exportDB()">Sicherung exportieren</button><label class="btn alt" for="importDB" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">Sicherung importieren</label><input id="importDB" type="file" accept=".json,application/json" style="display:none" onchange="importDB(event)"><button class="btn alt" onclick="startEmpty()">Neue Mannschaft starten (leer)</button><button class="btn alt" onclick="resetDB()">Demo-Daten laden</button></div><p class="muted">Alle Daten liegen lokal in diesem Browser. Noch keine Cloud-Synchronisierung. Regelmäßig sichern!</p></div>
  </div></section>
 </main>
 </div>
@@ -297,7 +303,8 @@ body.parent-portal-only .app{display:none!important}body.parent-portal-only #clo
  <div class="menu-divider"></div>
  <div id="menuLinks" style="display:contents"></div>
  <div class="menu-divider"></div>
- <button class="menu-link" onclick="closeMenu();exportDB()">💾 <span>Sicherung exportieren</span></button>
+ <button class="menu-link" onclick="closeMenu();syncStart(true)">🔄 <span>Daten aktualisieren</span></button>
+ <button class="menu-link trainer-only" onclick="closeMenu();exportDB()">💾 <span>Sicherung exportieren</span></button>
  <button class="menu-link" id="installBtn" style="display:none" onclick="installApp()">📲 <span>App installieren</span></button>
 </aside>
 
@@ -347,7 +354,7 @@ function migrate(){const s=seed();
  for(const k of ["players","events","tours","ideas","news","money","results","tasks","noms","rides","helpers"])if(!Array.isArray(db[k]))db[k]=s[k];
  if(!Array.isArray(db.league)){const t=db.table||s.league[1];db.league=s.league.map(r=>r.ours?{id:2,name:t.name,p:+t.p,pts:+t.pts,gf:+t.gf,ga:+t.ga,ours:true}:r);delete db.table}
  if(!db.league.some(x=>x.ours)&&db.league[0])db.league[0].ours=true;
- let n=Date.now();db.players.forEach(p=>{p.goals=+p.goals||0;p.assists=+p.assists||0;if(!Array.isArray(p.dev))p.dev=[]});if(typeof db.pinHash!=="string")db.pinHash="";for(const k of ["players","events","tours","ideas","news","money","league","results","tasks","noms","rides","helpers"])db[k].forEach(x=>{if(x.id==null)x.id=n++});}
+ let n=Date.now();db.players.forEach(p=>{p.goals=+p.goals||0;p.assists=+p.assists||0;if(!Array.isArray(p.dev))p.dev=[]});if(typeof db.pinHash!=="string")db.pinHash="";if(!Array.isArray(db.applied))db.applied=[];if(typeof db.parentCash!=="boolean")db.parentCash=true;for(const k of ["players","events","tours","ideas","news","money","league","results","tasks","noms","rides","helpers"])db[k].forEach(x=>{if(x.id==null)x.id=n++});}
 function save(quiet){try{localStorage.setItem("fairplay_db",JSON.stringify(db))}catch(e){say("Speichern im Browser nicht möglich – bitte Sicherung exportieren")}markDirty();render()}
 function nid(){return Date.now()+Math.floor(Math.random()*1000)}
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -361,7 +368,7 @@ const pct=p=>p.avail?Math.round(p.played/p.avail*100):0;
 
 /* ---------- Navigation ---------- */
 function tab(id,noscroll){
- if(!isTrainer()&&TRAINER_ONLY.includes(id))id="home";
+ if(blocked(id))id="home";
  const t=$(id);if(!t||!t.classList.contains("tab")){console.warn("Bereich nicht gefunden:",id);return}
  closeMenu();closeQuickAdd();
  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
@@ -372,10 +379,10 @@ function tab(id,noscroll){
  document.title=(SECTIONS.find(s=>s[0]===id)||[0,0,"App"])[2]+" – Rotenburger SV II 2017";
 }
 window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if($(id)&&$(id).classList.contains("tab"))tab(id,true)});
-function visSections(){return SECTIONS.filter(s=>isTrainer()||!TRAINER_ONLY.includes(s[0]))}
+function visSections(){return SECTIONS.filter(s=>!blocked(s[0]))}
 function buildNav(){
- $("nav").innerHTML=visSections().map(s=>`<button data-sec="${s[0]}" onclick="tab('${s[0]}')">${s[1]} ${s[2]}</button>`).join("");
- $("menuLinks").innerHTML=visSections().map(s=>`<button class="menu-link" data-sec="${s[0]}" onclick="tab('${s[0]}')">${s[1]} <span>${s[2]}</span></button>`).join("");
+ $("nav").innerHTML=visSections().map(s=>`<button data-sec="${s[0]}" onclick="tab('${s[0]}')">${s[2]}</button>`).join("");
+ $("menuLinks").innerHTML=visSections().map(s=>`<button class="menu-link" data-sec="${s[0]}" onclick="tab('${s[0]}')"><span>${s[2]}</span></button>`).join("");
 }
 function toggleMenu(force){const open=force??!document.body.classList.contains("menu-open");document.body.classList.toggle("menu-open",open);$("menuTrigger").setAttribute("aria-expanded",String(open));$("appMenu").setAttribute("aria-hidden",String(!open));if(open)closeQuickAdd()}
 function closeMenu(){toggleMenu(false)}
@@ -417,7 +424,7 @@ function mapsLink(p){return p&&p!=="Noch offen"?"https://www.openstreetmap.org/s
 
 /* ---------- Rendering ---------- */
 function sortedTable(){return [...db.league].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf)}
-function tableHTML(editable){const rs=sortedTable();return `<table><tr><th>#</th><th>Mannschaft</th><th>Sp.</th><th>Tore</th><th>Diff.</th><th>Pkt.</th></tr>${rs.map((r,i)=>`<tr class="click" tabindex="0" role="button" onclick="${editable?`editTeam(${r.id})`:`tab('league')`}"><td>${i+1}</td><td><b>${safe(r.name)}</b>${r.ours?' <span class="pill green">Wir</span>':''}</td><td>${r.p}</td><td>${r.gf}:${r.ga}</td><td>${r.gf-r.ga}</td><td><b>${r.pts}</b></td></tr>`).join("")}</table>`}
+function tableHTML(editable){const rs=sortedTable();return `<table><tr><th>#</th><th>Mannschaft</th><th>Sp.</th><th>Tore</th><th>Diff.</th><th>Pkt.</th></tr>${rs.map((r,i)=>`<tr class="click${r.ours?" ours":""}" tabindex="0" role="button" onclick="${editable?`editTeam(${r.id})`:`tab('league')`}"><td>${i+1}</td><td><b>${safe(r.name)}</b>${r.ours?' <span class="pill green">Wir</span>':''}</td><td>${r.p}</td><td>${r.gf}:${r.ga}</td><td>${r.gf-r.ga}</td><td><b>${r.pts}</b></td></tr>`).join("")}</table>`}
 function eventHTML(e){const d=date(e.date),past=e.date<plus(0);return `<div class="event click" role="button" tabindex="0" onclick="editEvent(${e.id})"><div class="date"><b>${d.getDate()}</b><small>${d.toLocaleDateString("de-DE",{month:"short"}).toUpperCase()}</small></div><div style="flex:1"><b>${safe(e.title)}</b>${past?' <span class="pill">vorbei</span>':''}<div class="muted"><small>${safe(e.type)} · ${safe(e.time)} Uhr · ${safe(e.place)}${rsvpSum(e)}</small></div></div><span aria-hidden="true" class="muted">›</span></div>`}
 function render0(){
  $("nPlayers").textContent=db.players.length;$("nEvents").textContent=db.events.length;$("nIdeas").textContent=db.ideas.length;
@@ -441,7 +448,7 @@ function render0(){
  $("teamCount").textContent=db.players.length+" Spieler";
  $("players").innerHTML=pl.map(p=>`<div class="row click" role="button" tabindex="0" onclick="editPlayer(${p.id})"><div class="person"><div class="avatar">${safe(p.name.split(" ").map(x=>x[0]).slice(0,2).join(""))}</div><div><b>${safe(p.name)}</b><br><small>#${safe(p.no)} · ${safe(p.pos)}</small></div></div><div style="text-align:right"><b>${p.played} Einsätze</b><br><small>${p.avail}× verfügbar · ${pct(p)}%</small></div></div>`).join("")||'<div class="empty">Keine Spieler gefunden</div>';
  // Ergebnisse
- $("results").innerHTML=[...db.results].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>{const on=ours().name;let ic="➖",cls="";const mine=r.home===on||r.away===on;if(mine){const our=r.home===on?r.hg:r.ag,th=r.home===on?r.ag:r.hg;ic=our>th?"✅":our<th?"❌":"➖"}else ic="⚽";return `<div class="row click" role="button" tabindex="0" onclick="editResult(${r.id})"><span>${ic} ${safe(r.home)} <b>${r.hg} : ${r.ag}</b> ${safe(r.away)}</span><small>${fmt(r.date)}</small></div>`}).join("")||'<div class="empty">Noch keine Ergebnisse</div>';
+ $("results").innerHTML=[...db.results].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>{const on=ours().name;let ic="➖",cls="";const mine=r.home===on||r.away===on;if(mine){const our=r.home===on?r.hg:r.ag,th=r.home===on?r.ag:r.hg;ic=our>th?"✅":our<th?"❌":"➖"}else ic="⚽";return `<div class="row click" role="button" tabindex="0" onclick="editResult(${r.id})"><span>${ic} ${safe(r.home)} <b class="score">${r.hg}:${r.ag}</b> ${safe(r.away)}</span><small>${fmt(r.date)}</small></div>`}).join("")||'<div class="empty">Noch keine Ergebnisse</div>';
  // Turniere
  $("tours").innerHTML=[...db.tours].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>`<div class="row click" role="button" tabindex="0" onclick="editTour(${t.id})"><div><b>🏆 ${safe(t.name)}</b><br><small>${fmt(t.date)} · ${safe(t.place)} · ${safe(t.format)}</small></div><span class="pill">${(+t.fee).toFixed(2)} €</span></div>`).join("")||'<div class="empty">Keine Turniere</div>';
  $("taskCount").textContent=db.tasks.filter(t=>t.done).length+" / "+db.tasks.length+" erledigt";
@@ -449,7 +456,7 @@ function render0(){
  // Ideen
  const is=$("iFilter").value;let il=db.ideas.filter(i=>!is||i.status===is);il=$("iSort").value==="new"?[...il].sort((a,b)=>b.id-a.id):[...il].sort((a,b)=>b.votes-a.votes);
  $("ideaCount").textContent=db.ideas.length+" Vorschläge";
- $("ideasList").innerHTML=il.map(i=>`<div class="row" style="align-items:flex-start"><div style="flex:1"><div class="click" role="button" tabindex="0" onclick="editIdea(${i.id})" style="padding:2px"><b>${safe(i.title)}</b><br><small>${safe(i.cat)} · ${safe(i.author)} · ${i.votes} Stimmen</small><p style="margin:6px 0">${safe(i.body)}</p></div><span class="pill">${safe(i.status)}</span> <button class="btn alt sm" onclick="vote(${i.id})">👍 Unterstützen</button> <select class="trainer-only" style="width:auto;padding:5px" onchange="setStatus(${i.id},this.value)" aria-label="Status">${STATI.map(s=>`<option ${i.status===s?"selected":""}>${s}</option>`).join("")}</select></div></div>`).join("")||'<div class="empty">Keine Vorschläge</div>';
+ $("ideasList").innerHTML=il.map(i=>`<div class="row" style="align-items:flex-start"><div style="flex:1"><div class="click" role="button" tabindex="0" onclick="editIdea(${i.id})" style="padding:2px"><b>${safe(i.title)}</b><br><small>${safe(i.cat)} · ${safe(i.author)} · ${i.votes} Stimmen</small><p style="margin:6px 0">${safe(i.body)}</p></div><span class="pill">${safe(i.status)}</span> ${voted(i.id)?'<span class="pill green">👍 Unterstützt</span>':`<button class="btn alt sm" onclick="vote(${i.id})">👍 Unterstützen</button>`} <select class="trainer-only" style="width:auto;padding:5px" onchange="setStatus(${i.id},this.value)" aria-label="Status">${STATI.map(s=>`<option ${i.status===s?"selected":""}>${s}</option>`).join("")}</select></div></div>`).join("")||'<div class="empty">Keine Vorschläge</div>';
  // News
  const nq=$("nSearch").value.toLowerCase();
  $("newsList").innerHTML=db.news.filter(n=>!nq||(n.title+n.body).toLowerCase().includes(nq)).map(n=>`<div class="row click" role="button" tabindex="0" onclick="editNews(${n.id})"><div><b>${safe(n.title)}</b><br><small>${safe(n.date)}</small><p style="margin:6px 0">${safe(n.body)}</p></div><span aria-hidden="true" class="muted">›</span></div>`).join("")||'<div class="empty">Keine Nachrichten gefunden</div>';
@@ -531,8 +538,8 @@ function showNom(id){const n=db.noms.find(x=>x.id===id);if(!n)return;const names
  [...(n.done?[]:[{label:"✔ Teilnahme bestätigen",fn:()=>{names.forEach(p=>p.played++);n.done=true;save();closeDlg();say("Einsätze gezählt")}}]),{label:"Löschen",alt:true,fn:()=>ask("Nominierung löschen?",()=>{db.noms=db.noms.filter(x=>x.id!==id);save()})},{label:"Schließen",alt:true,fn:closeDlg}])}
 
 /* ---------- Elternbox ---------- */
-function addIdea(){const t=val("iTitle"),b=val("iBody");if(!t||!b)return say("Titel und Beschreibung ausfüllen");db.ideas.unshift({id:nid(),title:t,body:b,cat:$("iCat").value,author:$("iAnon").checked?"Anonym":val("iAuthor")||"Elternteil",status:"Neu",votes:0});["iTitle","iBody","iAuthor"].forEach(i=>$(i).value="");$("iAnon").checked=false;save();say("Vorschlag eingereicht")}
-function vote(id){const x=db.ideas.find(x=>x.id===id);if(x){x.votes++;save();say("Stimme gezählt")}}
+function addIdea(){const t=val("iTitle"),b=val("iBody");if(!t||!b)return say("Titel und Beschreibung ausfüllen");act("idea",{id:nid(),title:t,body:b,cat:$("iCat").value,author:$("iAnon").checked?"Anonym":val("iAuthor")||"Elternteil"});["iTitle","iBody","iAuthor"].forEach(i=>$(i).value="");$("iAnon").checked=false;say("Vorschlag eingereicht")}
+function vote(id){if(voted(id))return say("Du hast diesen Vorschlag schon unterstützt");const l=LS("rsv_voted",[]);l.push(id);LSset("rsv_voted",l);act("vote",{ideaId:id});say("Stimme gezählt")}
 function setStatus(id,s){const x=db.ideas.find(x=>x.id===id);if(x){x.status=s;save()}}
 function editIdea(id){const i=db.ideas.find(x=>x.id===id);if(!i)return;
  editDlg("Vorschlag",[{k:"title",label:"Titel",value:i.title},{k:"cat",label:"Kategorie",type:"select",opts:["Turnieridee","Mannschaftsaktion","Training","Ausrüstung","Fahrgemeinschaft","Sonstiges"],value:i.cat},{k:"status",label:"Status",type:"select",opts:STATI,value:i.status},{k:"votes",label:"Stimmen",type:"number",value:i.votes},{k:"body",label:"Beschreibung",type:"textarea",value:i.body}],
@@ -581,12 +588,91 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){window.ad
 
 /* ---------- Start ---------- */
 /* =====================================================================
+   TRAINER-ONLY + ELTERN-EINGABEN (serverseitig abgesichert über Trainer-Code)
+   ===================================================================== */
+const FIRST_RUN=(()=>{try{return localStorage.getItem("fairplay_db")==null}catch(e){return false}})();
+let JOINED=false;
+function cloudOn(){return !!(S.sync.url&&S.sync.key&&S.sync.code)}
+function canBeTrainer(){return !cloudOn()||!!S.sync.admin}
+function blocked(id){return !isTrainer()&&(TRAINER_ONLY.includes(id)||(id==="money"&&db.parentCash===false))}
+const myName=()=>LS("rsv_myname","");const setMyName=n=>LSset("rsv_myname",n);
+const voted=id=>LS("rsv_voted",[]).includes(id);
+
+/* Eingaben anwenden (gleiche Logik für Trainer, Eltern und Zusammenführung) */
+function applyInput(d,it){
+ if(!d.applied)d.applied=[];if(d.applied.includes(it.id))return false;const p=it.payload||{};let ok=true;
+ switch(it.kind){
+  case"idea":if(!d.ideas.some(x=>x.id===p.id))d.ideas.unshift({id:p.id,title:String(p.title||"").slice(0,120),body:String(p.body||"").slice(0,1000),cat:p.cat||"Sonstiges",author:String(p.author||"Elternteil").slice(0,60),status:"Neu",votes:0});break;
+  case"vote":{const x=d.ideas.find(i=>i.id===p.ideaId);if(x)x.votes++;break}
+  case"help":{const h=d.helpers.find(x=>x.id===p.helperId),n=String(p.name||"").trim().slice(0,60);if(h&&n&&!h.names.includes(n))h.names.push(n);break}
+  case"ride":if(!d.rides.some(x=>x.id===p.id))d.rides.push({id:p.id,eventId:p.eventId,driver:String(p.driver||"").slice(0,60),seats:Math.min(9,Math.max(1,+p.seats||1)),from:String(p.from||"").slice(0,80),time:p.time||"",note:String(p.note||"").slice(0,200),pax:[]});break;
+  case"ridejoin":{const r=d.rides.find(x=>x.id===p.rideId),n=String(p.name||"").trim().slice(0,60);if(r&&n&&r.pax.length<r.seats&&!r.pax.includes(n))r.pax.push(n);break}
+  case"rsvp":{const e=d.events.find(x=>x.id===p.eventId);if(e&&d.players.some(x=>x.id===p.playerId)){e.rsvp=e.rsvp||{};if(p.status)e.rsvp[p.playerId]=p.status;else delete e.rsvp[p.playerId]}break}
+  default:ok=false}
+ d.applied.push(it.id);if(d.applied.length>4000)d.applied=d.applied.slice(-3000);return ok}
+function act(kind,payload){
+ const item={id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),kind,payload};
+ applyInput(db,item);save();
+ if(!isTrainer()&&cloudOn()){outboxAdd(item);flushOutbox()}}
+function outboxAdd(it){const o=LS("rsv_outbox",[]);o.push(it);LSset("rsv_outbox",o)}
+let flushing=false;
+const inputsUrl=()=>S.sync.url.replace(/\/+$/,"")+"/rest/v1/team_inputs";
+async function flushOutbox(){if(flushing||!cloudOn())return;flushing=true;
+ try{for(;;){const o=LS("rsv_outbox",[]);if(!o.length)break;const it=o[0],res=await fetch(inputsUrl()+"?on_conflict=id",{method:"POST",headers:{...syncHeaders(),Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify([{id:it.id,code:S.sync.code,kind:it.kind,payload:it.payload}])});if(!res.ok)throw new Error("HTTP "+res.status);LSset("rsv_outbox",LS("rsv_outbox",[]).filter(x=>x.id!==it.id))}syncStatus("Verbunden")}
+ catch(e){syncStatus("Senden fehlgeschlagen, wird später erneut versucht")}finally{flushing=false}}
+async function fetchInputs(){const res=await fetch(inputsUrl()+"?code=eq."+encodeURIComponent(S.sync.code)+"&select=id,kind,payload&order=created_at.asc&limit=2000",{headers:syncHeaders()});if(!res.ok)throw new Error("HTTP "+res.status);return res.json()}
+
+/* Synchronisierung: Eltern lesen Stand + Eingaben, Trainer übernimmt Eingaben und veröffentlicht den Stand */
+async function parentPull(){
+ const row=await syncFetch();if(!row){syncStatus("Der Trainer hat noch keine Daten veröffentlicht.");return}
+ const inputs=await fetchInputs();applyRemote(row);
+ const out=LS("rsv_outbox",[]),seen=new Set(),remote=new Set(inputs.map(r=>r.id));
+ [...inputs.map(r=>({id:r.id,kind:r.kind,payload:r.payload})),...out].forEach(it=>{if(seen.has(it.id))return;seen.add(it.id);applyInput(db,it)});
+ LSset("rsv_outbox",out.filter(it=>!remote.has(it.id)));
+ try{localStorage.setItem("fairplay_db",JSON.stringify(db))}catch(e){}
+ render();syncStatus("Aktualisiert: "+new Date().toLocaleTimeString("de-DE"))}
+async function trainerMerge(){
+ const row=await syncFetch();if(!row){await syncPush(true)}
+ const inputs=await fetchInputs();let n=0;inputs.forEach(r=>{if(applyInput(db,{id:r.id,kind:r.kind,payload:r.payload}))n++});
+ if(n){save();say(n+" neue Eingabe(n) von Eltern übernommen")}else syncStatus("Aktualisiert: "+new Date().toLocaleTimeString("de-DE"))}
+async function syncStart(manual){
+ if(!cloudOn()){if(manual)say("Cloud ist nicht eingerichtet");return}
+ try{await flushOutbox();if(isTrainer()&&S.sync.admin){if(S.sync.auto)await trainerMerge()}else await parentPull();if(manual)say("Aktualisiert")}
+ catch(e){syncStatus("Offline oder Fehler: "+e.message);if(manual)say("Aktualisieren nicht möglich")}}
+
+/* Eltern-Link */
+function joinLink(){return location.href.split("#")[0]+"#join="+btoa(unescape(encodeURIComponent(JSON.stringify({u:S.sync.url,k:S.sync.key,c:S.sync.code}))))}
+function copyJoin(){if(!cloudOn())return say("Erst Project URL, Schlüssel und Team-Code eintragen");const l=joinLink();
+ (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>say("Eltern-Link kopiert"),()=>{openDlg("Eltern-Link",`<p class="muted">Diesen Link an die Eltern schicken (z. B. WhatsApp-Gruppe).</p><textarea id="jl" readonly style="min-height:120px">${safe(l)}</textarea>`,[{label:"Schließen",alt:true,fn:closeDlg}]);setTimeout(()=>$("jl")&&$("jl").select(),30)})}
+function handleJoin(){const m=location.hash.match(/^#join=(.+)$/);if(!m)return;
+ try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!o.u||!o.k||!o.c)throw 0;S.sync=Object.assign({},SYNC0,{url:o.u,key:o.k,code:o.c,auto:true});saveS();LSset("rsv_role","parent");try{localStorage.removeItem("rsv_outbox")}catch(e){}JOINED=true}catch(e){}
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+
+/* Neue Mannschaft / Willkommen */
+function emptyDB(name){const s=seed0();return{players:[],events:[],tours:[],ideas:[],news:[],money:[],league:[{id:1,name:name||"Unsere Mannschaft",p:0,pts:0,gf:0,ga:0,ours:true}],results:[],tasks:s.tasks,noms:[],rides:[],helpers:[],pinHash:"",applied:[],parentCash:true}}
+function newTeam(name){db=emptyDB(name);migrate();setRole("trainer");save();tab("home")}
+function startEmpty(){ask("Alle Daten auf diesem Gerät löschen und mit einer leeren Mannschaft starten? Erstelle vorher eine Sicherung.",()=>newTeam(ours().name),"Ja, leer starten")}
+function welcomeCheck(){if(!FIRST_RUN||JOINED||cloudOn())return;
+ openDlg("Willkommen!",`<p>Wie möchtest du starten?</p><div class="field"><label for="wTeam">Name der Mannschaft</label><input id="wTeam" value="Rotenburger SV II 2017"></div><p class="muted">Eltern öffnen später den Eltern-Link, den du im Trainerbereich erzeugst. Ohne diesen Link sehen sie nur ihre eigenen Daten.</p>`,
+ [{label:"Neue Mannschaft anlegen (Trainer)",fn:()=>{newTeam($("wTeam").value.trim());closeDlg()}},{label:"Demo ansehen",alt:true,fn:closeDlg},{label:"Ich bin Elternteil",alt:true,fn:()=>openDlg("Für Eltern",`<p>Bitte öffne den Eltern-Link, den dir der Trainer geschickt hat. Damit lädt die App automatisch die Daten der Mannschaft.</p>`,[{label:"OK",fn:closeDlg}])}])}
+function renderStart(){const c=$("homeStart");const show=isTrainer()&&!db.players.length&&!db.events.length;c.hidden=!show;if(!show)return;
+ $("homeStartBody").innerHTML=`<div class="head"><h3>🚀 Erste Schritte</h3></div><div class="formgrid"><button class="btn alt" onclick="tab('team')">1 · Spieler anlegen</button><button class="btn alt" onclick="tab('calendar')">2 · Termine eintragen</button><button class="btn alt" onclick="tab('admin')">3 · Team-Cloud einrichten</button><button class="btn alt" onclick="tab('admin')">4 · Eltern-Link verschicken</button></div>`}
+
+/* Rolle wechseln: Trainer nur mit Trainer-Code (wenn Cloud aktiv) */
+const roleDlgBase=roleDlg;
+roleDlg=function(){
+ if(!isTrainer()&&!canBeTrainer()){
+  openDlg("Trainer-Anmeldung",`<p>Auf diesem Gerät ist kein Trainer-Code hinterlegt. Nur mit dem Trainer-Code können Daten geändert werden.</p><div class="field"><label for="admIn">Trainer-Code</label><input id="admIn" type="password" autocomplete="off"></div>`,
+  [{label:"Anmelden",fn:async()=>{const v=$("admIn").value.trim();if(!v)return;S.sync.admin=v;saveS();try{await parentPull()}catch(e){}setRole("trainer");closeDlg();say("Trainer-Modus aktiv. Falls der Code falsch ist, werden Änderungen nicht gespeichert.")}},{label:"Abbrechen",alt:true,fn:closeDlg}]);return}
+ roleDlgBase()}
+
+/* =====================================================================
    ERWEITERUNGEN: Rollen, Zu-/Absagen, Fahrten, Helfer, Entwicklung,
    Saisonbericht, Erinnerungen, Import, Team-Cloud
    ===================================================================== */
 const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const SYNC0={url:"",key:"",code:"",auto:false,last:"",dirty:false};
+const SYNC0={url:"",key:"",code:"",admin:"",auto:true,last:"",dirty:false};
 let S=Object.assign({remind:false,fussballUrl:""},LS("rsv_settings",{}));S.sync=Object.assign({},SYNC0,S.sync||{});
 function saveS(){LSset("rsv_settings",S)}
 let role="trainer",syncT=null;
@@ -598,8 +684,8 @@ function ask(msg,yes,label){openDlg("Bitte bestätigen",`<p>${safe(msg)}</p>`,[{
 
 /* ---------- Rollen & PIN ---------- */
 async function hashPin(p){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("rsv|"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of "rsv|"+p)h=(h*31+c.charCodeAt(0))|0;return "x"+h}}
-function initRole(){role=LS("rsv_role",null)||(db.pinHash?"parent":"trainer");applyRole()}
-function applyRole(){document.body.classList.toggle("parent",!isTrainer());$("roleLbl").textContent=isTrainer()?"Trainer":"Eltern";buildNav();const cur=document.querySelector(".tab.active");if(cur&&!isTrainer()&&TRAINER_ONLY.includes(cur.id))tab("home",true);else if(cur)tab(cur.id,true);render()}
+function initRole(){role=LS("rsv_role",null)||(db.pinHash||cloudOn()?"parent":"trainer");if(role==="trainer"&&!canBeTrainer())role="parent";applyRole()}
+function applyRole(){document.body.classList.toggle("parent",!isTrainer());$("roleLbl").textContent=isTrainer()?"Trainer":"Eltern";buildNav();const cur=document.querySelector(".tab.active");if(cur&&blocked(cur.id))tab("home",true);else if(cur)tab(cur.id,true);render()}
 function setRole(r){role=r;LSset("rsv_role",r);applyRole()}
 function roleDlg(){
  if(isTrainer()){openDlg("Ansicht wechseln",`<p>Du bist im <b>Trainer-Modus</b> (Vollzugriff). In der Eltern-Ansicht sind Verwaltung und Entwicklungsnotizen ausgeblendet, Eltern können Zu-/Absagen geben, Fahrten und Helferplätze eintragen und Vorschläge machen.</p>`,[{label:"Zur Eltern-Ansicht",fn:()=>{setRole("parent");closeDlg();say("Eltern-Ansicht aktiv")}},{label:"Schließen",alt:true,fn:closeDlg}]);return}
@@ -616,7 +702,7 @@ function rsvpSum(e){const c=rsvpCounts(e);return (c.y+c.n+c.m)?` · ✔${c.y} �
 function rsvpInner(e){const r=e.rsvp||{},c=rsvpCounts(e);
  return `<div class="notice" style="margin-bottom:8px">✔ ${c.y} zugesagt · ✖ ${c.n} abgesagt · ? ${c.m} unsicher · ${db.players.length-c.y-c.n-c.m} offen</div>`+db.players.map(p=>{const v=r[p.id]||"";return `<div class="row" style="padding:4px 2px"><span>${safe(p.name)}</span><span class="seg">${[["y","✔","Zusage"],["m","?","Vielleicht"],["n","✖","Absage"]].map(b=>`<button type="button" class="${v===b[0]?"on "+b[0]:""}" aria-pressed="${v===b[0]}" aria-label="${b[2]} ${safe(p.name)}" onclick="setRsvp(${e.id},${p.id},'${b[0]}')">${b[1]}</button>`).join("")}</span></div>`}).join("")}
 function rsvpBlock(e){return `<h4 style="margin:16px 0 6px">Zu- und Absagen</h4><div id="rsvpBox">${rsvpInner(e)}</div>`}
-function setRsvp(eid,pid,v){const e=db.events.find(x=>x.id===eid);if(!e)return;e.rsvp=e.rsvp||{};if(e.rsvp[pid]===v)delete e.rsvp[pid];else e.rsvp[pid]=v;save();const b=$("rsvpBox");if(b)b.innerHTML=rsvpInner(e)}
+function setRsvp(eid,pid,v){const e=db.events.find(x=>x.id===eid);if(!e)return;act("rsvp",{eventId:eid,playerId:pid,status:(e.rsvp&&e.rsvp[pid]===v)?"":v});const b=$("rsvpBox");if(b)b.innerHTML=rsvpInner(e)}
 function applyRsvpAvail(){const e=db.events.find(x=>String(x.id)===$("fEvent").value);if(!e)return;const r=e.rsvp||{};document.querySelectorAll(".available").forEach(x=>x.checked=r[x.value]==="y");$("fName").value=e.title;say(rsvpCounts(e).y+" Zusagen übernommen")}
 
 /* ---------- Fahrgemeinschaften & Helferplan ---------- */
@@ -634,20 +720,20 @@ function rideDlg(id,preEvent){
  if(!r){if(!db.events.length)return say("Lege zuerst einen Termin an");
   const sel=$("oEvent")&&$("oEvent").value!=="all"?+$("oEvent").value:(preEvent||db.events[0].id);
   editDlg("Fahrt anbieten",[{k:"eventId",label:"Termin",type:"select",opts:evOpts(),value:sel},{k:"driver",label:"Fahrer / Familie",value:""},{k:"seats",label:"Freie Plätze",type:"number",value:3},{k:"from",label:"Abfahrt ab",value:""},{k:"time",label:"Uhrzeit",type:"time",value:""},{k:"note",label:"Hinweis",value:""}],
-  o=>{if(!o.driver.trim()||!(+o.seats>0)){say("Name und Plätze angeben");return false}db.rides.push({id:nid(),eventId:+o.eventId,driver:o.driver.trim(),seats:+o.seats,from:o.from,time:o.time,note:o.note,pax:[]});save();say("Fahrt eingetragen")},null,null,null,true);return}
+  o=>{if(!o.driver.trim()||!(+o.seats>0)){say("Name und Plätze angeben");return false}act("ride",{id:nid(),eventId:+o.eventId,driver:o.driver.trim(),seats:+o.seats,from:o.from,time:o.time,note:o.note});say("Fahrt eingetragen")},null,null,null,true);return}
  const free=r.seats-r.pax.length;
- openDlg("Fahrt von "+r.driver,`<p class="muted">${safe(evLabel(r.eventId))}<br>Abfahrt ab ${safe(r.from||"?")} ${safe(r.time||"")}${r.note?"<br>"+safe(r.note):""}</p><h4>Mitfahrer (${r.pax.length}/${r.seats})</h4>${r.pax.map((n,i)=>`<div class="row" style="padding:6px 2px"><span>${safe(n)}</span><button class="btn alt sm" onclick="rideLeave(${r.id},${i})" aria-label="${safe(n)} austragen">✕</button></div>`).join("")||'<div class="muted">Noch niemand.</div>'}${free>0?`<div class="field"><label for="rideName">Name des Kindes</label><input id="rideName" list="playerNames" onkeydown="if(event.key==='Enter')rideJoin(${r.id})"></div><datalist id="playerNames">${db.players.map(p=>`<option value="${safe(p.name.split(" ")[0])}">`).join("")}</datalist>`:'<p class="muted">Die Fahrt ist voll.</p>'}`,
- [...(free>0?[{label:"Mitfahren",fn:()=>rideJoin(r.id)}]:[]),{label:"Fahrt löschen",alt:true,fn:()=>ask("Diese Fahrt wirklich löschen?",()=>{db.rides=db.rides.filter(x=>x.id!==id);save()})},{label:"Schließen",alt:true,fn:closeDlg}])}
-function rideJoin(id){const r=db.rides.find(x=>x.id===id),n=($("rideName")||{}).value;if(!r||!n||!n.trim())return say("Bitte Namen eingeben");if(r.pax.length>=r.seats)return say("Fahrt ist voll");r.pax.push(n.trim());save();rideDlg(id);say("Eingetragen")}
+ openDlg("Fahrt von "+r.driver,`<p class="muted">${safe(evLabel(r.eventId))}<br>Abfahrt ab ${safe(r.from||"?")} ${safe(r.time||"")}${r.note?"<br>"+safe(r.note):""}</p><h4>Mitfahrer (${r.pax.length}/${r.seats})</h4>${r.pax.map((n,i)=>`<div class="row" style="padding:6px 2px"><span>${safe(n)}</span>${isTrainer()?`<button class="btn alt sm" onclick="rideLeave(${r.id},${i})" aria-label="${safe(n)} austragen">✕</button>`:""}</div>`).join("")||'<div class="muted">Noch niemand.</div>'}${free>0?`<div class="field"><label for="rideName">Name des Kindes</label><input id="rideName" list="playerNames" onkeydown="if(event.key==='Enter')rideJoin(${r.id})"></div><datalist id="playerNames">${db.players.map(p=>`<option value="${safe(p.name.split(" ")[0])}">`).join("")}</datalist>`:'<p class="muted">Die Fahrt ist voll.</p>'}`,
+ [...(free>0?[{label:"Mitfahren",fn:()=>rideJoin(r.id)}]:[]),...(isTrainer()?[{label:"Fahrt löschen",alt:true,fn:()=>ask("Diese Fahrt wirklich löschen?",()=>{db.rides=db.rides.filter(x=>x.id!==id);save()})}]:[]),{label:"Schließen",alt:true,fn:closeDlg}])}
+function rideJoin(id){const r=db.rides.find(x=>x.id===id),n=($("rideName")||{}).value;if(!r||!n||!n.trim())return say("Bitte Namen eingeben");if(r.pax.length>=r.seats)return say("Fahrt ist voll");act("ridejoin",{rideId:id,name:n.trim()});rideDlg(id);say("Eingetragen")}
 function rideLeave(id,i){const r=db.rides.find(x=>x.id===id);if(!r)return;r.pax.splice(i,1);save();rideDlg(id)}
 function helpDlg(id){
  const h=id?db.helpers.find(x=>x.id===id):null;
  if(!h){if(!isTrainer())return;if(!db.events.length)return say("Lege zuerst einen Termin an");const sel=$("oEvent").value!=="all"?+$("oEvent").value:db.events[0].id;
   editDlg("Helferaufgabe anlegen",[{k:"eventId",label:"Termin",type:"select",opts:evOpts(),value:sel},{k:"task",label:"Aufgabe",value:""},{k:"need",label:"Benötigte Helfer",type:"number",value:2}],
   o=>{if(!o.task.trim()||!(+o.need>0)){say("Aufgabe und Anzahl angeben");return false}db.helpers.push({id:nid(),eventId:+o.eventId,task:o.task.trim(),need:+o.need,names:[]});save();say("Aufgabe angelegt")});return}
- openDlg(h.task,`<p class="muted">${safe(evLabel(h.eventId))}<br>Benötigt: ${h.need} · Eingetragen: ${h.names.length}</p>${h.names.map((n,i)=>`<div class="row" style="padding:6px 2px"><span>${safe(n)}</span><button class="btn alt sm" onclick="helpLeave(${h.id},${i})" aria-label="${safe(n)} austragen">✕</button></div>`).join("")||'<div class="muted">Noch niemand.</div>'}<div class="field"><label for="helpName">Dein Name</label><input id="helpName" onkeydown="if(event.key==='Enter')helpJoin(${h.id})"></div>`,
+ openDlg(h.task,`<p class="muted">${safe(evLabel(h.eventId))}<br>Benötigt: ${h.need} · Eingetragen: ${h.names.length}</p>${h.names.map((n,i)=>`<div class="row" style="padding:6px 2px"><span>${safe(n)}</span>${isTrainer()?`<button class="btn alt sm" onclick="helpLeave(${h.id},${i})" aria-label="${safe(n)} austragen">✕</button>`:""}</div>`).join("")||'<div class="muted">Noch niemand.</div>'}<div class="field"><label for="helpName">Dein Name</label><input id="helpName" value="${safe(myName())}" onkeydown="if(event.key==='Enter')helpJoin(${h.id})"></div>`,
  [{label:"Eintragen",fn:()=>helpJoin(h.id)},...(isTrainer()?[{label:"Aufgabe löschen",alt:true,fn:()=>ask("Aufgabe wirklich löschen?",()=>{db.helpers=db.helpers.filter(x=>x.id!==id);save()})}]:[]),{label:"Schließen",alt:true,fn:closeDlg}])}
-function helpJoin(id){const h=db.helpers.find(x=>x.id===id),n=($("helpName")||{}).value;if(!h||!n||!n.trim())return say("Bitte Namen eingeben");h.names.push(n.trim());save();helpDlg(id);say("Eingetragen")}
+function helpJoin(id){const h=db.helpers.find(x=>x.id===id),n=($("helpName")||{}).value;if(!h||!n||!n.trim())return say("Bitte Namen eingeben");act("help",{helperId:id,name:n.trim()});setMyName(n.trim());helpDlg(id);say("Eingetragen")}
 function helpLeave(id,i){const h=db.helpers.find(x=>x.id===id);if(!h)return;h.names.splice(i,1);save();helpDlg(id)}
 
 /* ---------- Spielerentwicklung ---------- */
@@ -681,16 +767,16 @@ function reportText(){const d=reportData(),L=[];
  const sc=[...d.players].filter(p=>p.goals>0).sort((a,b)=>b.goals-a.goals).slice(0,3);if(sc.length)L.push("Torschützen: "+sc.map(p=>p.name+" ("+p.goals+")").join(", "));
  L.push("Termine: "+Object.entries(d.ev).filter(([,v])=>v.total).map(([k,v])=>k+" "+v.done+"/"+v.total).join(", "));
  const tp=d.players.reduce((s,p)=>s+p.played,0),ta=d.players.reduce((s,p)=>s+p.avail,0);L.push("FairPlay-Quote: "+(ta?Math.round(tp/ta*100):0)+" % (jeder Spieler mit Einsatz im Verhältnis zur Verfügbarkeit)");
- L.push("Kasse: Einnahmen "+eur(d.inn)+", Ausgaben "+eur(d.out)+", Stand "+eur(d.bal));return L.join("\n")}
+ if(isTrainer()||db.parentCash!==false)L.push("Kasse: Einnahmen "+eur(d.inn)+", Ausgaben "+eur(d.out)+", Stand "+eur(d.bal));return L.join("\n")}
 function reportRows(){const d=reportData();return [["Spieler","Position","Einsätze","Verfügbar","Quote %","Tore","Vorlagen","Zusagen"],...d.players.map(p=>[p.name,p.pos,p.played,p.avail,p.q,p.goals,p.assists,p.yes])]}
 function copyReport(){const t=reportText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>say("Bericht kopiert"),()=>{openDlg("Bericht",`<textarea id="repTxt" style="min-height:260px" readonly>${safe(t)}</textarea>`,[{label:"Schließen",alt:true,fn:closeDlg}]);setTimeout(()=>$("repTxt")&&$("repTxt").select(),30)})}
 function renderReport(){const d=reportData(),tp=d.players.reduce((s,p)=>s+p.played,0),ta=d.players.reduce((s,p)=>s+p.avail,0);
  const big=(v,l,go)=>`<div class="notice click" role="button" tabindex="0" onclick="tab('${go}')"><p class="big">${v}</p><small>${l}</small></div>`;
  const sc=[...d.players].sort((a,b)=>b.goals-a.goals||b.assists-a.assists);
- $("reportBody").innerHTML=`<div class="formgrid keep2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${big(d.rank+". / "+d.teams,"Tabellenplatz","league")}${big(d.w+"-"+d.u+"-"+d.l,"Siege-Remis-Niederlagen","league")}${big(d.gf+":"+d.ga,"Torverhältnis","league")}${big((ta?Math.round(tp/ta*100):0)+"%","FairPlay-Quote","fair")}${big(eur(d.bal),"Kassenstand","money")}</div>
+ $("reportBody").innerHTML=`<div class="formgrid keep2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${big(d.rank+". / "+d.teams,"Tabellenplatz","league")}${big(d.w+"-"+d.u+"-"+d.l,"Siege-Remis-Niederlagen","league")}${big(d.gf+":"+d.ga,"Torverhältnis","league")}${big((ta?Math.round(tp/ta*100):0)+"%","FairPlay-Quote","fair")}${isTrainer()||db.parentCash!==false?big(eur(d.bal),"Kassenstand","money"):""}</div>
  <h4 style="margin:18px 0 6px">Spieler</h4><div style="overflow-x:auto"><table><tr><th>Spieler</th><th>Einsätze</th><th>Quote</th><th>Tore</th><th>Vorlagen</th><th>Zusagen</th></tr>${sc.map(p=>`<tr><td>${safe(p.name)}</td><td>${p.played}</td><td>${p.q}%</td><td>${p.goals}</td><td>${p.assists}</td><td>${p.yes}</td></tr>`).join("")}</table></div>
  <h4 style="margin:18px 0 6px">Termine</h4><div class="formgrid keep2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${Object.entries(d.ev).filter(([,v])=>v.total).map(([k,v])=>`<div class="notice click" role="button" tabindex="0" onclick="tab('calendar')"><p class="big">${v.done}/${v.total}</p><small>${safe(k)} (absolviert / geplant)</small></div>`).join("")}</div>
- <h4 style="margin:18px 0 6px">Mannschaftskasse</h4><div class="row"><span>Einnahmen</span><b style="color:var(--ok)">${eur(d.inn)}</b></div><div class="row"><span>Ausgaben</span><b style="color:var(--red)">${eur(d.out)}</b></div>
+ ${isTrainer()||db.parentCash!==false?`<h4 style="margin:18px 0 6px">Mannschaftskasse</h4><div class="row"><span>Einnahmen</span><b style="color:var(--ok)">${eur(d.inn)}</b></div><div class="row"><span>Ausgaben</span><b style="color:var(--red)">${eur(d.out)}</b></div>`:""}
  ${isTrainer()&&d.dev.some(x=>x.n)?`<h4 style="margin:18px 0 6px">Entwicklung der Mannschaft (Ø, Skala 1–5)</h4>${d.dev.map(x=>`<div class="skill"><span>${x.name}</span><div class="bar"><i style="width:${x.last*20}%"></i></div><b>${x.last.toFixed(1)}</b><small>${x.last-x.first>=0?"+":""}${(x.last-x.first).toFixed(1)}</small></div>`).join("")}`:""}
  <h4 style="margin:18px 0 6px">Text zum Weitergeben</h4><pre style="white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;font:inherit">${safe(reportText())}</pre>`}
 
@@ -702,7 +788,7 @@ function renderAlerts(){const now=Date.now(),l=db.events.filter(e=>evTime(e)>now
 async function toggleRemind(on){
  if(on){if(!("Notification" in window)){say("Dieser Browser unterstützt keine Mitteilungen");S.remind=false}else{let p=Notification.permission;if(p!=="granted")p=await Notification.requestPermission();S.remind=p==="granted";if(!S.remind)say("Mitteilungen wurden nicht erlaubt")}}else S.remind=false;
  saveS();renderAdminExtra();if(S.remind)remindCheck()}
-function showNote(title,body,tag){const opt={body,tag,icon:"icon-192.png",badge:"icon-192.png"};try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,opt)).catch(()=>new Notification(title,opt));else new Notification(title,opt)}catch(e){say("Mitteilung nicht möglich")}}
+function showNote(title,body,tag){const opt={body,tag,icon:"icons/icon-192.png",badge:"icons/icon-192.png"};try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,opt)).catch(()=>new Notification(title,opt));else new Notification(title,opt)}catch(e){say("Mitteilung nicht möglich")}}
 function testNote(){if(!("Notification" in window)||Notification.permission!=="granted")return say("Erst Erinnerungen aktivieren");showNote("Rotenburger SV II 2017","Test: Erinnerungen funktionieren.","test")}
 function remindCheck(){if(!S.remind||!("Notification" in window)||Notification.permission!=="granted")return;const done=LS("rsv_notified",{}),now=Date.now();let ch=false;
  db.events.forEach(e=>{const dt=evTime(e)-now;if(dt<=0)return;
@@ -755,23 +841,27 @@ function fbImport(kind){const txt=$("fbText").value;if(!txt.trim())return say("B
   [{label:"Übernehmen",fn:()=>{let n=0;r.forEach(x=>{if(!db.results.some(y=>y.date===x.date&&y.home===x.home&&y.away===x.away)){db.results.push({id:nid()+n,date:x.date,home:x.home,away:x.away,hg:x.hg,ag:x.ag,applied:false});n++}});save();closeDlg();$("fbText").value="";say(n+" Ergebnisse übernommen")}},{label:"Abbrechen",alt:true,fn:closeDlg}])}}
 
 /* ---------- Team-Cloud (optional, Supabase) ---------- */
-const SQL_SETUP=`create table if not exists team_data (
-  code text primary key,
-  data jsonb not null,
-  updated_at timestamptz not null default now()
-);
+const sqlText=(t,a)=>{const q=x=>String(x||"").replace(/'/g,"''");return `create table if not exists team_data (code text primary key, data jsonb not null, updated_at timestamptz not null default now());
+create table if not exists team_inputs (id text primary key, code text not null, kind text not null, payload jsonb not null, created_at timestamptz not null default now());
+create table if not exists team_admin (code text primary key, admin_code text not null);
 alter table team_data enable row level security;
-create policy "team_code_access" on team_data
-  for all
-  using (code = (current_setting('request.headers', true)::json ->> 'x-team-code'))
-  with check (code = (current_setting('request.headers', true)::json ->> 'x-team-code'));`;
+alter table team_inputs enable row level security;
+alter table team_admin enable row level security;
+create or replace function rsv_header(k text) returns text language sql stable as $$ select (current_setting('request.headers', true)::json) ->> k $$;
+create or replace function rsv_is_admin(c text) returns boolean language sql stable security definer set search_path = public as $$ select exists (select 1 from team_admin a where a.code = c and a.admin_code = rsv_header('x-admin-code')) $$;
+create policy rsv_data_read on team_data for select using (code = rsv_header('x-team-code'));
+create policy rsv_data_insert on team_data for insert with check (code = rsv_header('x-team-code') and rsv_is_admin(code));
+create policy rsv_data_update on team_data for update using (code = rsv_header('x-team-code') and rsv_is_admin(code)) with check (code = rsv_header('x-team-code') and rsv_is_admin(code));
+create policy rsv_inputs_read on team_inputs for select using (code = rsv_header('x-team-code'));
+create policy rsv_inputs_insert on team_inputs for insert with check (code = rsv_header('x-team-code'));
+insert into team_admin (code, admin_code) values ('${q(t)||"DEIN-TEAM-CODE"}', '${q(a)||"DEIN-TRAINER-CODE"}') on conflict (code) do update set admin_code = excluded.admin_code;`};
 function syncCfgOK(){return S.sync.url&&S.sync.key&&S.sync.code}
-function syncHeaders(){return{apikey:S.sync.key,Authorization:"Bearer "+S.sync.key,"x-team-code":S.sync.code,"Content-Type":"application/json"}}
+function syncHeaders(){const h={apikey:S.sync.key,Authorization:"Bearer "+S.sync.key,"x-team-code":S.sync.code,"Content-Type":"application/json"};if(S.sync.admin&&isTrainer())h["x-admin-code"]=S.sync.admin;return h}
 function syncBase(){return S.sync.url.replace(/\/+$/,"")+"/rest/v1/team_data"}
 function syncStatus(t){const el=$("syncStatus");if(el)el.textContent=t}
 function syncPayload(){const d=JSON.parse(JSON.stringify(db));d.players.forEach(p=>delete p.dev);return d}
-function markDirty(){if(S.sync.auto&&syncCfgOK()){S.sync.dirty=true;saveS();clearTimeout(syncT);syncT=setTimeout(()=>syncPush(true),1500)}}
-async function syncPush(silent){if(!syncCfgOK())return say("Bitte URL, Schlüssel und Team-Code eintragen");
+function markDirty(){if(S.sync.auto&&syncCfgOK()&&isTrainer()&&S.sync.admin){S.sync.dirty=true;saveS();clearTimeout(syncT);syncT=setTimeout(()=>syncPush(true),1500)}}
+async function syncPush(silent){if(!syncCfgOK())return say("Bitte URL, Schlüssel und Team-Code eintragen");if(!S.sync.admin||!isTrainer())return silent||say("Nur mit Trainer-Code möglich");
  try{const ts=new Date().toISOString(),res=await fetch(syncBase()+"?on_conflict=code",{method:"POST",headers:{...syncHeaders(),Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{code:S.sync.code,data:syncPayload(),updated_at:ts}])});
   if(!res.ok)throw new Error("HTTP "+res.status);S.sync.last=ts;S.sync.dirty=false;saveS();syncStatus("Zuletzt hochgeladen: "+new Date().toLocaleTimeString("de-DE"));if(!silent)say("Hochgeladen")}
  catch(e){syncStatus("Fehler beim Hochladen: "+e.message);if(!silent)say("Hochladen fehlgeschlagen")}}
@@ -786,8 +876,8 @@ async function syncPull(manual){if(!syncCfgOK())return manual&&say("Bitte URL, S
   const go=()=>{applyRemote(row);syncStatus("Von Cloud geladen: "+new Date().toLocaleTimeString("de-DE"));say("Aus der Cloud geladen")};
   if(manual)ask("Lokale Daten durch den Stand aus der Cloud ersetzen?",go);else go()}
  catch(e){syncStatus("Fehler beim Laden: "+e.message);if(manual)say("Laden fehlgeschlagen")}}
-function sqlDlg(){openDlg("Einrichtung (einmalig)",`<ol style="padding-left:18px"><li>Kostenloses Konto auf supabase.com anlegen und ein Projekt erstellen.</li><li>Im SQL Editor den folgenden Code ausführen.</li><li>Unter Project Settings → API die <b>Project URL</b> und den <b>anon public key</b> kopieren und hier eintragen.</li><li>Einen langen, zufälligen <b>Team-Code</b> wählen und auf allen Geräten gleich eintragen.</li></ol><textarea id="sqlTxt" readonly style="min-height:200px;font-family:monospace;font-size:12px">${safe(SQL_SETUP)}</textarea>`,[{label:"SQL kopieren",fn:()=>{const t=$("sqlTxt");t.select();(navigator.clipboard?navigator.clipboard.writeText(SQL_SETUP):Promise.reject()).then(()=>say("Kopiert"),()=>say("Bitte markierten Text kopieren"))}},{label:"Schließen",alt:true,fn:closeDlg}])}
-function syncCfgChange(){S.sync.url=$("syUrl").value.trim();S.sync.key=$("syKey").value.trim();S.sync.code=$("syCode").value.trim();S.sync.auto=$("syAuto").checked;saveS();syncStatus(syncCfgOK()?(S.sync.auto?"Automatische Synchronisierung aktiv":"Bereit"):"Noch nicht eingerichtet");if(S.sync.auto&&syncCfgOK())syncPull(false)}
+function sqlDlg(){const sql=sqlText(S.sync.code,S.sync.admin);openDlg("Einrichtung (einmalig)",`<ol style="padding-left:18px"><li>Kostenloses Konto auf supabase.com anlegen, neues Projekt erstellen.</li><li>Unter Project Settings → API <b>Project URL</b> und <b>anon public key</b> kopieren und hier eintragen.</li><li>Zwei lange, zufällige Codes wählen: <b>Team-Code</b> (für alle Eltern) und <b>Trainer-Code</b> (nur du). Beide hier eintragen.</li><li>Diesen Dialog neu öffnen, den SQL-Code kopieren und im Supabase SQL Editor ausführen.</li><li>„Hochladen“ drücken, dann „Eltern-Link kopieren“ und an die Eltern schicken.</li></ol><textarea id="sqlTxt" readonly style="min-height:200px;font-family:monospace;font-size:12px">${safe(sql)}</textarea>`,[{label:"SQL kopieren",fn:()=>{const t=$("sqlTxt");t.select();(navigator.clipboard?navigator.clipboard.writeText(sql):Promise.reject()).then(()=>say("Kopiert"),()=>say("Bitte markierten Text kopieren"))}},{label:"Schließen",alt:true,fn:closeDlg}])}
+function syncCfgChange(){S.sync.url=$("syUrl").value.trim();S.sync.key=$("syKey").value.trim();S.sync.code=$("syCode").value.trim();S.sync.admin=$("syAdmin").value.trim();S.sync.auto=$("syAuto").checked;saveS();syncStatus(syncCfgOK()?(S.sync.auto?"Automatische Synchronisierung aktiv":"Bereit"):"Noch nicht eingerichtet");if(S.sync.auto&&cloudOn())syncStart()}
 
 /* ---------- Admin-Anzeige ---------- */
 function renderAdminExtra(){
@@ -795,89 +885,24 @@ function renderAdminExtra(){
  $("pinState").textContent=db.pinHash?"PIN ist gesetzt. Neue Geräte starten in der Eltern-Ansicht.":"Keine PIN gesetzt. Alle Geräte starten als Trainer.";
  $("remState").textContent=!("Notification" in window)?"Dieser Browser unterstützt keine Mitteilungen.":Notification.permission==="denied"?"Mitteilungen sind im Browser blockiert. Bitte in den Seiteneinstellungen erlauben.":S.remind?"Aktiv: Mitteilungen 24 Stunden und 2 Stunden vor einem Termin.":"Aus.";
  $("remOn").checked=!!S.remind;
- set("fbUrl",S.fussballUrl);set("syUrl",S.sync.url);set("syKey",S.sync.key);set("syCode",S.sync.code);$("syAuto").checked=!!S.sync.auto;
- if(!$("syncStatus").textContent)syncStatus(syncCfgOK()?(S.sync.auto?"Automatische Synchronisierung aktiv":"Bereit"):"Noch nicht eingerichtet");if(typeof fillParentInvitePlayers==='function')fillParentInvitePlayers()}
+ set("fbUrl",S.fussballUrl);set("syUrl",S.sync.url);set("syKey",S.sync.key);set("syCode",S.sync.code);set("syAdmin",S.sync.admin);$("parentCash").checked=db.parentCash!==false;$("syAuto").checked=!!S.sync.auto;
+ if(!$("syncStatus").textContent)syncStatus(syncCfgOK()?(S.sync.auto?"Automatische Synchronisierung aktiv":"Bereit"):"Noch nicht eingerichtet")}
 function fbUrlChange(){let u=$("fbUrl").value.trim();if(u&&!/^https?:\/\//.test(u))u="https://"+u;S.fussballUrl=/^https?:\/\/([a-z0-9-]+\.)*fussball\.de(\/|$)/i.test(u)?u:"";if(u&&!S.fussballUrl)say("Bitte eine Adresse von fussball.de eintragen");saveS();renderAdminExtra()}
 
 /* ---------- Gesamt-Rendering ---------- */
 function render(){render0();renderExtra()}
+function renderHeroNext(){const now=Date.now(),n=db.events.filter(e=>(e.type==="Spiel"||e.type==="Turnier")&&evTime(e)>now-7200000).sort((a,b)=>evTime(a)-evTime(b))[0];
+ $("heroNext").innerHTML=n?`<button class="next-btn" onclick="editEvent(${n.id})"><span class="k">Nächster Anstoß</span><b>${safe(n.title)}</b><span>${whenTxt(n)} · ${safe(n.place)}</span></button>`:""}
 function renderExtra(){
- renderAlerts();renderOrga();renderDev();renderReport();renderAdminExtra();
+ renderHeroNext();renderAlerts();renderStart();renderOrga();renderDev();renderReport();renderAdminExtra();
  const fe=$("fEvent"),cur=fe.value,up=[...db.events].filter(e=>e.date>=plus(-1)).sort((a,b)=>a.date.localeCompare(b.date));
  fe.innerHTML=`<option value="">– Termin wählen –</option>`+up.map(e=>`<option value="${e.id}">${safe(fmt(e.date)+" · "+e.title+rsvpSum(e))}</option>`).join("");fe.value=[...fe.options].some(o=>o.value===cur)?cur:"";
  $("fbLink").href=S.fussballUrl||"https://www.fussball.de";
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderAlerts();remindCheck()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderAlerts();remindCheck();syncStart()}});
 setInterval(()=>{renderAlerts();remindCheck()},60000);
 
 
-load();initRole();remindCheck();if(S.sync.auto&&syncCfgOK())syncPull(false);
+handleJoin();load();if(JOINED){db=emptyDB("Mannschaft");migrate()}initRole();remindCheck();welcomeCheck();syncStart();setInterval(syncStart,60000);
 {const id=location.hash.slice(1);tab(id&&$(id)&&$(id).classList.contains("tab")?id:"home",true)}
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.1"></script>
-<script>
-(function(){
- const URL='https://vyogtavshxmkucosebzi.supabase.co';
- const KEY='sb_publishable_R5UeC3IGwQ1YplhrIDEa6Q_LWHL3NF4';
- const TEAM='dafe3576-e215-41a0-93fd-b955ac21825b';
- const msg=()=>document.getElementById('cloudLoginMsg');
- const status=()=>document.getElementById('cloudStatusText');
- const adminStatus=()=>document.getElementById('adminCloudStatus');
- let supa=null,activeUser=null,cloudRole=null,ready=false,remoteWrite=false,saveTimer=null,saveQueue=Promise.resolve(),lastUpdated='';
- function note(t,ok=false){if(msg()){msg().textContent=t;msg().style.color=ok?'#9bd8b1':'#ff9292';}}
- function setStatus(t){if(status())status().textContent=t;if(adminStatus())adminStatus().textContent=t;const ss=document.getElementById('syncStatus');if(ss)ss.textContent=t;}
- function showApp(){document.body.classList.remove('auth-required','parent-portal-only');document.getElementById('parentPortal').style.display='none';document.getElementById('cloudLogin').style.display='none';}
- function showLogin(){document.body.classList.remove('parent-portal-only');document.body.classList.add('auth-required');document.getElementById('parentPortal').style.display='none';document.getElementById('cloudLogin').style.display='flex';}
- function cloudData(){const d=JSON.parse(JSON.stringify(db));(d.players||[]).forEach(p=>delete p.dev);return d;}
- function mergeRemote(d){if(!d||!Array.isArray(d.players))throw new Error('Der Cloud-Datensatz ist unvollständig.');const localDev=new Map((db.players||[]).map(p=>[String(p.id),p.dev]));d.players=d.players.map(p=>localDev.has(String(p.id))?{...p,dev:localDev.get(String(p.id))||[]}: {...p,dev:[]});remoteWrite=true;try{db=d;migrate();localStorage.setItem('fairplay_db',JSON.stringify(db));S.sync.last=lastUpdated;S.sync.dirty=false;saveS();applyRole();render();}finally{remoteWrite=false;}}
- async function getMembership(user){const {data,error}=await supa.from('team_memberships').select('role,team_id').eq('team_id',TEAM).eq('user_id',user.id).maybeSingle();if(error)throw error;if(!data)throw new Error('Dieses Konto ist noch keinem Team zugeordnet. Bitte Einladungscode verwenden.');if(!['trainer','parent'].includes(data.role))throw new Error('Für dieses Konto ist kein App-Zugang freigeschaltet.');return data;}
- function randCode(){const a=new Uint8Array(8);crypto.getRandomValues(a);return Array.from(a,x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')}
- async function sha256(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v.toUpperCase().trim()));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
- function parentSnapshot(){return {team:'Rotenburger SV II 2017',season:'2026/2027',published_at:new Date().toISOString(),players:(db.players||[]).map(p=>({id:String(p.id),name:p.name||'',number:p.no??p.number??'',position:p.pos??p.position??'',active:p.active!==false})),events:(db.events||[]).map(e=>({id:String(e.id),title:e.title||'',date:e.date||'',time:e.time||'',type:e.type||'',place:e.place||'',details:e.details||''})),news:(db.news||[]).map(n=>({title:n.title||'',body:n.body||'',date:n.date||''})),results:(db.results||[]).map(r=>({date:r.date||'',home:r.home||'',away:r.away||'',hg:r.hg??0,ag:r.ag??0})),league:(db.league||[]).map(r=>({name:r.name||'',p:r.p??0,gf:r.gf??0,ga:r.ga??0,pts:r.pts??0})),tours:(db.tours||[]).map(t=>({name:t.name||'',date:t.date||'',place:t.place||'',format:t.format||''})),rides:(db.rides||[]).map(r=>({driver:r.driver||'',seats:r.seats??0,from:r.from||'',time:r.time||'',eventId:String(r.eventId??'')})),helpers:(db.helpers||[]).map(h=>({task:h.task||'',need:h.need??0,names:(h.names||[]).length,eventId:String(h.eventId??'')}))};}
- async function publishParentState(){const {error}=await supa.from('team_parent_state').upsert({team_id:TEAM,state:parentSnapshot(),updated_by:activeUser.id,updated_at:new Date().toISOString()},{onConflict:'team_id'});if(error)throw error;}
- async function claimInvite(code){const {data,error}=await supa.rpc('claim_team_parent_invite',{p_code:code});if(error)throw error;localStorage.removeItem('rsv_pending_parent_code');return data;}
- async function loadParentPortal(){document.body.classList.remove('auth-required');document.body.classList.add('parent-portal-only');document.getElementById('cloudLogin').style.display='none';document.getElementById('parentPortal').style.display='block';
-   const [{data:st,error:se},{data:links,error:le}]=await Promise.all([supa.from('team_parent_state').select('state,updated_at').eq('team_id',TEAM).maybeSingle(),supa.from('team_parent_links').select('player_name,player_key').eq('team_id',TEAM).eq('user_id',activeUser.id)]);if(se)throw se;if(le)throw le;
-   const state=st?.state||{};document.getElementById('parentLinkedChildren').textContent='Verknüpft: '+(links||[]).map(x=>x.player_name).join(', ');
-   document.getElementById('parentPlayers').innerHTML=(state.players||[]).filter(p=>p.active!==false).map(p=>`<div class="parent-entry"><b>${esc(p.name)}</b> <span class="muted">${p.number?'#'+esc(p.number):''} ${esc(p.position||'')}</span></div>`).join('')||'<p class="muted">Noch keine veröffentlichten Spielerdaten.</p>';
-   document.getElementById('parentEvents').innerHTML=[...(state.events||[])].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(e=>`<div class="parent-entry"><b>${esc(e.title)}</b><br><span class="muted">${esc(e.date)} ${esc(e.time)} · ${esc(e.type)} · ${esc(e.place)}</span>${e.details?`<p>${esc(e.details)}</p>`:''}</div>`).join('')||'<p class="muted">Keine Termine veröffentlicht.</p>';
-   document.getElementById('parentNews').innerHTML=(state.news||[]).map(n=>`<div class="parent-entry"><b>${esc(n.title)}</b><br><small>${esc(n.date)}</small><p>${esc(n.body)}</p></div>`).join('')||'<p class="muted">Keine Nachrichten.</p>';
-   document.getElementById('parentLeague').innerHTML=(state.league||[]).map(r=>`<div class="parent-entry"><b>${esc(r.name)}</b><span class="muted"> · ${r.p} Spiele · ${r.gf}:${r.ga} · ${r.pts} Punkte</span></div>`).join('')||'';document.getElementById('parentResults').innerHTML=(state.results||[]).map(r=>`<div class="parent-entry"><b>${esc(r.home)} ${r.hg}:${r.ag} ${esc(r.away)}</b><br><small>${esc(r.date)}</small></div>`).join('')||'<p class="muted">Noch keine Ergebnisse.</p>';
-   document.getElementById('parentTours').innerHTML=(state.tours||[]).map(t=>`<div class="parent-entry"><b>${esc(t.name)}</b><br><small>${esc(t.date)} · ${esc(t.place)} · ${esc(t.format)}</small></div>`).join('')||'<p class="muted">Keine Turniere veröffentlicht.</p>';document.getElementById('parentOrga').innerHTML=[...(state.rides||[]).map(r=>`<div class="parent-entry">🚗 ${esc(r.driver)} · ${r.seats} Plätze · ${esc(r.from)} ${esc(r.time)}</div>`),...(state.helpers||[]).map(h=>`<div class="parent-entry">🙋 ${esc(h.task)} · ${h.names}/${h.need} Helfer</div>`)].join('')||'<p class="muted">Keine Fahrten oder Helferaufgaben.</p>';
-   await loadParentBox();
- }
- function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
- async function loadParentBox(){const {data,error}=await supa.from('team_parent_box').select('id,title,body,status,anonymous,author_id,created_at,team_parent_box_votes(user_id)').eq('team_id',TEAM).order('created_at',{ascending:false});if(error)throw error;document.getElementById('parentBoxEntries').innerHTML=(data||[]).map(x=>{const votes=x.team_parent_box_votes||[],mine=votes.some(v=>v.user_id===activeUser.id);return `<div class="parent-entry"><b>${esc(x.title)}</b><p>${esc(x.body)}</p><small class="muted">${x.anonymous?'Anonym':(x.author_id===activeUser.id?'Von dir':'Elternteil')} · ${esc(x.status)} · ${votes.length} Stimmen</small><br><button class="btn alt sm" style="margin-top:7px" data-entry="${x.id}" ${mine?'disabled':''}>👍 ${mine?'Unterstützt':'Unterstützen'}</button></div>`}).join('')||'<p class="muted">Noch keine Vorschläge eingereicht.</p>';document.querySelectorAll('#parentBoxEntries button[data-entry]').forEach(b=>b.addEventListener('click',async()=>{const {error}=await supa.from('team_parent_box_votes').insert({entry_id:b.dataset.entry,user_id:activeUser.id});if(error){note(error.message);return;}await loadParentBox();}));}
- async function parentActivate(user){activeUser=user;const membership=await getMembership(user);if(membership.role!=='parent')throw new Error('Dieses Konto ist kein Elternkonto.');cloudRole='parent';ready=true;setStatus('Elternkonto angemeldet · schreibgeschützte Ansicht');await loadParentPortal();}
- window.fillParentInvitePlayers=function(){const el=document.getElementById('parentInvitePlayer');if(!el)return;el.innerHTML=(db.players||[]).map(p=>`<option value="${esc(String(p.id))}">${esc(p.name)}</option>`).join('');};
- window.createParentInvite=async function(){try{if(!ready||cloudRole!=='trainer')return say('Nur Trainer können Einladungen erstellen.');const email=document.getElementById('parentInviteEmail').value.trim().toLowerCase(),key=document.getElementById('parentInvitePlayer').value,p=db.players.find(x=>String(x.id)===key);if(!email||!p)return say('Bitte Kind und E-Mail-Adresse auswählen.');const code=randCode(),hash=await sha256(code);const {error}=await supa.from('team_parent_invites').insert({team_id:TEAM,email,player_key:key,player_name:p.name,code_hash:hash,created_by:activeUser.id});if(error)throw error;const box=document.getElementById('parentInviteResult');box.hidden=false;box.innerHTML=`<b>Einladungscode für ${esc(p.name)}</b><p style="font-size:22px;letter-spacing:3px"><code>${code}</code></p><p>Nur an ${esc(email)} weitergeben. Der Code ist einmalig und 14 Tage gültig.</p><button class="btn alt sm" id="copyParentCode">Code kopieren</button>`;document.getElementById('copyParentCode').onclick=()=>navigator.clipboard?.writeText(code).then(()=>say('Einladungscode kopiert'));document.getElementById('parentInviteEmail').value='';}catch(e){say('Einladung konnte nicht erstellt werden: '+e.message)}};
- window.loadParentBoxAdmin=async function(){try{const {data,error}=await supa.from('team_parent_box').select('id,title,body,status,created_at').eq('team_id',TEAM).order('created_at',{ascending:false});if(error)throw error;document.getElementById('parentBoxAdminList').innerHTML=(data||[]).map(x=>`<div class="parent-entry"><b>${esc(x.title)}</b><p>${esc(x.body)}</p><select data-status="${x.id}">${['Neu','In Prüfung','Angenommen','Abgelehnt','Erledigt'].map(v=>`<option ${x.status===v?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')||'<p class="muted">Noch keine Online-Vorschläge.</p>';document.querySelectorAll('#parentBoxAdminList select[data-status]').forEach(sel=>sel.onchange=async()=>{const {error}=await supa.from('team_parent_box').update({status:sel.value}).eq('id',sel.dataset.status);if(error)say(error.message);});}catch(e){say('Elternbox konnte nicht geladen werden: '+e.message)}};
- document.getElementById('parentBoxForm').addEventListener('submit',async e=>{e.preventDefault();try{const {error}=await supa.from('team_parent_box').insert({team_id:TEAM,author_id:activeUser.id,anonymous:document.getElementById('parentBoxAnonymous').checked,title:document.getElementById('parentBoxTitle').value.trim(),body:document.getElementById('parentBoxBody').value.trim()});if(error)throw error;e.target.reset();await loadParentBox();note('Vorschlag eingereicht.',true);}catch(err){note(err.message)}});
- document.getElementById('parentLinkForm').addEventListener('submit',async e=>{e.preventDefault();try{await claimInvite(document.getElementById('parentLinkCode').value);document.getElementById('parentLinkCode').value='';await loadParentPortal();note('Kind wurde verknüpft.',true);}catch(err){note(err.message)}});
-
- async function readState(){const {data,error}=await supa.from('team_app_state').select('state,updated_at,updated_by').eq('team_id',TEAM).maybeSingle();if(error)throw error;return data;}
- async function uploadState(silent){if(!ready||!activeUser)return note('Bitte zuerst mit dem Trainerkonto anmelden.');const snapshot=cloudData();saveQueue=saveQueue.then(async()=>{const {error}=await supa.from('team_app_state').upsert({team_id:TEAM,state:snapshot,updated_by:activeUser.id,updated_at:new Date().toISOString()},{onConflict:'team_id'});if(error)throw error;await publishParentState();});try{await saveQueue;S.sync.dirty=false;S.sync.last=new Date().toISOString();saveS();setStatus('Cloud gespeichert · '+new Date().toLocaleTimeString('de-DE'));if(!silent)say('Mannschaftsdaten hochgeladen');}catch(e){setStatus('Cloud-Fehler: '+e.message);if(!silent)say('Cloud-Speicherung fehlgeschlagen: '+e.message);}}
- async function downloadState(manual){if(!ready)return note('Bitte zuerst anmelden.');try{const row=await readState();if(!row||!row.state||!Array.isArray(row.state.players)){if(manual)say('Die Cloud enthält noch keine Mannschaftsdaten.');return;}lastUpdated=row.updated_at||'';mergeRemote(row.state);setStatus('Cloud geladen · '+new Date().toLocaleTimeString('de-DE'));if(manual)say('Mannschaftsdaten aus der Cloud geladen');}catch(e){setStatus('Cloud-Fehler: '+e.message);if(manual)say('Laden fehlgeschlagen: '+e.message);}}
- async function activate(user){activeUser=user;const membership=await getMembership(user);if(membership.role==='parent'){await parentActivate(user);return;}cloudRole='trainer';ready=true;document.body.classList.remove('parent-portal-only');document.getElementById('parentPortal').style.display='none';role='trainer';LSset('rsv_role','trainer');showApp();setStatus('Verbunden · Trainerkonto angemeldet');fillParentInvitePlayers();loadParentBoxAdmin();
-   const row=await readState();
-   if(row&&row.state&&Array.isArray(row.state.players)){lastUpdated=row.updated_at||'';mergeRemote(row.state);await publishParentState();}
-   else {await uploadState(true);setStatus('Erste Mannschaftsdaten in der Cloud angelegt');}
-   if(window.__rsvPoll)clearInterval(window.__rsvPoll);
-   window.__rsvPoll=setInterval(async()=>{if(!ready||document.hidden||cloudRole!=='trainer')return;try{const latest=await readState();if(latest&&latest.updated_at&&(!lastUpdated||Date.parse(latest.updated_at)>Date.parse(lastUpdated))){lastUpdated=latest.updated_at;mergeRemote(latest.state);await publishParentState();setStatus('Neue Änderungen synchronisiert');}}catch(e){console.warn('Cloud-Abgleich:',e.message)}},20000);
- }
- window.cloudSignOut=async function(){ready=false;activeUser=null;cloudRole=null;document.body.classList.remove('parent-portal-only');document.getElementById('parentPortal').style.display='none';if(window.__rsvPoll)clearInterval(window.__rsvPoll);if(supa)await supa.auth.signOut();showLogin();note('Du wurdest abgemeldet.',true);setStatus('Nicht angemeldet');};
- window.syncPush=()=>uploadState(false);
- window.syncPull=(manual)=>downloadState(!!manual);
- window.syncCfgOK=()=>ready;
- window.syncCfgChange=()=>{};
- window.markDirty=function(){if(!ready||remoteWrite)return;S.sync.dirty=true;saveS();clearTimeout(saveTimer);saveTimer=setTimeout(()=>uploadState(true),1100);};
- // The old setup wizard is intentionally retired; this app uses the already-connected team project.
- window.sqlDlg=function(){openDlg('Team-Cloud',`<p>Die Team-Cloud ist bereits mit dem bestehenden Supabase-Projekt verbunden. Eine zusätzliche SQL-Einrichtung oder ein Team-Code ist nicht erforderlich.</p>`,[{label:'Schließen',alt:true,fn:closeDlg}]);};
- document.getElementById('showParentSignup').addEventListener('click',()=>{document.getElementById('parentSignup').hidden=false;document.getElementById('showParentSignup').hidden=true;document.getElementById('cloudLoginForm').hidden=true;note('Registriere dein Elternkonto mit dem persönlichen Einladungscode.',true);});
- document.getElementById('backToLogin').addEventListener('click',()=>{document.getElementById('parentSignup').hidden=true;document.getElementById('showParentSignup').hidden=false;document.getElementById('cloudLoginForm').hidden=false;note('Bitte mit deiner E-Mail-Adresse und deinem Passwort anmelden.',true);});
- document.getElementById('cloudLoginForm').addEventListener('submit',async e=>{e.preventDefault();if(!supa)return note('Supabase konnte nicht geladen werden. Internetverbindung prüfen.');const email=document.getElementById('cloudEmail').value.trim(),password=document.getElementById('cloudPassword').value,button=e.currentTarget.querySelector('button');button.disabled=true;button.textContent='Anmeldung läuft …';note('Anmeldung wird geprüft.',true);try{const {data,error}=await supa.auth.signInWithPassword({email,password});if(error)throw error;const pending=localStorage.getItem('rsv_pending_parent_code');if(pending){await claimInvite(pending);}await activate(data.user);note('Erfolgreich angemeldet.',true);}catch(err){ready=false;showLogin();note(err.message||'Anmeldung fehlgeschlagen.');}finally{button.disabled=false;button.textContent='Anmelden';}});
- document.getElementById('parentSignup').addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('parentEmail').value.trim().toLowerCase(),password=document.getElementById('parentPassword').value,code=document.getElementById('parentInviteCode').value.trim(),button=e.currentTarget.querySelector('button');button.disabled=true;try{localStorage.setItem('rsv_pending_parent_code',code);const {data,error}=await supa.auth.signUp({email,password,options:{emailRedirectTo:location.href}});if(error)throw error;if(data.session){await claimInvite(code);await parentActivate(data.user);note('Elternkonto erfolgreich erstellt.',true);}else{note('Fast geschafft: Bitte bestätige zuerst die E-Mail in deinem Postfach. Danach hier mit derselben E-Mail und deinem Passwort anmelden. Dein Einladungscode wird dann automatisch zugeordnet.',true);document.getElementById('parentSignup').hidden=true;document.getElementById('showParentSignup').hidden=false;document.getElementById('cloudLoginForm').hidden=false;document.getElementById('cloudEmail').value=email;document.getElementById('cloudPassword').value=password;}}catch(err){localStorage.removeItem('rsv_pending_parent_code');note(err.message||'Registrierung fehlgeschlagen.');}finally{button.disabled=false;}});
- async function boot(){if(!window.supabase||!window.supabase.createClient){note('Supabase-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen.');setStatus('Cloud-Bibliothek nicht geladen');return;}supa=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});note('Bereit. Bitte mit deinem Trainerkonto anmelden.',true);setStatus('Warte auf Anmeldung');const {data,error}=await supa.auth.getSession();if(error){note(error.message);return;}if(data.session){try{await activate(data.session.user);}catch(e){ready=false;await supa.auth.signOut();showLogin();note(e.message||'Zugriff nicht möglich.');}}}
- boot();
-})();
-</script>
-</body></html>
+</script></body></html>
