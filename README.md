@@ -25,7 +25,7 @@ Diese Version basiert auf der vom Nutzer bereitgestellten App. Navigation, Gesta
 - Team: `Rotenburger SV II 2017`
 - Trainerkonto ist dem Team bereits als `trainer` zugeordnet.
 - Trainer melden sich mit ihrem Supabase-Auth-Konto an.
-- Eltern registrieren sich mit E-Mail, Passwort und einem persönlichen Einladungscode, den der Trainer im Adminbereich für ein Kind und eine E-Mail-Adresse erstellt. Der Code ist einmalig und 14 Tage gültig.
+- Eltern sehen auf der Anmeldeseite die Schaltfläche „Als Elternteil registrieren“. Sie registrieren sich dort selbst mit E-Mail, Passwort und einem persönlichen Einladungscode. Den Code erstellt der Trainer im Adminbereich für ein bestimmtes Kind und eine E-Mail-Adresse. Die normale Anmeldung verwendet für Trainer und Eltern dieselbe allgemeine Beschriftung „E-Mail-Adresse“ und „Passwort“. Der Code ist einmalig und 14 Tage gültig.
 - Ein Elternkonto kann mehrere Kinder verknüpfen, indem weitere Einladungscodes eingelöst werden.
 - Gemeinsame vollständige Mannschaftsdaten werden in `public.team_app_state` gespeichert. Der Datensatz ist per Row Level Security nur für Trainerkonten lesbar und schreibbar.
 - Für Eltern wird daraus ein eigener, ausdrücklich begrenzter Snapshot in `public.team_parent_state` veröffentlicht: Kader-Grunddaten, Termine, Nachrichten, Ergebnisse und Tabelle. Finanzen, interne Organisation und Entwicklungsnotizen werden nicht veröffentlicht.
@@ -47,7 +47,7 @@ Das Passwort wird nicht in die App-Datei geschrieben oder hier abgefragt. Falls 
 1. Trainer öffnet **Trainerbereich → Elternzugänge verwalten**.
 2. Kind auswählen und die E-Mail-Adresse eines Elternteils eintragen.
 3. Einladungscode erstellen und ausschließlich an diese E-Mail-Adresse weitergeben.
-4. Eltern wählen am Login „Elternkonto mit Einladungscode erstellen“, registrieren sich und bestätigen ggf. die E-Mail-Adresse.
+4. Eltern wählen am Login „Als Elternteil registrieren“, füllen das Formular aus und bestätigen ggf. die E-Mail-Adresse. Danach melden sie sich mit denselben Zugangsdaten über die allgemeine Anmeldemaske an.
 5. Für weitere Kinder kann ein Elternteil nach dem Login zusätzliche Einladungscodes einlösen.
 
 ## Grenzen / wichtige Hinweise
