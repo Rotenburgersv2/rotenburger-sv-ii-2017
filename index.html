@@ -396,7 +396,17 @@ function seed0(){return{
  results:[{id:1,date:plus(-7),home:"Unsere Mannschaft",away:"FC Nord",hg:3,ag:1},{id:2,date:plus(-14),home:"SV Süd",away:"Unsere Mannschaft",hg:0,ag:2},{id:3,date:plus(-21),home:"Unsere Mannschaft",away:"TSV West",hg:1,ag:1},{id:4,date:plus(-28),home:"FC Mitte",away:"Unsere Mannschaft",hg:1,ag:4}],
  tasks:TASKS.map((t,i)=>({id:i+1,text:t,done:false})),noms:[],rides:[{id:1,eventId:1,driver:"Familie Weber",seats:4,from:"Rotenburg Marktplatz",time:"09:50",note:"",pax:["Noah"]}],helpers:[{id:1,eventId:3,task:"Kuchenverkauf",need:3,names:["Familie Meyer"]},{id:2,eventId:3,task:"Aufbau Halle",need:2,names:[]}]}}
 let db;
-function load(){try{db=JSON.parse(localStorage.getItem("fairplay_db"))}catch(e){db=null}if(!db||typeof db!=="object")db=seed();migrate()}
+function load(){try{db=JSON.parse(localStorage.getItem("fairplay_db"))}catch(e){db=null}if(!db||typeof db!=="object")db=seed();migrate();importRealRosterOnce()}
+function importRealRosterOnce(){
+ const flag="rsv_roster_from_screenshots_v1";
+ try{if(localStorage.getItem(flag)==="done")return}catch(e){}
+ const names=["Alexander Wagner","Imad Atris","Joris Brüns","Mats Stüring","Fritz Schröder","Jari Lange","Joshua Fronzek","Karim Atriss","Miran Demir","Mohamed Haio","Rex Anaël Rutamba"];
+ const demo=new Set(["Luca Meyer","Ben Fischer","Jonas Weber","Noah Schmidt","Finn Wagner","Leon Becker","Paul Hoffmann","Elias Schulz","Mats Koch","Theo Richter","Emil Wolf","Oskar Neumann"]);
+ db.players=db.players.filter(p=>!demo.has(String(p.name||"")));
+ const existing=new Set(db.players.map(p=>String(p.name||"").trim().toLocaleLowerCase("de-DE")));
+ for(const name of names){if(!existing.has(name.toLocaleLowerCase("de-DE"))){db.players.push({id:nid(),name,no:"–",pos:"Feldspieler",played:0,avail:0,goals:0,assists:0,dev:[]});existing.add(name.toLocaleLowerCase("de-DE"));}}
+ try{localStorage.setItem(flag,"done");localStorage.setItem("fairplay_db",JSON.stringify(db))}catch(e){}
+}
 function migrate(){const s=seed();
  for(const k of ["players","events","tours","ideas","news","money","results","tasks","noms","rides","helpers"])if(!Array.isArray(db[k]))db[k]=s[k];
  if(!Array.isArray(db.league)){const t=db.table||s.league[1];db.league=s.league.map(r=>r.ours?{id:2,name:t.name,p:+t.p,pts:+t.pts,gf:+t.gf,ga:+t.ga,ours:true}:r);delete db.table}
