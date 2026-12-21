@@ -5,16 +5,16 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b3a1e",
-  "theme_color": "#0b3a1e",
+  "background_color": "#062d1b",
+  "theme_color": "#062d1b",
   "icons": [
     {
-      "src": "/rotenburger-sv-ii-2017/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/rotenburger-sv-ii-2017/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

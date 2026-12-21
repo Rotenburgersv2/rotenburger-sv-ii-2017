@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3a1e"><meta name="color-scheme" content="light dark"><meta name="description" content="Mannschafts-App des Rotenburger SV II 2017"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="/rotenburger-sv-ii-2017/icon-192.png"><link rel="apple-touch-icon" href="/rotenburger-sv-ii-2017/icon-192.png"><title>Rotenburger SV II 2017 – Mannschafts-App</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3a1e"><meta name="color-scheme" content="light dark"><meta name="description" content="Mannschafts-App des Rotenburger SV II 2017"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><title>Rotenburger SV II 2017 – Mannschafts-App</title>
 <style>
 /* Design: Rasen, Kreide und Vereinsrot. Anzeigetafel-Zahlen in Schmalschrift, ruhige helle Karten. */
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
@@ -192,7 +192,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(28,111,62,.075),transpare
 /* Die Navigation läuft ausschließlich über das Seitenmenü. */
 #nav,.nav{display:none!important}
 .hero{border-radius:24px;padding:clamp(22px,4vw,36px);margin-bottom:20px;min-height:220px;box-shadow:0 16px 34px rgba(8,47,27,.16);background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.15),transparent 30%),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 60px,transparent 60px 120px),linear-gradient(135deg,#1d7845 0%,#0d482b 52%,#062c19 100%)}
-.pitch{opacity:.22}.hero::after{content:"";position:absolute;z-index:1;right:3%;top:50%;width:clamp(150px,27%,250px);aspect-ratio:1;transform:translateY(-50%);background:url("/rotenburger-sv-ii-2017/icon-512.png") center/contain no-repeat;opacity:.16;filter:grayscale(1) brightness(0) invert(1);pointer-events:none}.hero-in{position:relative;z-index:2;gap:20px}.eyebrow{font-size:11px;letter-spacing:.18em;color:#c5f2d2}.hero h2{font-family:var(--font-b);font-size:clamp(32px,7vw,48px);font-weight:800;letter-spacing:-.055em;line-height:1.02;text-transform:none;margin:8px 0}.hero p{font-size:14px;color:#d9eee0;max-width:52ch}
+.pitch{opacity:.22}.hero::after{content:"";position:absolute;z-index:1;right:3%;top:50%;width:clamp(150px,27%,250px);aspect-ratio:1;transform:translateY(-50%);background:url("./icon-512.png") center/contain no-repeat;opacity:.16;filter:grayscale(1) brightness(0) invert(1);pointer-events:none}.hero-in{position:relative;z-index:2;gap:20px}.eyebrow{font-size:11px;letter-spacing:.18em;color:#c5f2d2}.hero h2{font-family:var(--font-b);font-size:clamp(32px,7vw,48px);font-weight:800;letter-spacing:-.055em;line-height:1.02;text-transform:none;margin:8px 0}.hero p{font-size:14px;color:#d9eee0;max-width:52ch}
 .stats{gap:9px}.stat{min-width:105px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 14px;backdrop-filter:blur(8px)}.stat b{font-family:var(--font-b);font-size:27px;font-weight:750}.stat small{font-size:10px;letter-spacing:.12em;color:#d1ead9}
 .grid{gap:16px}.card{border:1px solid var(--line);border-radius:18px;padding:19px;background:var(--p);box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s,transform .2s}.card:hover{border-color:color-mix(in srgb,var(--pitch) 24%,var(--line));box-shadow:0 12px 30px rgba(20,50,32,.09)}
 .head{margin-bottom:15px}.head h3,.card>h3{font-family:var(--font-b);font-size:16px;letter-spacing:-.025em;text-transform:none;font-weight:750;line-height:1.25}.card h4, h4{font-family:var(--font-b);font-size:14px;letter-spacing:-.01em;text-transform:none;font-weight:700}
@@ -211,15 +211,37 @@ dialog{border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0
 @media(min-width:701px){.hero-in{grid-template-columns:minmax(0,1fr) auto;align-items:end}.hero-in>div:first-child{grid-column:1}.hero-in>#heroNext{grid-column:2;grid-row:1 / span 2;align-self:end}.hero-in>.stats{grid-column:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* RSV II 2017 — Matchday visual system */
+:root{--bg:#f4f5f4;--p:#fff;--p2:#f1f2f2;--line:#e1e4e3;--t:#101713;--m:#69736d;--g:#c8102e;--on-g:#fff;--red:#a90d27;--ok:#125c35;--pitch:#125c35;--pitch-deep:#062d1b;--nav-on:#c8102e;--shadow:0 5px 16px rgba(8,28,17,.08);color-scheme:light}
+body{background:linear-gradient(180deg,#edf2ee 0,#f6f7f6 380px);color:var(--t);font-family:var(--font-b)}
+.app{max-width:1180px;padding-top:0;padding-bottom:110px}
+.top{margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 16px;padding:12px max(16px,env(safe-area-inset-left,0px));background:#062d1b;color:white;border:0;box-shadow:0 5px 20px #061d1230}
+.brand h1{font-family:var(--font-b);font-size:19px;letter-spacing:-.03em;text-transform:none;color:#fff}.brand small{color:#c7d9ce}.logo{width:52px;height:52px;flex-basis:52px;border:2px solid #fff;box-shadow:0 0 0 2px #c8102e}
+.menu-trigger{background:#12452d;color:#fff;border:1px solid #39634c;border-radius:12px;box-shadow:none}.menu-trigger:hover{background:#1b5b3b}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;min-height:265px;padding:24px 22px;margin-bottom:15px;color:#fff;background:radial-gradient(ellipse at 82% 18%,#ffffff18,transparent 28%),linear-gradient(115deg,#700817 0%,#a20d24 44%,#082d1c 100%);box-shadow:0 12px 30px #071d1230}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:linear-gradient(155deg,transparent 0 43%,#050e09 44% 48%,transparent 49%),repeating-linear-gradient(165deg,transparent 0 34px,#ffffff14 35px 37px,transparent 38px 72px)}
+.hero:after{content:"";position:absolute;z-index:0;right:2%;bottom:-17%;width:min(48%,280px);aspect-ratio:1;background:url("./icon-512.png") center/contain no-repeat;opacity:.23;filter:drop-shadow(0 5px 12px #0008);pointer-events:none}
+.pitch{position:absolute;right:0;bottom:0;width:58%;height:100%;opacity:.11;z-index:0}.hero-in{position:relative;z-index:1;gap:14px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:#ffdce1}.hero h2{font-family:var(--font-b);font-size:clamp(34px,7vw,48px);font-weight:850;letter-spacing:-.055em;line-height:1;margin:13px 0 8px;text-transform:none}.hero p{font-size:14px;color:#f5e8eb;max-width:42ch}.next-btn{display:grid;gap:5px;text-align:left;width:min(100%,290px);padding:14px 16px;border:1px solid #ffffff3b;border-radius:16px;background:#062d1be8;color:white;box-shadow:0 8px 20px #0003}.next-btn .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b8e4c9}.next-btn b{font-size:16px}.next-btn span:last-child{font-size:12px;color:#d4e5da}
+.stats{gap:8px}.stat{background:#ffffffed;color:#102017;border:1px solid #ffffff;border-radius:14px;padding:11px 12px;box-shadow:0 5px 15px #0002;backdrop-filter:none}.stat b{font-family:var(--font-b);font-size:27px;color:#092e1b}.stat small{color:#64736a;font-weight:700;font-size:9px;letter-spacing:.08em}
+.grid{gap:13px}.card{background:#fff;border:1px solid #e3e7e4;border-radius:17px;padding:16px;box-shadow:var(--shadow)}.head{margin-bottom:12px}.head h3,.card>h3{font-family:var(--font-b);font-size:16px;font-weight:800;text-transform:none;letter-spacing:-.025em}.btn{background:#c8102e;border-radius:11px;font-weight:750}.btn.alt{background:#fff;color:#183b28;border-color:#dce4de}.pill{background:#edf2ee;color:#526257}.avatar{background:#c8102e;color:#fff;border-radius:10px}.date{background:#0b3b24}.score{background:#0d4328;color:#fff}.row,.event{border-color:#edf0ee}.row:hover,.event:hover{background:#f7faf8}.tools input,.tools select{background:#f7f8f7}
+.welcome-strip{display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;background:linear-gradient(110deg,#fff 0%,#f7faf7 70%,#e8f1eb 100%)}.welcome-copy{position:relative;z-index:1}.eyebrow-dark{font-size:10px;font-weight:800;letter-spacing:.14em;color:#b20f29}.welcome-strip h3{margin:5px 0;font-size:20px}.welcome-strip p{margin:0;color:#6b786f;font-size:13px}.welcome-ball{font-size:62px;opacity:.9;transform:rotate(-18deg);padding-right:12px}
+.quick-card{padding-bottom:14px}.home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.home-shortcuts button{display:grid;justify-items:center;gap:7px;min-width:0;padding:13px 4px;border:1px solid #e5eae6;border-radius:14px;background:#fff;color:#13271b;box-shadow:0 3px 9px #102f1a0b}.home-shortcuts button span{font-size:24px;color:#0c492b}.home-shortcuts button b{font-size:11px}
+.bottom-nav{position:fixed;z-index:80;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#062d1b;color:#fff;border-top:1px solid #ffffff20;box-shadow:0 -6px 24px #071b1230}.bottom-nav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:48px;border:0;border-radius:12px;background:transparent;color:#d9e7de}.bottom-nav button span{font-size:21px;line-height:1}.bottom-nav button small{font-size:10px;color:inherit;font-weight:650}.bottom-nav button.active{background:#c8102e;color:#fff}.bottom-nav button.active small{color:#fff}
+.menu-drawer{background:#fff;color:#102017}.menu-head b{color:#0a3b23}.menu-link{color:#15271c}.menu-link.active{background:#fcecef;color:#a50c25;border-color:#f4cbd2}.menu-trigger:active,.btn:active,.bottom-nav button:active{transform:scale(.97)}
+#league table tr.ours td{background:#fbe9ec;color:#921024}#league table tr.ours td:first-child{border-radius:8px 0 0 8px}#league table tr.ours td:last-child{border-radius:0 8px 8px 0}
+@media(max-width:700px){.app{padding:0 12px 110px}.top{margin:0 -12px 12px;padding:10px 12px}.brand{gap:9px}.logo{width:43px;height:43px;flex-basis:43px}.brand h1{font-size:14px}.brand small{font-size:9px}.menu-trigger{padding:9px 10px;font-size:11px}.hero{min-height:0;padding:20px 17px 17px;border-radius:18px;margin-bottom:12px}.hero h2{font-size:36px;margin-top:12px}.hero p{font-size:12px;max-width:28ch}.hero:after{width:155px;right:-5%;bottom:-24%;opacity:.2}.hero-in{gap:12px}.next-btn{width:min(100%,245px);padding:11px 13px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{padding:8px 7px;min-width:0}.stat b{font-size:23px}.stat small{font-size:8px}.grid{gap:10px}.card{padding:14px;border-radius:15px}.home-shortcuts{gap:6px}.home-shortcuts button{padding:11px 2px}.home-shortcuts button span{font-size:21px}.home-shortcuts button b{font-size:10px}.welcome-strip h3{font-size:17px}.welcome-ball{font-size:48px;padding-right:2px}.bottom-nav{padding-left:6px;padding-right:6px}.bottom-nav button{min-height:45px}.bottom-nav button span{font-size:20px}.bottom-nav button small{font-size:9px}.tools input,.tools select{width:100%;flex-basis:100%}}
+@media(min-width:701px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(680px,90vw);border-radius:18px 18px 0 0}.hero-in{grid-template-columns:minmax(0,1fr) auto;align-items:end}.hero-in>div:first-child{grid-column:1}.hero-in>#heroNext{grid-column:2;grid-row:1 / span 2}.hero-in>.stats{grid-column:1}}
+
 </style></head><body>
 <div class="app">
 <header class="top">
- <a class="brand" href="#home" onclick="tab('home');return false"><img class="logo" src="/rotenburger-sv-ii-2017/icon-192.png" alt="Rotenburger SV Vereinslogo"><div><h1>Rotenburger SV II 2017</h1><small>Unsere Mannschafts-App · Saison 2026/2027</small></div></a>
+ <a class="brand" href="#home" onclick="tab('home');return false"><img class="logo" src="./icon-192.png" alt="Rotenburger SV Vereinslogo"><div><h1>Rotenburger SV II 2017</h1><small>Unsere Mannschafts-App · Saison 2026/2027</small></div></a>
  <div class="role-wrap"><button class="menu-trigger" id="roleBtn" onclick="roleDlg()" aria-label="Ansicht wechseln"><span id="roleLbl">Trainer</span> <span aria-hidden="true">▾</span></button><button class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="appMenu" onclick="toggleMenu()"><span aria-hidden="true">☰</span> Menü</button></div>
 </header>
 
 <section class="hero"><svg class="pitch" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="14" y="14" width="572" height="192" rx="4"/><line x1="300" y1="14" x2="300" y2="206"/><circle cx="300" cy="110" r="34"/><circle cx="300" cy="110" r="2.5" fill="#fff"/><rect x="14" y="62" width="64" height="96"/><rect x="14" y="86" width="26" height="48"/><rect x="522" y="62" width="64" height="96"/><rect x="560" y="86" width="26" height="48"/></svg>
- <div class="hero-in"><div><div class="eyebrow">Saison 2026 / 2027</div><h2>Gemeinsam besser.</h2><p>Rotenburger SV II 2017. Euer digitaler Mittelpunkt für Spiele, Turniere und Elternkommunikation.</p></div>
+ <div class="hero-in"><div><div class="eyebrow">ROTENBURGER SV · SAISON 2026 / 2027</div><h2>Hallo, Team!</h2><p>Schön, dass ihr da seid. Gemeinsam als Team. Auf und neben dem Platz.</p></div>
  <div id="heroNext"></div>
  <div class="stats">
   <button class="stat" onclick="tab('team')"><b id="nPlayers">0</b><small>Spieler</small></button>
@@ -232,6 +254,10 @@ dialog{border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0
 <main>
 <!-- ÜBERSICHT -->
 <section id="home" class="tab"><div class="grid">
+ <div class="card s12 welcome-strip"><div class="welcome-copy"><span class="eyebrow-dark">ROTENBURGER SV II 2017</span><h3>Schön, dass ihr da seid! 👋</h3><p>Alles rund um unsere Mannschaft auf einen Blick.</p></div><div class="welcome-ball" aria-hidden="true">⚽</div></div>
+ <div class="card s12 quick-card"><div class="head"><h3>Schnellzugriffe</h3></div><div class="home-shortcuts">
+ <button onclick="tab('team')"><span>👥</span><b>Kader</b></button><button onclick="tab('calendar')"><span>🗓️</span><b>Termine</b></button><button onclick="tab('fair')"><span>🤝</span><b>FairPlay</b></button><button onclick="tab('news')"><span>💬</span><b>Nachrichten</b></button>
+ </div></div>
  <div class="card s12" id="homeStart" hidden><div id="homeStartBody"></div></div>
  <div class="card s12" id="homeAlertCard" hidden><div id="homeAlert"></div></div>
  <div class="card s7"><div class="head"><h3>Das steht an</h3><button class="btn alt sm" onclick="tab('calendar')">Alle Termine</button></div><div id="homeEvents"></div></div>
@@ -340,6 +366,13 @@ dialog{border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0
  <div class="card s12"><h3>Datensicherung</h3><p class="muted" style="margin-top:0">Alle Daten als JSON sichern oder eine Sicherung wiederherstellen.</p><div class="dlg-actions" style="margin-top:0"><button class="btn" onclick="exportDB()">Sicherung exportieren</button><label class="btn alt" for="importDB" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">Sicherung importieren</label><input id="importDB" type="file" accept=".json,application/json" style="display:none" onchange="importDB(event)"><button class="btn alt" onclick="startEmpty()">Neue Mannschaft starten (leer)</button><button class="btn alt" onclick="resetDB()">Demo-Daten laden</button></div><p class="muted">Alle Daten liegen lokal in diesem Browser. Noch keine Cloud-Synchronisierung. Regelmäßig sichern!</p></div>
  </div></section>
 </main>
+<div class="bottom-nav" role="navigation" aria-label="Hauptnavigation">
+ <button class="active" data-bottom="home" onclick="tab('home')"><span>⌂</span><small>Start</small></button>
+ <button data-bottom="team" onclick="tab('team')"><span>♟</span><small>Kader</small></button>
+ <button data-bottom="league" onclick="tab('league')"><span>⚽</span><small>Spiele</small></button>
+ <button data-bottom="news" onclick="tab('news')"><span>▤</span><small>News</small></button>
+ <button onclick="toggleMenu(true)"><span>•••</span><small>Mehr</small></button>
+</div>
 </div>
 
 <!-- Menü -->
@@ -430,9 +463,10 @@ function tab(id,noscroll){
  closeMenu();closeQuickAdd();
  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
  document.querySelectorAll("[data-sec]").forEach(b=>{const on=b.dataset.sec===id;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ document.querySelectorAll("[data-bottom]").forEach(b=>b.classList.toggle("active",b.dataset.bottom===id));
  if(location.hash!=="#"+id){try{history.pushState(null,"","#"+id)}catch(e){}}
  const nb=document.querySelector('#nav [data-sec="'+id+'"]');if(nb)nb.scrollIntoView({inline:"center",block:"nearest"});
- if(!noscroll)window.scrollTo({top:Math.max(0,$("nav").offsetTop-6),behavior:"smooth"});
+ if(!noscroll)window.scrollTo({top:0,behavior:"smooth"});
  document.title=(SECTIONS.find(s=>s[0]===id)||[0,0,"App"])[2]+" – Rotenburger SV II 2017";
 }
 window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if($(id)&&$(id).classList.contains("tab"))tab(id,true)});
@@ -845,7 +879,7 @@ function renderAlerts(){const now=Date.now(),l=db.events.filter(e=>evTime(e)>now
 async function toggleRemind(on){
  if(on){if(!("Notification" in window)){say("Dieser Browser unterstützt keine Mitteilungen");S.remind=false}else{let p=Notification.permission;if(p!=="granted")p=await Notification.requestPermission();S.remind=p==="granted";if(!S.remind)say("Mitteilungen wurden nicht erlaubt")}}else S.remind=false;
  saveS();renderAdminExtra();if(S.remind)remindCheck()}
-function showNote(title,body,tag){const opt={body,tag,icon:"/rotenburger-sv-ii-2017/icon-192.png",badge:"/rotenburger-sv-ii-2017/icon-192.png"};try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,opt)).catch(()=>new Notification(title,opt));else new Notification(title,opt)}catch(e){say("Mitteilung nicht möglich")}}
+function showNote(title,body,tag){const opt={body,tag,icon:"./icon-192.png",badge:"./icon-192.png"};try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,opt)).catch(()=>new Notification(title,opt));else new Notification(title,opt)}catch(e){say("Mitteilung nicht möglich")}}
 function testNote(){if(!("Notification" in window)||Notification.permission!=="granted")return say("Erst Erinnerungen aktivieren");showNote("Rotenburger SV II 2017","Test: Erinnerungen funktionieren.","test")}
 function remindCheck(){if(!S.remind||!("Notification" in window)||Notification.permission!=="granted")return;const done=LS("rsv_notified",{}),now=Date.now();let ch=false;
  db.events.forEach(e=>{const dt=evTime(e)-now;if(dt<=0)return;
