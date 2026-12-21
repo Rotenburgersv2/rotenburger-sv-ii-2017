@@ -244,7 +244,7 @@ dialog{border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0
 <!-- MANNSCHAFT -->
 <section id="team" class="tab"><div class="grid">
  <div class="card s8"><div class="head"><h3>Mannschaftskader</h3><span class="pill" id="teamCount"></span></div>
-  <div class="tools"><input id="pSearch" type="search" placeholder="Spieler suchen…" oninput="render()" aria-label="Spieler suchen"><select id="pFilter" onchange="render()" aria-label="Position filtern"><option value="">Alle Positionen</option><option>Feldspieler</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select><button class="btn alt sm" onclick="exportCSV('kader',playersRows())">⬇ CSV</button></div>
+  <div class="tools"><input id="pSearch" type="search" placeholder="Spieler suchen…" oninput="render()" aria-label="Spieler suchen"><select id="pFilter" onchange="render()" aria-label="Position filtern"><option value="">Alle Positionen</option><option>Feldspieler</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select><button class="btn alt sm" onclick="exportCSV('kader',playersRows())">⬇ CSV</button><button class="btn sm" onclick="document.getElementById('rosterCsvFile').click()">⬆ Kader-CSV importieren</button><input id="rosterCsvFile" type="file" accept=".csv,text/csv" style="display:none" onchange="importRosterFile(event)"></div><p class="muted" style="margin:0 0 10px;font-size:12px">CSV hochladen: Name; Nummer; Position. Der Import ersetzt den bisherigen Kader.</p>
   <div id="players"></div></div>
  <div class="card trainer-only s4"><h3>Spieler hinzufügen</h3><div class="field"><label for="pName">Name</label><input id="pName" placeholder="Vor- und Nachname"></div><div class="field"><label for="pNo">Nummer</label><input id="pNo" type="number" placeholder="10"></div><div class="field"><label for="pPos">Position</label><select id="pPos"><option>Feldspieler</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select></div><button class="btn" onclick="addPlayer()">Hinzufügen</button></div>
 </div></section>
@@ -852,6 +852,35 @@ function remindCheck(){if(!S.remind||!("Notification" in window)||Notification.p
   if(dt<=2*3600000&&!done[e.id+"b"]){showNote("In Kürze: "+e.title,whenTxt(e)+" · "+e.place,"e"+e.id+"b");done[e.id+"a"]=done[e.id+"b"]=1;ch=true}
   else if(dt<=24*3600000&&!done[e.id+"a"]){showNote((e.date===plus(0)?"Heute: ":"Morgen: ")+e.title,whenTxt(e)+" · "+e.place+" – bitte Zu-/Absage prüfen","e"+e.id+"a");done[e.id+"a"]=1;ch=true}});
  if(ch)LSset("rsv_notified",done)}
+
+/* ---------- Import: Kader (CSV) ---------- */
+function importRosterText(text){
+ const rows=parseCSV(text);if(!rows.length)return say("CSV-Datei ist leer");
+ const header=rows[0].map(x=>String(x||"").trim().toLowerCase());
+ const hasHeader=header.some(x=>/^(name|spieler|vorname|nummer|rückennummer|position)$/.test(x));
+ const data=hasHeader?rows.slice(1):rows;
+ const ix=(re)=>header.findIndex(x=>re.test(x));
+ let iName=hasHeader?ix(/^(name|spieler)$/):-1;
+ const iFirst=hasHeader?ix(/^vorname$/):-1, iLast=hasHeader?ix(/^nachname$/):-1;
+ let iNo=hasHeader?ix(/nummer|rückennummer|trikotnummer/):-1;
+ let iPos=hasHeader?ix(/position/):-1;
+ if(!hasHeader){iName=0;iNo=1;iPos=2}
+ if(iName<0&&!(iFirst>=0&&iLast>=0))iName=0;
+ const imported=[];const seen=new Set();
+ data.forEach(r=>{
+  let name=(iFirst>=0&&iLast>=0?String(r[iFirst]||"")+" "+String(r[iLast]||""):String(r[iName]||"")).trim();
+  if(!name||/^name$|^spieler$/i.test(name))return;
+  const key=name.toLocaleLowerCase("de");if(seen.has(key))return;seen.add(key);
+  const old=db.players.find(p=>String(p.name).toLocaleLowerCase("de")===key);
+  const no=iNo>=0?String(r[iNo]||"").trim():"";
+  const pos=iPos>=0?String(r[iPos]||"").trim():"";
+  imported.push({...old,id:old?old.id:nid(),name,no:no||old?.no||"–",pos:pos||old?.pos||"Feldspieler",played:old?.played||0,avail:old?.avail||0,goals:old?.goals||0,assists:old?.assists||0,dev:old?.dev||[]});
+ });
+ if(!imported.length)return say("Keine Spielernamen in der CSV gefunden");
+ if(!confirm(`${imported.length} Spieler aus der CSV übernehmen und den bisherigen Kader ersetzen?`))return;
+ db.players=imported;save();say(`${imported.length} Spieler importiert`);
+}
+function importRosterFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{importRosterText(String(r.result||""))}catch(err){say("CSV konnte nicht gelesen werden")};e.target.value=""};r.onerror=()=>{say("Datei konnte nicht geöffnet werden");e.target.value=""};r.readAsText(f,"UTF-8")}
 
 /* ---------- Import: SpielerPlus (CSV) ---------- */
 function parseCSV(t){t=t.replace(/^﻿/,"");const first=t.split(/\r?\n/)[0]||"",del=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?";":",",rows=[];let row=[],cur="",q=false;
