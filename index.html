@@ -164,6 +164,53 @@ dialog h3{margin:0 0 6px;font-size:26px;text-transform:uppercase;letter-spacing:
 @media(max-width:700px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.formgrid{grid-template-columns:1fr}.formgrid.keep2{grid-template-columns:1fr 1fr}.hero{padding:18px 16px 16px}.brand h1{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.nav,.quick-add-wrap,.menu-trigger,.btn,.top,.hero,.category-shortcuts{display:none!important}.tab{display:block!important}body{background:#fff;color:#000}.card{border-color:#999;background:#fff;color:#000;box-shadow:none}.muted,small{color:#333}}
+
+/* PREMIUM-REDESIGN: moderne Vereins-App, klare Hierarchie und mobile Bedienung */
+:root{
+ --bg:#f3f6f4;--p:#ffffff;--p2:#edf4ef;--line:#e0e9e3;--t:#14251b;--m:#68786e;
+ --g:#c82032;--on-g:#fff;--red:#a91527;--ok:#16713b;
+ --pitch:#17683b;--pitch-deep:#082f1b;--focus:#2a9b5b;
+ --okbg:#e3f4e9;--oktxt:#145d31;--badbg:#fff0f1;--badtxt:#9f1d2b;
+ --warnbg:#fff7e5;--warnline:#f0d99c;--warntxt:#72530c;--nav-on:#0c4428;
+ --shadow:0 8px 26px rgba(20,50,32,.065);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0b1510;--p:#14221a;--p2:#1b3023;--line:#2a4032;--t:#f0f6f1;--m:#a7b8ac;
+ --g:#ed4655;--on-g:#fff;--red:#ff9aa3;--ok:#7bd697;--pitch:#25824b;--pitch-deep:#071f12;
+ --focus:#8be3a7;--okbg:#1b3d28;--oktxt:#b9efc8;--badbg:#48232a;--badtxt:#ffc5cb;
+ --warnbg:#3d3218;--warnline:#69572b;--warntxt:#f6dfa0;--nav-on:#237a43;--shadow:0 8px 28px rgba(0,0,0,.2)
+}}
+:root[data-theme="dark"]{--bg:#0b1510;--p:#14221a;--p2:#1b3023;--line:#2a4032;--t:#f0f6f1;--m:#a7b8ac;--g:#ed4655;--on-g:#fff;--red:#ff9aa3;--ok:#7bd697;--pitch:#25824b;--pitch-deep:#071f12;--focus:#8be3a7;--okbg:#1b3d28;--oktxt:#b9efc8;--badbg:#48232a;--badtxt:#ffc5cb;--warnbg:#3d3218;--warnline:#69572b;--warntxt:#f6dfa0;--nav-on:#237a43;--shadow:0 8px 28px rgba(0,0,0,.2)}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(28,111,62,.075),transparent 34%),var(--bg);letter-spacing:-.01em}
+.app{max-width:1180px;padding-top:18px;padding-bottom:120px}
+.top{position:sticky;top:0;z-index:60;margin:0 -16px 18px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.brand{gap:13px}.logo{width:50px;height:50px;flex-basis:50px;border:3px solid var(--p);box-shadow:0 0 0 1px var(--line),0 5px 16px rgba(0,0,0,.12)}
+.brand h1{font-family:var(--font-b);font-size:16px;letter-spacing:-.035em;font-weight:700;text-transform:none}.brand small{font-size:11px;letter-spacing:.015em}
+.menu-trigger{background:var(--p);border:1px solid var(--line);border-radius:13px;padding:10px 13px;box-shadow:0 2px 8px rgba(0,0,0,.035);transition:transform .18s,border-color .18s,background .18s}
+.menu-trigger:active,.btn:active,.stat:active{transform:scale(.97)}
+/* Die Navigation läuft ausschließlich über das Seitenmenü. */
+#nav,.nav{display:none!important}
+.hero{border-radius:24px;padding:clamp(22px,4vw,36px);margin-bottom:20px;min-height:220px;box-shadow:0 16px 34px rgba(8,47,27,.16);background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.15),transparent 30%),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 60px,transparent 60px 120px),linear-gradient(135deg,#1d7845 0%,#0d482b 52%,#062c19 100%)}
+.pitch{opacity:.22}.hero-in{gap:20px}.eyebrow{font-size:11px;letter-spacing:.18em;color:#c5f2d2}.hero h2{font-family:var(--font-b);font-size:clamp(32px,7vw,48px);font-weight:800;letter-spacing:-.055em;line-height:1.02;text-transform:none;margin:8px 0}.hero p{font-size:14px;color:#d9eee0;max-width:52ch}
+.stats{gap:9px}.stat{min-width:105px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 14px;backdrop-filter:blur(8px)}.stat b{font-family:var(--font-b);font-size:27px;font-weight:750}.stat small{font-size:10px;letter-spacing:.12em;color:#d1ead9}
+.grid{gap:16px}.card{border:1px solid var(--line);border-radius:18px;padding:19px;background:var(--p);box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s,transform .2s}.card:hover{border-color:color-mix(in srgb,var(--pitch) 24%,var(--line));box-shadow:0 12px 30px rgba(20,50,32,.09)}
+.head{margin-bottom:15px}.head h3,.card>h3{font-family:var(--font-b);font-size:16px;letter-spacing:-.025em;text-transform:none;font-weight:750;line-height:1.25}.card h4, h4{font-family:var(--font-b);font-size:14px;letter-spacing:-.01em;text-transform:none;font-weight:700}
+.big{font-family:var(--font-b);font-size:28px;font-weight:750;letter-spacing:-.04em}
+.pill{padding:5px 10px;border-radius:999px;font-size:11px;letter-spacing:.01em}
+.btn{border-radius:11px;padding:10px 15px;font-size:13px;font-weight:700;box-shadow:0 3px 8px rgba(180,20,40,.12);transition:filter .15s,transform .15s}.btn.alt{box-shadow:none;background:var(--p);border-color:var(--line)}.btn.sm{padding:7px 10px;font-size:12px}
+input,select,textarea{border-radius:11px;border-color:var(--line);padding:11px 12px;transition:border-color .15s,box-shadow .15s;background:var(--p)}input:focus,select:focus,textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 13%,transparent);outline:none}
+.field label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.row,.event{padding:12px 8px;border-color:var(--line)}.row:first-child,.event:first-child{padding-top:4px}.avatar{border-radius:12px;background:var(--okbg)}.date{border-radius:12px;min-width:58px;padding:8px}.score{border-radius:8px;padding:5px 9px}
+table{border-spacing:0;border-collapse:separate}th{padding:11px 8px;background:var(--p2);font-size:10px}th:first-child{border-radius:9px 0 0 9px}th:last-child{border-radius:0 9px 9px 0}td{padding:11px 8px}
+.menu-drawer{width:min(370px,90vw);padding:calc(18px + env(safe-area-inset-top)) 15px calc(28px + env(safe-area-inset-bottom));border-radius:22px 0 0 22px}.menu-head{padding:8px 5px 16px}.menu-head b{font-family:var(--font-b);font-size:16px;letter-spacing:-.02em;text-transform:none}.menu-link{border-radius:13px;padding:13px 14px;font-size:14px;min-height:49px}.menu-link.active{background:var(--okbg);border-color:color-mix(in srgb,var(--ok) 20%,transparent)}
+.quick-add-button{width:58px;height:58px;border-radius:19px;font-size:30px;box-shadow:0 9px 25px rgba(160,20,35,.28)}.quick-add-panel{border-radius:17px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.18)}.quick-add-panel button{border-radius:11px;padding:12px}
+dialog{border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 22px 60px rgba(0,0,0,.22)}dialog h3{font-family:var(--font-b);font-size:21px;text-transform:none;letter-spacing:-.03em;font-weight:800}
+.toast{border-radius:13px;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+@media(max-width:700px){.app{padding-top:8px;padding-left:13px;padding-right:13px}.top{margin:0 -13px 14px;padding:10px 13px;gap:8px}.logo{width:43px;height:43px;flex-basis:43px}.brand{gap:9px}.brand h1{font-size:14px}.brand small{font-size:10px}.role-wrap{gap:6px}.menu-trigger{padding:9px 10px;font-size:12px}.hero{border-radius:19px;min-height:0;padding:22px 18px;margin-bottom:15px}.hero h2{font-size:35px}.hero p{font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{min-width:0;padding:9px 8px;border-radius:12px}.stat b{font-size:25px}.stat small{font-size:9px;letter-spacing:.07em}.grid{gap:12px}.card{padding:16px;border-radius:16px}.head h3,.card>h3{font-size:15px}.tools{gap:7px}.tools input,.tools select{min-width:0;width:100%;flex-basis:100%}.menu-drawer{width:min(360px,92vw)}.quick-add-button{width:54px;height:54px;border-radius:17px}}
+@media(min-width:701px){.hero-in{grid-template-columns:minmax(0,1fr) auto;align-items:end}.hero-in>div:first-child{grid-column:1}.hero-in>#heroNext{grid-column:2;grid-row:1 / span 2;align-self:end}.hero-in>.stats{grid-column:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style></head><body>
 <div class="app">
 <header class="top">
