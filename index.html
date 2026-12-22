@@ -233,6 +233,34 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f6f7f6 380px);color:var(--t);f
 @media(max-width:700px){.app{padding:0 12px 110px}.top{margin:0 -12px 12px;padding:10px 12px}.brand{gap:9px}.logo{width:43px;height:43px;flex-basis:43px}.brand h1{font-size:14px}.brand small{font-size:9px}.menu-trigger{padding:9px 10px;font-size:11px}.hero{min-height:0;padding:20px 17px 17px;border-radius:18px;margin-bottom:12px}.hero h2{font-size:36px;margin-top:12px}.hero p{font-size:12px;max-width:28ch}.hero:after{width:155px;right:-5%;bottom:-24%;opacity:.2}.hero-in{gap:12px}.next-btn{width:min(100%,245px);padding:11px 13px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{padding:8px 7px;min-width:0}.stat b{font-size:23px}.stat small{font-size:8px}.grid{gap:10px}.card{padding:14px;border-radius:15px}.home-shortcuts{gap:6px}.home-shortcuts button{padding:11px 2px}.home-shortcuts button span{font-size:21px}.home-shortcuts button b{font-size:10px}.welcome-strip h3{font-size:17px}.welcome-ball{font-size:48px;padding-right:2px}.bottom-nav{padding-left:6px;padding-right:6px}.bottom-nav button{min-height:45px}.bottom-nav button span{font-size:20px}.bottom-nav button small{font-size:9px}.tools input,.tools select{width:100%;flex-basis:100%}}
 @media(min-width:701px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(680px,90vw);border-radius:18px 18px 0 0}.hero-in{grid-template-columns:minmax(0,1fr) auto;align-items:end}.hero-in>div:first-child{grid-column:1}.hero-in>#heroNext{grid-column:2;grid-row:1 / span 2}.hero-in>.stats{grid-column:1}}
 
+
+/* FINAL RSV APP DESIGN – close visual match to approved iPhone reference */
+:root{--bg:#f4f5f4;--p:#fff;--line:#e4e7e5;--t:#101713;--m:#69736d;--g:#c8102e;--red:#c8102e;--pitch:#0c4528;--pitch-deep:#062d1b;--nav-on:#c8102e}
+body{background:#f1f3f1;font-family:var(--font-b)}
+.app{max-width:760px;padding:0 14px 100px}
+.top{position:relative;z-index:5;margin:0 -14px;padding:12px 15px;background:#062d1b;color:white;border-bottom:1px solid #ffffff20}
+.brand{color:#fff}.brand h1{font-family:var(--font-b);font-size:17px;font-weight:800;letter-spacing:-.03em;text-transform:none}.brand small{color:#d5e5db;font-size:11px}.logo{width:42px;height:42px;flex-basis:42px;border-color:#fff}
+.menu-trigger{background:#ffffff16;color:#fff;border-color:#ffffff30;padding:8px 11px}
+.hero{margin:0 -14px 14px;min-height:320px;padding:12px 17px 18px;border-radius:0 0 22px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 18% 20%,#b30d22 0%,#720d1c 38%,transparent 65%),linear-gradient(145deg,#10291e 0%,#052719 62%,#03190f 100%);box-shadow:0 7px 22px #061d1230}
+.hero:before{content:"";position:absolute;inset:auto -10% -30px;height:125px;background:linear-gradient(0deg,#163d25,#163d2500);border-radius:50% 50% 0 0;opacity:.8}
+.hero-skyline{position:absolute;right:0;top:0;width:58%;height:100%;opacity:.18;background:linear-gradient(180deg,transparent 55%,#06190f 100%),url('./icon-512.png') center 38%/contain no-repeat;filter:grayscale(1)}
+.hero-watermark{position:absolute;right:-40px;top:65px;width:250px;height:250px;background:url('./icon-512.png') center/contain no-repeat;opacity:.12;filter:grayscale(1)}
+.hero-topline{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;color:white;font-size:10px;font-weight:800;letter-spacing:.13em}
+.hero-menu,.hero-bell{border:0;background:#ffffff20;color:#fff;border-radius:10px;width:34px;height:34px;font-size:20px}
+.hero-badge{position:relative;z-index:2;width:104px;height:104px;margin:12px auto 8px;border-radius:50%;padding:4px;background:#fff;box-shadow:0 3px 15px #0007}
+.hero-badge img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hero-in{position:relative;z-index:2;display:grid;gap:12px}
+.hero-welcome{text-align:center}.hero .eyebrow{font-size:9px;color:#ffd9df;letter-spacing:.16em}.hero h2{font-family:var(--font-b);font-size:26px;line-height:1.05;text-transform:none;letter-spacing:-.03em;margin:4px 0}.hero p{font-size:12px;color:#e5eee8;margin:auto;max-width:34ch}
+#heroNext{display:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#ffffff;color:#102017;border:1px solid #fff;border-radius:13px;padding:9px 10px;box-shadow:0 5px 15px #0003;text-align:center}.stat b{font:800 25px/1 var(--font-b);color:#082e1b}.stat small{color:#69736d;font-size:9px;font-weight:800}
+.nav{display:none!important}
+.grid{gap:11px}.card{background:#fff;border:1px solid #e5e8e6;border-radius:16px;padding:14px;box-shadow:0 3px 12px #102f1a0b}.head h3,.card>h3{font-family:var(--font-b);font-size:16px;font-weight:800;text-transform:none;letter-spacing:-.025em}
+.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-intro{grid-column:1/-1;min-height:112px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;padding:16px;border-radius:17px;background:linear-gradient(110deg,#fff 0%,#fff 55%,#f8e9eb 100%);border:1px solid #eee}.home-intro h3{margin:5px 0 3px;font-size:20px;font-weight:850}.home-intro p{margin:0;color:#6b786f;font-size:12px}.eyebrow-dark{font-size:9px;font-weight:850;letter-spacing:.13em;color:#b20f29}.home-players-art{display:flex;align-items:end;gap:3px;height:88px;margin-right:-5px}.home-players-art span{display:grid;place-items:center;width:34px;height:75px;border-radius:18px 18px 5px 5px;background:linear-gradient(90deg,#7e0b1c,#d51b32 45%,#6e0a19);color:white;font-size:16px;font-weight:900;box-shadow:0 4px 8px #0002}.home-players-art span:nth-child(2),.home-players-art span:nth-child(4){height:88px}
+.home-stat-card,.home-next-card,.home-training-card,.home-parent-card{position:relative;min-height:112px;overflow:hidden}.home-card-title{font-size:13px;font-weight:850;margin-bottom:8px}.home-stat-card strong{display:block;font-size:28px;line-height:1.1;color:#0b3b24}.home-stat-card small,.home-next-card small,.home-training-card small,.home-parent-card small{display:block;font-size:11px;color:#68736c;margin-top:3px}.home-next-card{background:linear-gradient(145deg,#0d512d,#062d1b);color:white;border-color:#0d512d}.home-next-card .home-card-title,.home-next-card b{color:#fff}.home-next-card small{color:#d7e8dd}.home-training-card,.home-parent-card{min-height:92px}.home-card-title{letter-spacing:-.01em}.home-grid>.card.quick-card{grid-column:1/-1}.quick-card{padding-bottom:13px}.home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.home-shortcuts button{display:grid;justify-items:center;gap:6px;min-width:0;padding:12px 3px;border:1px solid #e5eae6;border-radius:13px;background:#fff;color:#13271b;box-shadow:0 3px 9px #102f1a0b}.home-shortcuts button span{font-size:23px;color:#0c492b}.home-shortcuts button b{font-size:10px}.home-stat-card button,.home-next-card button,.home-training-card button,.home-parent-card button{position:absolute;inset:0;width:100%;border:0;background:transparent}
+#home .card:not(.home-intro) .head{margin-bottom:8px}.bottom-nav{position:fixed;z-index:80;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#062d1b;color:#fff;border-top:1px solid #ffffff20;box-shadow:0 -6px 24px #071b1230}.bottom-nav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:48px;border:0;border-radius:12px;background:transparent;color:#d9e7de}.bottom-nav button.active{background:#c8102e;color:#fff}.bottom-nav button small{color:inherit}
+#team .grid{display:block}#team .card{margin-bottom:10px}#team .card:first-child{width:100%}#team .tools{display:flex;flex-wrap:wrap;gap:7px}#team .tools input[type=search]{flex:1 1 100%;border-radius:12px;background:#f5f6f5}#team .tools select{flex:1 1 100%}#team .tools .btn{flex:1 1 auto}.roster-row{padding:9px 2px;min-height:62px}.roster-row .person{gap:8px}.player-photo{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:50%;background:linear-gradient(145deg,#e7eee9,#c8d8ce);color:#16442a;font-weight:850;font-size:13px;border:2px solid #fff;box-shadow:0 0 0 1px #dce5df}.jersey-no{display:grid;place-items:center;min-width:34px;height:32px;padding:0 5px;border-radius:8px;background:#c8102e;color:white;font-size:16px;font-weight:900}.player-ident b{font-size:13px}.player-ident small{font-size:10px}.player-chevron{font-size:25px;color:#7a847d;padding:0 8px}
+#league table{font-size:12px}#league table tr.ours td{background:#fbe9ec;color:#921024}
+@media(max-width:700px){.app{padding:0 12px 100px}.top{margin:0 -12px;padding:10px 12px}.brand h1{font-size:14px}.hero{margin:0 -12px 12px;min-height:300px;padding:10px 15px 16px}.hero-badge{width:96px;height:96px}.hero h2{font-size:25px}.hero p{font-size:11px}.home-grid{gap:9px}.home-intro{min-height:105px;padding:13px}.home-intro h3{font-size:17px}.home-players-art span{width:27px;font-size:13px}.home-players-art{height:80px}.home-players-art span:nth-child(2),.home-players-art span:nth-child(4){height:80px}.home-stat-card,.home-next-card{min-height:112px}.home-training-card,.home-parent-card{min-height:90px}.home-shortcuts{gap:6px}.home-shortcuts button{padding:10px 2px}.home-shortcuts button span{font-size:21px}.home-shortcuts button b{font-size:9px}.card{padding:13px}.bottom-nav button{min-height:46px}.bottom-nav button span{font-size:20px}.bottom-nav button small{font-size:9px}}
+
 </style></head><body>
 <div class="app">
 <header class="top">
@@ -240,31 +268,33 @@ body{background:linear-gradient(180deg,#edf2ee 0,#f6f7f6 380px);color:var(--t);f
  <div class="role-wrap"><button class="menu-trigger" id="roleBtn" onclick="roleDlg()" aria-label="Ansicht wechseln"><span id="roleLbl">Trainer</span> <span aria-hidden="true">▾</span></button><button class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="appMenu" onclick="toggleMenu()"><span aria-hidden="true">☰</span> Menü</button></div>
 </header>
 
-<section class="hero"><svg class="pitch" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="14" y="14" width="572" height="192" rx="4"/><line x1="300" y1="14" x2="300" y2="206"/><circle cx="300" cy="110" r="34"/><circle cx="300" cy="110" r="2.5" fill="#fff"/><rect x="14" y="62" width="64" height="96"/><rect x="14" y="86" width="26" height="48"/><rect x="522" y="62" width="64" height="96"/><rect x="560" y="86" width="26" height="48"/></svg>
- <div class="hero-in"><div><div class="eyebrow">ROTENBURGER SV · SAISON 2026 / 2027</div><h2>Hallo, Team!</h2><p>Schön, dass ihr da seid. Gemeinsam als Team. Auf und neben dem Platz.</p></div>
- <div id="heroNext"></div>
- <div class="stats">
-  <button class="stat" onclick="tab('team')"><b id="nPlayers">0</b><small>Spieler</small></button>
-  <button class="stat" onclick="tab('calendar')"><b id="nEvents">0</b><small>Termine</small></button>
-  <button class="stat" onclick="tab('ideas')"><b id="nIdeas">0</b><small>Vorschläge</small></button>
- </div></div></section>
-
+<section class="hero">
+ <div class="hero-skyline" aria-hidden="true"></div>
+ <div class="hero-watermark" aria-hidden="true"></div>
+ <div class="hero-topline"><button class="hero-menu" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button><span>ROTENBURGER SV II 2017</span><button class="hero-bell" onclick="tab('news')" aria-label="Nachrichten">♧</button></div>
+ <div class="hero-badge"><img src="./icon-512.png" alt="Rotenburger SV Vereinswappen"></div>
+ <div class="hero-in">
+  <div class="hero-welcome"><div class="eyebrow">SAISON 2026 / 2027 · GEMEINSAM STARK</div><h2>Hallo, Team!</h2><p>Schön, dass ihr da seid. Auf und neben dem Platz sind wir ein Team.</p></div>
+  <div id="heroNext"></div>
+  <div class="stats"><button class="stat" onclick="tab('team')"><b id="nPlayers">0</b><small>Spieler</small></button><button class="stat" onclick="tab('calendar')"><b id="nEvents">0</b><small>Termine</small></button><button class="stat" onclick="tab('ideas')"><b id="nIdeas">0</b><small>Vorschläge</small></button></div>
+ </div>
+</section>
 <nav class="nav" id="nav" aria-label="Bereiche"></nav>
 
 <main>
 <!-- ÜBERSICHT -->
-<section id="home" class="tab"><div class="grid">
- <div class="card s12 welcome-strip"><div class="welcome-copy"><span class="eyebrow-dark">ROTENBURGER SV II 2017</span><h3>Schön, dass ihr da seid! 👋</h3><p>Alles rund um unsere Mannschaft auf einen Blick.</p></div><div class="welcome-ball" aria-hidden="true">⚽</div></div>
- <div class="card s12 quick-card"><div class="head"><h3>Schnellzugriffe</h3></div><div class="home-shortcuts">
- <button onclick="tab('team')"><span>👥</span><b>Kader</b></button><button onclick="tab('calendar')"><span>🗓️</span><b>Termine</b></button><button onclick="tab('fair')"><span>🤝</span><b>FairPlay</b></button><button onclick="tab('news')"><span>💬</span><b>Nachrichten</b></button>
- </div></div>
- <div class="card s12" id="homeStart" hidden><div id="homeStartBody"></div></div>
- <div class="card s12" id="homeAlertCard" hidden><div id="homeAlert"></div></div>
- <div class="card s7"><div class="head"><h3>Das steht an</h3><button class="btn alt sm" onclick="tab('calendar')">Alle Termine</button></div><div id="homeEvents"></div></div>
- <div class="card s5"><div class="head"><h3>Saisonübersicht</h3><button class="btn alt sm" onclick="tab('league')">Details</button></div><div class="formgrid keep2" id="seasonStats"></div></div>
- <div class="card s6"><div class="head"><h3>Neuigkeiten</h3><button class="btn alt sm" onclick="tab('news')">Mehr</button></div><div id="homeNews"></div></div>
- <div class="card s6"><div class="head"><h3>Elternbox</h3><button class="btn alt sm" onclick="tab('ideas')">Zur Box</button></div><div id="homeIdeas"></div></div>
- <div class="card s12"><div class="head"><h3>Aktuelle Tabelle</h3><button class="btn alt sm" onclick="tab('league')">Spielbetrieb</button></div><div id="homeTable"></div></div>
+<section id="home" class="tab"><div class="grid home-grid">
+ <div class="home-intro s12"><div><span class="eyebrow-dark">ROTENBURGER SV II 2017</span><h3>Schön, dass ihr da seid! 👋</h3><p>Alles für unsere Mannschaft an einem Ort.</p></div><div class="home-players-art" aria-hidden="true"><span>7</span><span>10</span><span>9</span><span>11</span></div></div>
+ <div class="card home-stat-card"><div class="home-card-title">👥 Kader</div><strong id="homeRosterCount">0</strong><small>Spieler</small><button onclick="tab('team')" aria-label="Kader öffnen"></button></div>
+ <div class="card home-next-card"><div class="home-card-title">▣ Nächstes Spiel</div><div id="homeNextGame"><small>Spieltermine werden hier angezeigt.</small></div><button onclick="tab('calendar')" aria-label="Spieltermine öffnen"></button></div>
+ <div class="card home-training-card"><div class="home-card-title">♟ Training</div><div id="homeTraining"><b>Trainingsplanung</b><small>Termine und Zeiten</small></div><button onclick="tab('calendar')" aria-label="Training öffnen"></button></div>
+ <div class="card home-parent-card"><div class="home-card-title">♧ Elternbox</div><div id="homeParentPreview"><b>Infos & Organisation</b><small>Mitteilungen und Vorschläge</small></div><button onclick="tab('ideas')" aria-label="Elternbox öffnen"></button></div>
+ <div class="card quick-card s12"><div class="head"><h3>Schnellzugriffe</h3></div><div class="home-shortcuts"><button onclick="tab('team')"><span>♟</span><b>Kader</b></button><button onclick="tab('calendar')"><span>▦</span><b>Termine</b></button><button onclick="tab('fair')"><span>🤝</span><b>FairPlay</b></button><button onclick="tab('news')"><span>☏</span><b>Nachrichten</b></button></div></div>
+ <div class="card s12" id="homeStart" hidden><div id="homeStartBody"></div></div><div class="card s12" id="homeAlertCard" hidden><div id="homeAlert"></div></div>
+ <div class="card s12"><div class="head"><h3>Das steht an</h3><button class="btn alt sm" onclick="tab('calendar')">Alle Termine ›</button></div><div id="homeEvents"></div></div>
+ <div class="card s12"><div class="head"><h3>Letzte Neuigkeiten</h3><button class="btn alt sm" onclick="tab('news')">Alle anzeigen ›</button></div><div id="homeNews"></div></div>
+ <div class="card s12"><div class="head"><h3>Aktuelle Tabelle</h3><button class="btn alt sm" onclick="tab('league')">Alle anzeigen ›</button></div><div id="homeTable"></div></div>
+ <div class="card s12" hidden><div id="seasonStats"></div><div id="homeIdeas"></div></div>
 </div></section>
 
 <!-- MANNSCHAFT -->
@@ -518,6 +548,12 @@ function sortedTable(){return [...db.league].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga
 function tableHTML(editable){const rs=sortedTable();return `<table><tr><th>#</th><th>Mannschaft</th><th>Sp.</th><th>Tore</th><th>Diff.</th><th>Pkt.</th></tr>${rs.map((r,i)=>`<tr class="click${r.ours?" ours":""}" tabindex="0" role="button" onclick="${editable?`editTeam(${r.id})`:`tab('league')`}"><td>${i+1}</td><td><b>${safe(r.name)}</b>${r.ours?' <span class="pill green">Wir</span>':''}</td><td>${r.p}</td><td>${r.gf}:${r.ga}</td><td>${r.gf-r.ga}</td><td><b>${r.pts}</b></td></tr>`).join("")}</table>`}
 function eventHTML(e){const d=date(e.date),past=e.date<plus(0);return `<div class="event click" role="button" tabindex="0" onclick="editEvent(${e.id})"><div class="date"><b>${d.getDate()}</b><small>${d.toLocaleDateString("de-DE",{month:"short"}).toUpperCase()}</small></div><div style="flex:1"><b>${safe(e.title)}</b>${past?' <span class="pill">vorbei</span>':''}<div class="muted"><small>${safe(e.type)} · ${safe(e.time)} Uhr · ${safe(e.place)}${rsvpSum(e)}</small></div></div><span aria-hidden="true" class="muted">›</span></div>`}
 function render0(){
+ $("homeRosterCount").textContent=db.players.length;
+ const nextGame=[...db.events].filter(e=>(e.type==="Spiel"||e.type==="Turnier")&&e.date>=plus(0)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+ $("homeNextGame").innerHTML=nextGame?`<b>${safe(nextGame.title)}</b><small>${fmt(nextGame.date)} · ${safe(nextGame.time||"")}<br>${safe(nextGame.place||"")}</small>`:'<small>Der nächste Spieltermin erscheint hier.</small>';
+ const training=[...db.events].filter(e=>e.type==="Training"&&e.date>=plus(0)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+ $("homeTraining").innerHTML=training?`<b>${fmt(training.date)} · ${safe(training.time||"")}</b><small>${safe(training.place||"Training")}</small>`:'<b>Training</b><small>Keine Termine eingetragen</small>';
+ $("homeParentPreview").innerHTML=`<b>${db.news.length} Mitteilungen</b><small>Infos, Elternbox & Organisation</small>`;
  $("nPlayers").textContent=db.players.length;$("nEvents").textContent=db.events.length;$("nIdeas").textContent=db.ideas.length;
  const today=plus(0),es=[...db.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  const upcoming=es.filter(e=>e.date>=today);
@@ -537,7 +573,7 @@ function render0(){
  const q=$("pSearch").value.toLowerCase(),pf=$("pFilter").value;
  const pl=db.players.filter(p=>(!pf||p.pos===pf)&&(!q||(p.name+" "+p.pos+" "+p.no).toLowerCase().includes(q)));
  $("teamCount").textContent=db.players.length+" Spieler";
- $("players").innerHTML=pl.map(p=>`<div class="row click" role="button" tabindex="0" onclick="editPlayer(${p.id})"><div class="person"><div class="avatar">${safe(p.name.split(" ").map(x=>x[0]).slice(0,2).join(""))}</div><div><b>${safe(p.name)}</b><br><small>#${safe(p.no)} · ${safe(p.pos)}</small></div></div><div style="text-align:right"><b>${p.played} Einsätze</b><br><small>${p.avail}× verfügbar · ${pct(p)}%</small></div></div>`).join("")||'<div class="empty">Keine Spieler gefunden</div>';
+ $("players").innerHTML=pl.map(p=>`<div class="row click roster-row" role="button" tabindex="0" onclick="editPlayer(${p.id})"><div class="person"><div class="player-photo">${safe(p.name.split(" ").map(x=>x[0]).slice(0,2).join(""))}</div><span class="jersey-no">${safe(p.no)==="–"?"—":safe(p.no)}</span><div class="player-ident"><b>${safe(p.name)}</b><br><small>${safe(p.pos)}</small></div></div><div class="player-chevron">›</div></div>`).join("")||'<div class="empty">Keine Spieler gefunden</div>';
  // Ergebnisse
  $("results").innerHTML=[...db.results].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>{const on=ours().name;let ic="➖",cls="";const mine=r.home===on||r.away===on;if(mine){const our=r.home===on?r.hg:r.ag,th=r.home===on?r.ag:r.hg;ic=our>th?"✅":our<th?"❌":"➖"}else ic="⚽";return `<div class="row click" role="button" tabindex="0" onclick="editResult(${r.id})"><span>${ic} ${safe(r.home)} <b class="score">${r.hg}:${r.ag}</b> ${safe(r.away)}</span><small>${fmt(r.date)}</small></div>`}).join("")||'<div class="empty">Noch keine Ergebnisse</div>';
  // Turniere
