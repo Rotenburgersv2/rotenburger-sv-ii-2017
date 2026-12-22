@@ -310,6 +310,42 @@ body{background:#f2f4f2;color:#102017}
 .bottom-nav{box-shadow:0 -5px 20px #071b1225}
 @media(max-width:390px){.brand h1{font-size:12px}.brand small{font-size:8px}.menu-trigger{padding:7px 7px;font-size:10px}.hero-badge{width:64px;height:64px}.hero{padding-left:13px;padding-right:13px}}
 
+
+
+/* RSV refinement v4: remove duplicate crest, restore reliable two-column dashboard, improve contrast */
+.hero-skyline{display:none!important}
+.hero-watermark{right:-34px!important;top:50%!important;transform:translateY(-42%)!important;width:clamp(150px,48vw,220px)!important;height:auto!important;aspect-ratio:1!important;opacity:.045!important;filter:grayscale(1) brightness(1.7)!important}
+.hero{min-height:0!important;padding-top:12px!important;padding-bottom:15px!important}
+.hero-badge{width:clamp(66px,19vw,82px)!important;height:clamp(66px,19vw,82px)!important;margin:8px auto 7px!important}
+.hero-in{gap:10px!important}
+.hero-welcome{text-align:center}
+.hero h2{font-size:clamp(27px,7.5vw,34px)!important;margin:5px 0!important}
+.hero p{font-size:12px!important;line-height:1.42!important;max-width:34ch!important}
+#home .home-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:stretch!important;gap:10px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
+#home .home-grid>.home-intro,#home .home-grid>.quick-card,#home .home-grid>[id="homeStart"],#home .home-grid>[id="homeAlertCard"],#home .home-grid>.s12{grid-column:1/-1!important}
+#home .home-grid>.home-stat-card,#home .home-grid>.home-next-card,#home .home-grid>.home-training-card,#home .home-grid>.home-parent-card{grid-column:auto!important;min-width:0!important;width:auto!important;max-width:100%!important;min-height:118px!important;overflow:hidden!important}
+#home .home-grid>.card{box-sizing:border-box!important;opacity:1!important;filter:none!important;min-width:0!important}
+#home .card,#home .card h3,#home .card h4,#home .head h3,#home .home-intro h3{color:#102017!important;opacity:1!important;text-shadow:none!important}
+#home .card p,#home .card small,#home .card .muted,#home .home-intro p{color:#58675e!important;opacity:1!important}
+#home .home-next-card,#home .home-next-card *{color:#fff!important}
+#home .home-next-card small{color:#dcebe1!important}
+#home .home-stat-card strong{color:#0b3b24!important}
+#home .home-card-title{font-size:13px!important;font-weight:800!important;line-height:1.25!important}
+#home .home-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))!important;min-width:0!important}
+#home .home-shortcuts button{min-width:0!important;overflow:hidden!important}
+html,body{max-width:100%;overflow-x:hidden}
+@media(max-width:430px){
+ .app{padding-left:12px!important;padding-right:12px!important;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+ .top{margin-left:-12px!important;margin-right:-12px!important}
+ .hero{margin-left:-12px!important;margin-right:-12px!important;border-radius:0 0 20px 20px!important}
+ #home .home-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #home .home-grid>.home-stat-card,#home .home-grid>.home-next-card,#home .home-grid>.home-training-card,#home .home-grid>.home-parent-card{min-height:112px!important;padding:13px 11px!important}
+ #home .home-intro{min-width:0!important}
+ #home .home-intro h3{font-size:17px!important}
+ #home .home-players-art{flex:0 0 auto;transform:scale(.88);transform-origin:right center}
+ #home .head h3{font-size:16px!important}
+}
+
 </style></head><body>
 <div class="app">
 <header class="top">
@@ -318,7 +354,6 @@ body{background:#f2f4f2;color:#102017}
 </header>
 
 <section class="hero">
- <div class="hero-skyline" aria-hidden="true"></div>
  <div class="hero-watermark" aria-hidden="true"></div>
  <div class="hero-topline"><button class="hero-menu" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button><span>ROTENBURGER SV II 2017</span><button class="hero-bell" onclick="tab('news')" aria-label="Nachrichten">♧</button></div>
  <div class="hero-badge"><img src="./icon-512.png" alt="Rotenburger SV Vereinswappen"></div>
